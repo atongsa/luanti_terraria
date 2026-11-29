@@ -157,3 +157,37 @@ Format for each entry:
 
 **Next**:
 - Day 14: Housing system (room detection for NPCs).
+
+---
+
+## 2026-11-29 — Day 14: Housing system (room detection for NPCs)
+
+**Status**: Done
+
+**What was done**:
+- Created new `mods/housing` mod with room/shelter detection using flood-fill on air spaces.
+  - Valid shelter requires: enclosed volume (12–250 air nodes within search radius), at least one Glowlantern (light source), and one Timber Stool (comfort item).
+  - Detection stops if the space leaks outside the search radius or exceeds max volume.
+- Registered original furniture nodes: `housing:glowlantern` (light-emitting) and `housing:timberstool` (nodebox seat).
+- Added recipes for both in crafting mod (glowlantern from timber + gel residue; stool from timber).
+- Chat command `/checkshelter` to test if the space around the player is a valid shelter.
+- Integrated with Wayseer NPC: periodically checks current location; if not valid, searches nearby and teleports into a valid shelter if found. Dialog shows housed status. Added tip about building shelters.
+- All names, logic, and visuals original (placeholders using existing textures).
+
+**Commits / files**:
+- mods/housing/mod.conf (new)
+- mods/housing/init.lua (detection logic, furniture, commands, helpers)
+- mods/crafting/init.lua (recipes for glowlantern and timberstool)
+- mods/entities/npc.lua (housing check + move logic + status in dialog)
+- PROGRESS.md (this update)
+- README.md (status + testing updated)
+
+**Notes / blockers**:
+- Detection is a simple flood-fill approximation of enclosure (good enough for MVP; can refine with stricter boundary checks later).
+- Furniture uses existing node textures as placeholders. Glowlantern provides light_source=12.
+- Wayseer movement into houses is a teleport for reliability (no pathfinding yet).
+- Please test in Luanti: craft or `/giveme housing:glowlantern` and `housing:timberstool`. Build a small enclosed room (walls, floor, ceiling of solid nodes like timber/cragstone), place the lantern and stool inside, stand in it and run `/checkshelter`. Spawn a Wayseer (`/spawnwayseer`); it should eventually move into the valid room and show "(housed)" in dialog. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 15: Magic weapon prototype + mana system.
