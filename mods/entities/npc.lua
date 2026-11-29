@@ -1,6 +1,8 @@
 -- Day 13: Basic NPC (Wayseer - Guide equivalent)
+-- Day 14: Integrated with housing/shelter system (prefers valid rooms)
 -- Original name/design: tall standing figure that offers tips via dialog formspec.
 -- Does not attack; right-click to talk. Spawns via command or naturally near surface on first join.
+-- Will try to move into a valid shelter if one is nearby.
 
 local WAYSEER_TIPS = {
     "Welcome, traveler. The world is vast and layered. Dig carefully.",
@@ -11,6 +13,7 @@ local WAYSEER_TIPS = {
     "At night, a Gloomseer may appear if you are wounded. Use a Gloom Lens to summon it deliberately.",
     "Explore different surface biomes: forests, deserts, and snowy lands.",
     "Deeper underground holds rarer ores. Bring a strong pickaxe.",
+    "Build a small enclosed shelter with a Glowlantern and Timber Stool so I can stay nearby.",
 }
 
 minetest.register_entity("entities:wayseer", {
@@ -25,10 +28,14 @@ minetest.register_entity("entities:wayseer", {
         automatic_rotate = 0,
     },
     idle_timer = 0,
+    house_timer = 0,
+    housed = false,
 
     on_activate = function(self, staticdata)
         self.object:set_armor_groups({fleshy = 100})
         self.idle_timer = math.random() * 3
+        self.house_timer = 0
+        self.housed = false
         -- Slight hover so it stands on ground
         self.object:set_acceleration({x = 0, y = -9.8, z = 0})
         core.log("action", "[entities] Wayseer activated")
@@ -36,14 +43,37 @@ minetest.register_entity("entities:wayseer", {
 
     on_step = function(self, dtime)
         self.idle_timer = self.idle_timer + dtime
+        self.house_timer = self.house_timer + dtime
         local pos = self.object:get_pos()
         if not pos then return end
 
         -- Light gravity to stay grounded
         self.object:set_acceleration({x = 0, y = -9.8, z = 0})
 
+        -- Check housing occasionally
+        if self.house_timer > 8 then
+            self.house_timer = 0
+            if housing and housing.check_shelter then
+                local ok, _ = housing.check_shelter(pos)
+                if ok then
+                    self.housed = true
+                else
+                    self.housed = false
+                    -- Try to find and move to a nearby shelter
+                    local shelter = housing.find_nearby_shelter(pos, 24)
+                    if shelter then
+                        -- Teleport into the shelter (simple for now)
+                        shelter.y = shelter.y + 0.5
+                        self.object:set_pos(shelter)
+                        self.housed = true
+                        core.log("action", "[entities] Wayseer moved into a shelter")
+                    end
+                end
+            end
+        end
+
         -- Idle slight bob or random look (simple velocity zero most of the time)
-        if self.idle_timer > 4 then
+        if not self.housed and self.idle_timer > 4 then
             local vel = {
                 x = (math.random() - 0.5) * 0.4,
                 y = 0,
@@ -64,8 +94,9 @@ minetest.register_entity("entities:wayseer", {
         if not clicker or not clicker:is_player() then return end
         local name = clicker:get_player_name()
         local tip = WAYSEER_TIPS[math.random(#WAYSEER_TIPS)]
+        local status = self.housed and " (housed)" or " (needs shelter)"
         local formspec = "size[8,6]" ..
-            "label[0.5,0.5;Wayseer]" ..
+            "label[0.5,0.5;Wayseer" .. status .. "]" ..
             "textarea[0.5,1.2;7,3.5;;" .. minetest.formspec_escape(tip) .. ";]" ..
             "button_exit[3,5;2,0.8;close;Close]"
         minetest.show_formspec(name, "entities:wayseer_dialog", formspec)
@@ -120,4 +151,4 @@ minetest.register_on_joinplayer(function(player)
     end)
 end)
 
-core.log("action", "[entities] Wayseer NPC registered")
+core.log("action", "[entities] Wayseer NPC registered (with housing integration)")
