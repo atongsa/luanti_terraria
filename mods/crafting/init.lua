@@ -3,6 +3,7 @@
 -- Day 10: Recipes for early hide armor and gel charm
 -- Day 11: Recipes for timberbow and pointed arrows
 -- Day 12: Recipe for Gloom Lens (boss summon)
+-- Day 14: Recipes for shelter furniture (glowlantern, timber stool)
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -224,4 +225,21 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, and gloom lens")
+-- Day 14: Shelter furniture
+minetest.register_craft({
+    output = "housing:glowlantern",
+    recipe = {
+        {"nodes:timber", "entities:gel_residue"},
+        {"entities:gel_residue", "nodes:timber"},
+    }
+})
+
+minetest.register_craft({
+    output = "housing:timberstool",
+    recipe = {
+        {"nodes:timber"},
+        {"nodes:timber"},
+    }
+})
+
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, and shelter furniture")
