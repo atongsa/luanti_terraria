@@ -4,6 +4,7 @@
 -- Day 10: Basic armor and accessory items (hide set + gel charm)
 -- Day 11: Ranged weapon (timberbow) + pointed_arrow
 -- Day 12: Gloom Lens summon item for Gloomseer boss (usable at night)
+-- Day 15: Magic weapon prototype (sparkstaff)
 -- All names and designs original
 
 core.log("action", "[items] Items mod loaded")
@@ -163,4 +164,50 @@ minetest.register_craftitem("items:gloom_lens", {
     end,
 })
 
-core.log("action", "[items] Basic tools, early armor/accessories, timberbow, and gloom_lens registered")
+-- Day 15: Magic weapon prototype - Sparkstaff
+-- Fires a sparkbolt projectile that costs mana
+minetest.register_tool("items:sparkstaff", {
+    description = "Sparkstaff\nCasts a spark bolt (costs 15 mana)",
+    inventory_image = "items_sparkstaff.png",
+    tool_capabilities = {
+        full_punch_interval = 0.8,
+        max_drop_level = 0,
+        damage_groups = {fleshy = 3},  -- light melee
+    },
+    groups = {weapon = 1, magic = 1},
+    on_use = function(itemstack, user, pointed_thing)
+        if not user or not user:is_player() then return itemstack end
+        if not core.consume_mana then
+            minetest.chat_send_player(user:get_player_name(), "Mana system not available.")
+            return itemstack
+        end
+        if not core.consume_mana(user, 15) then
+            minetest.chat_send_player(user:get_player_name(), "Not enough mana!")
+            return itemstack
+        end
+        -- Spawn magic projectile in look direction
+        local pos = user:get_pos()
+        if not pos then return itemstack end
+        pos.y = pos.y + 1.5
+        local dir = user:get_look_dir()
+        local speed = 22
+        local vel = vector.multiply(dir, speed)
+        local obj = minetest.add_entity(pos, "entities:sparkbolt")
+        if obj then
+            obj:set_velocity(vel)
+            local ent = obj:get_luaentity()
+            if ent then
+                ent.owner = user:get_player_name()
+                ent.damage = 9
+            end
+            obj:set_yaw(user:get_look_horizontal())
+            obj:set_pitch(user:get_look_vertical())
+        end
+        -- Apply wear (durability)
+        itemstack:add_wear(500)
+        core.log("action", "[items] Sparkstaff cast by " .. user:get_player_name())
+        return itemstack
+    end,
+})
+
+core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, and sparkstaff registered")

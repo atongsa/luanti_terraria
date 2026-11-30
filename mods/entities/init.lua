@@ -3,6 +3,7 @@
 -- Day 11: Pointed arrow projectile for timberbow
 -- Day 12: First boss (Gloomseer) loaded from boss.lua
 -- Day 13: Basic NPC (Wayseer) loaded from npc.lua
+-- Day 15: Sparkbolt magic projectile
 -- Original name and design: green hopping blob that approaches players and damages on contact
 
 core.log("action", "[entities] Entities mod loaded")
@@ -243,10 +244,97 @@ minetest.register_entity("entities:pointed_arrow", {
     end,
 })
 
+-- Day 15: Sparkbolt magic projectile entity
+minetest.register_entity("entities:sparkbolt", {
+    initial_properties = {
+        physical = false,
+        collide_with_objects = false,
+        collisionbox = {-0.15, -0.15, -0.15, 0.15, 0.15, 0.15},
+        visual = "sprite",
+        textures = {"nodes_foliage.png"},  -- placeholder bright green spark
+        visual_size = {x = 0.5, y = 0.5},
+        automatic_face_movement_dir = true,
+        automatic_face_movement_max_rotation_per_sec = 360,
+        glow = 10,
+    },
+    damage = 9,
+    owner = nil,
+    timer = 0,
+    lifetime = 3.5,
+
+    on_activate = function(self, staticdata)
+        self.object:set_armor_groups({fleshy = 100})
+        self.timer = 0
+        if staticdata and staticdata ~= "" then
+            local data = minetest.deserialize(staticdata)
+            if data then
+                self.owner = data.owner
+                self.damage = data.damage or 9
+            end
+        end
+    end,
+
+    get_staticdata = function(self)
+        return minetest.serialize({owner = self.owner, damage = self.damage})
+    end,
+
+    on_step = function(self, dtime)
+        self.timer = self.timer + dtime
+        if self.timer > self.lifetime then
+            self.object:remove()
+            return
+        end
+
+        local pos = self.object:get_pos()
+        if not pos then
+            self.object:remove()
+            return
+        end
+
+        -- Check for solid node collision
+        local node = minetest.get_node(pos)
+        if node and node.name ~= "air" and node.name ~= "ignore" then
+            self.object:remove()
+            return
+        end
+
+        -- Check for object collisions (entities and players)
+        local objs = minetest.get_objects_inside_radius(pos, 0.7)
+        for _, obj in ipairs(objs) do
+            if obj ~= self.object then
+                local hit = false
+                if obj:is_player() then
+                    local pname = obj:get_player_name()
+                    if pname ~= self.owner then
+                        local hp = obj:get_hp()
+                        obj:set_hp(math.max(0, hp - self.damage))
+                        core.log("action", "[entities] Sparkbolt hit player " .. pname .. " for " .. self.damage)
+                        hit = true
+                    end
+                else
+                    local ent = obj:get_luaentity()
+                    if ent and ent.name == "entities:gelblob" then
+                        obj:punch(self.object, 1.0, {
+                            full_punch_interval = 1.0,
+                            damage_groups = {fleshy = self.damage},
+                        }, nil)
+                        core.log("action", "[entities] Sparkbolt hit gelblob for " .. self.damage)
+                        hit = true
+                    end
+                end
+                if hit then
+                    self.object:remove()
+                    return
+                end
+            end
+        end
+    end,
+})
+
 -- Load the first boss
 dofile(minetest.get_modpath("entities") .. "/boss.lua")
 
 -- Load the basic NPC
 dofile(minetest.get_modpath("entities") .. "/npc.lua")
 
-core.log("action", "[entities] Gelblob enemy, basic melee combat, pointed_arrow projectile, Gloomseer boss, and Wayseer NPC loaded")
+core.log("action", "[entities] Gelblob enemy, basic melee combat, pointed_arrow projectile, Gloomseer boss, Wayseer NPC, and sparkbolt loaded")

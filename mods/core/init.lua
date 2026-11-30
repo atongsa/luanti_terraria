@@ -1,6 +1,7 @@
 -- Core mod for Luanti Terraria-inspired game
 -- Day 4: Player physics tuning (speed, jump, gravity, fall damage)
 -- Day 7: Day/night cycle + basic time-of-day lighting
+-- Day 15: Mana system for magic weapons
 
 core.log("action", "[core] Luanti Terraria-inspired game core mod loaded")
 
@@ -22,6 +23,49 @@ local DAMAGE_PER_BLOCK = 2
 
 local last_y = {}
 local is_falling = {}
+
+-- Day 15: Mana system
+local MAX_MANA = 100
+local MANA_REGEN_RATE = 8  -- mana per second
+local mana_hud = {}
+
+local function get_mana(player)
+    if not player then return 0 end
+    local meta = player:get_meta()
+    local m = meta:get_float("mana")
+    if m == 0 and meta:get("mana") == nil then
+        -- First time, initialize to max
+        m = MAX_MANA
+        meta:set_float("mana", m)
+    end
+    return m
+end
+
+local function set_mana(player, amount)
+    if not player then return end
+    amount = math.max(0, math.min(MAX_MANA, amount))
+    player:get_meta():set_float("mana", amount)
+    -- Update HUD
+    local name = player:get_player_name()
+    if mana_hud[name] then
+        player:hud_change(mana_hud[name], "text", string.format("Mana: %d / %d", math.floor(amount), MAX_MANA))
+    end
+end
+
+local function consume_mana(player, amount)
+    local cur = get_mana(player)
+    if cur >= amount then
+        set_mana(player, cur - amount)
+        return true
+    end
+    return false
+end
+
+-- Export for other mods
+core.get_mana = get_mana
+core.set_mana = set_mana
+core.consume_mana = consume_mana
+core.max_mana = MAX_MANA
 
 minetest.register_on_joinplayer(function(player)
     local name = player:get_player_name()
@@ -47,12 +91,26 @@ minetest.register_on_joinplayer(function(player)
         visible = true,
         count = 1000,
     })
+
+    -- Day 15: Init mana and simple text HUD
+    get_mana(player)  -- ensure initialized
+    local hud_id = player:hud_add({
+        hud_elem_type = "text",
+        position = {x = 0.5, y = 0.95},
+        offset = {x = 0, y = -20},
+        text = string.format("Mana: %d / %d", math.floor(get_mana(player)), MAX_MANA),
+        alignment = {x = 0, y = 0},
+        scale = {x = 100, y = 100},
+        number = 0x00CCFF,
+    })
+    mana_hud[name] = hud_id
 end)
 
 minetest.register_on_leaveplayer(function(player)
     local name = player:get_player_name()
     last_y[name] = nil
     is_falling[name] = nil
+    mana_hud[name] = nil
 end)
 
 -- Cancel default engine fall damage so we control it
@@ -63,7 +121,7 @@ minetest.register_on_player_hpchange(function(player, hp_change, reason)
     return hp_change
 end, true)
 
--- Track falls and apply custom damage on landing
+-- Track falls and apply custom damage on landing + mana regen
 minetest.register_globalstep(function(dtime)
     for _, player in ipairs(minetest.get_connected_players()) do
         local name = player:get_player_name()
@@ -93,6 +151,13 @@ minetest.register_globalstep(function(dtime)
         end
 
         last_y[name] = y
+
+        -- Mana regeneration
+        local current = get_mana(player)
+        if current < MAX_MANA then
+            local regen = MANA_REGEN_RATE * dtime
+            set_mana(player, current + regen)
+        end
     end
 end)
 
@@ -133,5 +198,25 @@ minetest.register_chatcommand("time", {
     end,
 })
 
+-- Day 15: Mana debug command
+minetest.register_chatcommand("mana", {
+    params = "[amount]",
+    description = "Get or set your mana",
+    func = function(name, param)
+        local player = minetest.get_player_by_name(name)
+        if not player then return false, "Player not found" end
+        if param == "" then
+            return true, string.format("Mana: %d / %d", math.floor(get_mana(player)), MAX_MANA)
+        end
+        local amt = tonumber(param)
+        if amt then
+            set_mana(player, amt)
+            return true, string.format("Mana set to %d", math.floor(get_mana(player)))
+        end
+        return false, "Usage: /mana [0-100]"
+    end,
+})
+
 core.log("action", "[core] Player physics tuning registered (Terraria-like 3D feel)")
 core.log("action", "[core] Day/night cycle enabled with time_speed=72 and basic sky lighting")
+core.log("action", "[core] Mana system registered (max 100, regen 8/s, HUD)")
