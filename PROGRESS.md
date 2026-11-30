@@ -191,3 +191,46 @@ Format for each entry:
 
 **Next**:
 - Day 15: Magic weapon prototype + mana system.
+
+---
+
+## 2026-11-30 — Day 15: Magic weapon prototype + mana system
+
+**Status**: Done
+
+**What was done**:
+- Implemented a basic mana system in `mods/core/init.lua`:
+  - Players start with 100 max mana, stored in player meta (persists).
+  - Regenerates at 8 mana per second while below max.
+  - Simple cyan text HUD at the bottom of the screen showing current/max mana.
+  - Exported `core.get_mana`, `core.set_mana`, `core.consume_mana` for other mods.
+  - Chat command `/mana [amount]` for testing (get or set).
+- Added magic weapon prototype `items:sparkstaff` in `mods/items/init.lua`:
+  - On use, consumes 15 mana and fires a `entities:sparkbolt` projectile in the look direction.
+  - Applies wear (durability); has light melee fallback.
+  - Chat feedback if not enough mana.
+- Implemented `entities:sparkbolt` projectile in `mods/entities/init.lua`:
+  - Sprite visual (placeholder foliage texture with glow), lifetime, damages players or punches gelblobs on hit, removes on solid nodes.
+- Added shaped recipe in `mods/crafting/init.lua` (gel residue + two timber).
+- Updated texture placeholder notes for the new item and projectile.
+- All names, mechanics, and visuals original.
+
+**Commits / files**:
+- mods/core/init.lua (mana system, regen, HUD, /mana command)
+- mods/items/init.lua (sparkstaff registration and on_use)
+- mods/entities/init.lua (sparkbolt projectile entity)
+- mods/crafting/init.lua (sparkstaff recipe)
+- mods/items/textures/README.md (updated)
+- mods/entities/textures/README.md (updated)
+- PROGRESS.md (this update)
+- README.md (status + testing updated)
+
+**Notes / blockers**:
+- Mana HUD is a basic text element (can be replaced with a proper bar later). Regeneration is continuous and simple.
+- Sparkstaff and sparkbolt use existing node textures as placeholders (missing texture indicator is fine until dedicated art is added).
+- Projectile collision and damage reuse the same radius/punch approach as the arrow for consistency.
+- Please test in Luanti: Observe the mana HUD on join (starts at 100). Use `/mana` to check or `/mana 50` to set. Craft or `/giveme items:sparkstaff`. Wield it and use (left-click) while looking at a gelblob or empty space. It should consume 15 mana, fire a green spark bolt that damages the gelblob or vanishes on a wall, and the staff loses durability. Wait a few seconds to confirm mana regenerates. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 16: World progression flags (bosses defeated stored in world meta).
