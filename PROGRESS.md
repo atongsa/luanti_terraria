@@ -234,3 +234,34 @@ Format for each entry:
 
 **Next**:
 - Day 16: World progression flags (bosses defeated stored in world meta).
+
+---
+
+## 2026-12-01 — Day 16: World progression flags (bosses defeated stored in world meta)
+
+**Status**: Done
+
+**What was done**:
+- Implemented world progression flags in `mods/progression/init.lua` using `core.get_mod_storage()` for persistent per-world data:
+  - `progression.is_boss_defeated(boss_id)` and `progression.mark_boss_defeated(boss_id)`.
+  - Tracks early bosses (starting with "gloomseer").
+  - Chat commands `/progression` (show defeated list) and `/resetprogression` (clear flags for testing).
+- Hooked Gloomseer death in `mods/entities/boss.lua` to call `progression.mark_boss_defeated("gloomseer")` and announce the update.
+- Updated `mods/entities/mod.conf` to depend on progression so the global is available.
+- All names and logic original.
+
+**Commits / files**:
+- mods/progression/init.lua (full progression flags system + commands)
+- mods/entities/mod.conf (added progression dependency)
+- mods/entities/boss.lua (mark defeated on death)
+- README.md (status + testing updated)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Uses modern mod storage (equivalent to world meta for this purpose; persists across restarts).
+- Only Gloomseer is wired so far; future bosses can call the same API.
+- Please test in Luanti: Defeat a Gloomseer (summon with `/spawngloomseer` or lens), confirm chat message about progression update, then run `/progression` to see it listed. Restart the world and confirm the flag persists. Use `/resetprogression` to clear. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 17: Underworld / deep layer mapgen + lava.
