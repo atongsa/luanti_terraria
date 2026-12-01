@@ -6,7 +6,7 @@ A 3D voxel sandbox adventure game inspired by Terraria, built on the Luanti (for
 
 ## Status
 
-Day 15 complete: Magic weapon prototype + mana system. Players have a regenerating mana pool (100 max, shown on HUD). The Sparkstaff casts a sparkbolt projectile that costs 15 mana. Previous features (housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
+Day 16 complete: World progression flags (bosses defeated stored in world meta / mod storage). Defeating the Gloomseer marks it as defeated persistently. Use `/progression` to check flags. Previous features (mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan and 30-day roadmap.
 See [PROGRESS.md](PROGRESS.md) for daily logs.
@@ -24,10 +24,11 @@ See [PROGRESS.md](PROGRESS.md) for daily logs.
 9. Test combat: `/spawnblob` to spawn a gelblob. It hops toward you and damages on close contact. Punch it (preferably with the shortblade) until it dies and drops gel residue. Confirm knockback and no Lua errors.
 10. Test equipment: `/giveme items:hide_tunic` (or other hide pieces / gel_charm). Use `/equip` to open the equipment formspec. Place matching armor in the correct slots (head/chest/legs/feet/accessories). Defense total is shown. Take damage from a gelblob or a fall and confirm reduced damage. Confirm no Lua errors in the console.
 11. Test ranged: `/giveme items:timberbow` and `/giveme items:pointed_arrow 16` (or craft them). Wield the timberbow and left-click/use it while having arrows in inventory. An arrow projectile should fly in your look direction, hit a gelblob (damaging it via punch logic) or a wall (disappear), and consume one arrow + wear the bow. Confirm no Lua errors.
-12. Test first boss: Craft or `/giveme items:gloom_lens`. At night (`/time 0` or wait), use the lens to summon the Gloomseer (large floating cube). It will dash at you, deal contact damage, spawn gelblob minions, and switch to a faster phase 2 when damaged enough. Defeat it for gel residue + Gloom Shard. Alternatively use `/spawngloomseer`. Confirm phase change message, drops, and no Lua errors.
+12. Test first boss: Craft or `/giveme items:gloom_lens`. At night (`/time 0` or wait), use the lens to summon the Gloomseer (large floating cube). It will dash at you, deal contact damage, spawn gelblob minions, and switch to a faster phase 2 when damaged enough. Defeat it for gel residue + Gloom Shard. Alternatively use `/spawngloomseer`. Confirm phase change message, drops, and no Lua errors. After defeat, run `/progression` — it should list gloomseer as defeated. Use `/resetprogression` to clear flags if needed.
 13. Test NPC: Use `/spawnwayseer` or join a new world (natural spawn after a few seconds near surface). Right-click the tall brown cube to open the Wayseer dialog formspec with a random tip. Confirm it is friendly (punching shows a chat message and does not kill it). Confirm no Lua errors.
 14. Test housing: Craft or `/giveme housing:glowlantern` and `/giveme housing:timberstool`. Build a small enclosed room (solid walls/floor/ceiling), place the lantern and stool inside, stand in the room and run `/checkshelter`. It should report a valid shelter. Spawn a Wayseer nearby; after a short time it should teleport into the room and show "(housed)" in its dialog. Confirm no Lua errors.
 15. Test magic: Observe the mana HUD (bottom of screen, starts at 100). Use `/mana` to check or set it. Craft or `/giveme items:sparkstaff`. Wield the Sparkstaff and left-click/use it. It should consume 15 mana and fire a green sparkbolt projectile that damages gelblobs or vanishes on solid nodes. Mana regenerates over time. Confirm no Lua errors.
+16. Test progression: Defeat the Gloomseer (as above), then use `/progression` to confirm the flag is set. Restart the world and confirm it persists. Use `/resetprogression` to clear.
 
 ## Goals
 
