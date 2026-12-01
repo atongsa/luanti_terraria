@@ -1,6 +1,7 @@
 -- Day 12: First boss - Gloomseer
 -- Original name/design: large floating eye-like entity that dashes and spawns servants at night.
 -- Mechanics inspired by classic eye boss (phases, dashes, minions) but fully original names and design.
+-- Day 16: On death, marks the boss as defeated in world progression flags.
 
 local GLOOMSEER_HP = 180
 local PHASE2_HP = 90
@@ -179,6 +180,13 @@ minetest.register_entity("entities:gloomseer", {
             self.object:remove()
             minetest.chat_send_all("The Gloomseer has been defeated!")
             core.log("action", "[entities] Gloomseer defeated")
+
+            -- Day 16: Record in world progression flags
+            if progression and progression.mark_boss_defeated then
+                progression.mark_boss_defeated("gloomseer")
+            else
+                core.log("warning", "[entities] progression.mark_boss_defeated not available")
+            end
         end
     end,
 })
