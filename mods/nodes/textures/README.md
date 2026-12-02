@@ -13,6 +13,8 @@ Place 16x16 PNG textures here with these exact names:
 - nodes_ferrite_ore.png — iron-colored ore in stone (ferrite)
 - nodes_argentite_ore.png — silver-colored ore in stone (argentite)
 - nodes_aurite_ore.png — gold-colored ore in stone (aurite)
+- nodes_ashrock.png — dark gray/reddish underworld stone (ashrock)
+- nodes_moltenflow.png — bright orange/red lava texture (moltenflow)
 
 Until these files are added, the nodes will display the missing texture (pink/black) or fallback placeholders in-game.
 
