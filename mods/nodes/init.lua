@@ -1,6 +1,7 @@
 -- Nodes mod
 -- Day 2: Basic nodes - soil (dirt), turf (grass), cragstone (stone), timber (wood), foliage (leaves)
 -- Day 9: Added sand, snow, and early-tier ore nodes (original names)
+-- Day 17: Added ashrock (underworld stone) and moltenflow (lava) for deep layer
 -- All names and designs original
 
 core.log("action", "[nodes] Nodes mod loaded")
@@ -99,4 +100,56 @@ minetest.register_node("nodes:aurite_ore", {
 	groups = {cracky = 1, stone = 1, aurite = 1},
 	is_ground_content = true,
 	drop = "nodes:aurite_ore",
+})
+
+-- Ashrock (underworld / deep stone)
+minetest.register_node("nodes:ashrock", {
+	description = "Ashrock",
+	tiles = {"nodes_cragstone.png"}, -- placeholder; darker/redder later
+	groups = {cracky = 3, stone = 1, ashrock = 1},
+	is_ground_content = true,
+})
+
+-- Moltenflow (lava source for underworld)
+minetest.register_node("nodes:moltenflow", {
+	description = "Moltenflow",
+	tiles = {"nodes_cragstone.png"}, -- placeholder; bright orange/red later
+	drawtype = "liquid",
+	paramtype = "light",
+	light_source = 12,
+	liquidtype = "source",
+	liquid_alternative_flowing = "nodes:moltenflow_flowing",
+	liquid_alternative_source = "nodes:moltenflow",
+	liquid_viscosity = 7,
+	liquid_renewable = false,
+	groups = {liquid = 1, lava = 1, hot = 1},
+	damage_per_second = 8,
+	post_effect_color = {a = 192, r = 255, g = 64, b = 0},
+	walkable = false,
+	pointable = false,
+	diggable = false,
+	buildable_to = true,
+	is_ground_content = false,
+})
+
+-- Flowing moltenflow
+minetest.register_node("nodes:moltenflow_flowing", {
+	description = "Flowing Moltenflow",
+	tiles = {"nodes_cragstone.png"},
+	drawtype = "flowingliquid",
+	paramtype = "light",
+	paramtype2 = "flowingliquid",
+	light_source = 12,
+	liquidtype = "flowing",
+	liquid_alternative_flowing = "nodes:moltenflow_flowing",
+	liquid_alternative_source = "nodes:moltenflow",
+	liquid_viscosity = 7,
+	liquid_renewable = false,
+	groups = {liquid = 1, lava = 1, hot = 1, not_in_creative_inventory = 1},
+	damage_per_second = 8,
+	walkable = false,
+	pointable = false,
+	diggable = false,
+	buildable_to = true,
+	is_ground_content = false,
 })
