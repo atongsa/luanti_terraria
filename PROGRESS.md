@@ -265,3 +265,37 @@ Format for each entry:
 
 **Next**:
 - Day 17: Underworld / deep layer mapgen + lava.
+
+---
+
+## 2026-12-02 — Day 17: Underworld / deep layer mapgen + lava
+
+**Status**: Done
+
+**What was done**:
+- Registered underworld nodes in `mods/nodes/init.lua`:
+  - `nodes:ashrock` (deep stone equivalent).
+  - `nodes:moltenflow` (lava source, liquid with light, damage, viscosity) + flowing variant.
+- Updated mapgen in `mods/mapgen/init.lua`:
+  - Defined UNDERWORLD_TOP at Y = -90.
+  - Below that level, solid material is ashrock (with sparse molten sources).
+  - Added underworld-specific carves that create open spaces with moltenflow pools at the bottom.
+  - Limited normal caves to above the underworld boundary.
+- Updated texture placeholder notes for the new nodes.
+- All names, mechanics, and visuals original (placeholders).
+
+**Commits / files**:
+- mods/nodes/init.lua (ashrock + moltenflow registrations)
+- mods/mapgen/init.lua (deep layer logic + lava pools)
+- mods/nodes/textures/README.md (updated)
+- PROGRESS.md (this update)
+- README.md (status + testing updated)
+
+**Notes / blockers**:
+- Ashrock and moltenflow use existing cragstone texture as placeholder (will show missing/pink until dedicated art is added; liquid still functions).
+- Generation is simple but creates a distinct deep layer with solid ashrock and lava pools for exploration.
+- Please test in Luanti: Create a new world or dig/explore deep (below ~Y=-90). Confirm ashrock appears, and you encounter open areas with glowing moltenflow that damages on contact. Confirm no Lua errors in the console. Existing surface/underground generation remains unchanged.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 18: Hardmode trigger boss (Wall-of-Flesh style mechanics, original name) + world transformation.
