@@ -1,7 +1,8 @@
 -- Mapgen mod
 -- Day 3: Custom mapgen - surface + underground + basic caves (Terraria-style vertical layers)
 -- Day 9: Expanded with surface biomes (forest, desert, snow) + early-tier ore distribution
--- Original implementation: biome selection via large-scale noise, trees in forest, depth-based ores
+-- Day 17: Underworld / deep layer (ashrock solid + moltenflow lava pools)
+-- Original implementation: biome selection via large-scale noise, trees in forest, depth-based ores, deep underworld layer
 
 core.log("action", "[mapgen] Custom mapgen mod loaded")
 
@@ -21,10 +22,13 @@ local c_copral = minetest.get_content_id("nodes:copral_ore")
 local c_ferrite = minetest.get_content_id("nodes:ferrite_ore")
 local c_argentite = minetest.get_content_id("nodes:argentite_ore")
 local c_aurite = minetest.get_content_id("nodes:aurite_ore")
+local c_ashrock = minetest.get_content_id("nodes:ashrock")
+local c_molten = minetest.get_content_id("nodes:moltenflow")
 
 -- Base surface height (Y level)
 local BASE_SURFACE = 8
 local DIRT_DEPTH = 4
+local UNDERWORLD_TOP = -90  -- Deep layer starts here (Emberdeep-style underworld)
 
 -- Simple large-scale biome noise (original, no external libs)
 local function get_biome(x, z)
@@ -75,18 +79,29 @@ minetest.register_on_generated(function(minp, maxp, seed)
 				elseif y > surface - DIRT_DEPTH then
 					data[vi] = under_node
 				else
-					-- Underground stone with ore placement (early Terraria-tier feel: copper shallow, gold deeper)
-					local ore_roll = pr:next(1, 200)
-					if y > -10 and ore_roll <= 3 then
-						data[vi] = c_copral -- shallow copper-like
-					elseif y > -40 and y <= -5 and ore_roll <= 2 then
-						data[vi] = c_ferrite -- mid iron-like
-					elseif y > -80 and y <= -30 and ore_roll <= 1 then
-						data[vi] = c_argentite -- deeper silver-like
-					elseif y <= -60 and ore_roll <= 1 then
-						data[vi] = c_aurite -- deepest early gold-like
+					-- Underground / underworld
+					if y < UNDERWORLD_TOP then
+						-- Deep underworld layer: mostly ashrock, occasional molten source
+						local under_roll = pr:next(1, 120)
+						if under_roll <= 4 then
+							data[vi] = c_molten
+						else
+							data[vi] = c_ashrock
+						end
 					else
-						data[vi] = c_stone
+						-- Normal underground stone with ore placement (early Terraria-tier feel: copper shallow, gold deeper)
+						local ore_roll = pr:next(1, 200)
+						if y > -10 and ore_roll <= 3 then
+							data[vi] = c_copral -- shallow copper-like
+						elseif y > -40 and y <= -5 and ore_roll <= 2 then
+							data[vi] = c_ferrite -- mid iron-like
+						elseif y > -80 and y <= -30 and ore_roll <= 1 then
+							data[vi] = c_argentite -- deeper silver-like
+						elseif y <= -60 and ore_roll <= 1 then
+							data[vi] = c_aurite -- deepest early gold-like
+						else
+							data[vi] = c_stone
+						end
 					end
 				end
 			end
@@ -130,7 +145,7 @@ minetest.register_on_generated(function(minp, maxp, seed)
 		local cz = pr:next(minp.z, maxp.z)
 		local cy = pr:next(math.max(minp.y, -20), BASE_SURFACE - DIRT_DEPTH - 2)
 
-		if cy < BASE_SURFACE - DIRT_DEPTH then
+		if cy < BASE_SURFACE - DIRT_DEPTH and cy >= UNDERWORLD_TOP then
 			local radius = pr:next(2, 4)
 			for dy = -radius, radius do
 				for dx = -radius, radius do
@@ -149,10 +164,41 @@ minetest.register_on_generated(function(minp, maxp, seed)
 		end
 	end
 
+	-- Underworld lava pools / open spaces (larger carves filled with moltenflow below UNDERWORLD_TOP)
+	local under_attempts = 8
+	for i = 1, under_attempts do
+		local cx = pr:next(minp.x, maxp.x)
+		local cz = pr:next(minp.z, maxp.z)
+		local cy = pr:next(math.max(minp.y, UNDERWORLD_TOP - 30), UNDERWORLD_TOP - 2)
+
+		if cy < UNDERWORLD_TOP then
+			local radius = pr:next(3, 6)
+			for dy = -radius, radius do
+				for dx = -radius, radius do
+					for dz = -radius, radius do
+						if dx*dx + dy*dy + dz*dz <= radius * radius then
+							local nx, ny, nz = cx + dx, cy + dy, cz + dz
+							if nx >= minp.x and nx <= maxp.x and ny >= minp.y and ny <= maxp.y and nz >= minp.z and nz <= maxp.z and ny < UNDERWORLD_TOP then
+								local vi = area:index(nx, ny, nz)
+								if data[vi] == c_ashrock then
+									-- Fill lower part of carve with molten, upper with air (pools)
+									if ny < cy + 1 then
+										data[vi] = c_molten
+									else
+										data[vi] = c_air
+									end
+								end
+							end
+					end
+				end
+			end
+		end
+	end
+
 	vm:set_data(data)
 	vm:set_lighting({day = 0, night = 0})
 	vm:calc_lighting()
 	vm:write_to_map()
 end)
 
-core.log("action", "[mapgen] Expanded mapgen registered (biomes: forest/desert/snow, early ores, trees, caves)")
+core.log("action", "[mapgen] Expanded mapgen registered (biomes + ores + caves + underworld ashrock/moltenflow)")
