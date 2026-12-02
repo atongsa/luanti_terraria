@@ -6,7 +6,7 @@ A 3D voxel sandbox adventure game inspired by Terraria, built on the Luanti (for
 
 ## Status
 
-Day 16 complete: World progression flags (bosses defeated stored in world meta / mod storage). Defeating the Gloomseer marks it as defeated persistently. Use `/progression` to check flags. Previous features (mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
+Day 17 complete: Underworld / deep layer mapgen + lava. Below Y ≈ -90 the world becomes ashrock with moltenflow (lava) pools in open spaces. Previous features (progression flags, mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan and 30-day roadmap.
 See [PROGRESS.md](PROGRESS.md) for daily logs.
@@ -29,6 +29,7 @@ See [PROGRESS.md](PROGRESS.md) for daily logs.
 14. Test housing: Craft or `/giveme housing:glowlantern` and `/giveme housing:timberstool`. Build a small enclosed room (solid walls/floor/ceiling), place the lantern and stool inside, stand in the room and run `/checkshelter`. It should report a valid shelter. Spawn a Wayseer nearby; after a short time it should teleport into the room and show "(housed)" in its dialog. Confirm no Lua errors.
 15. Test magic: Observe the mana HUD (bottom of screen, starts at 100). Use `/mana` to check or set it. Craft or `/giveme items:sparkstaff`. Wield the Sparkstaff and left-click/use it. It should consume 15 mana and fire a green sparkbolt projectile that damages gelblobs or vanishes on solid nodes. Mana regenerates over time. Confirm no Lua errors.
 16. Test progression: Defeat the Gloomseer (as above), then use `/progression` to confirm the flag is set. Restart the world and confirm it persists. Use `/resetprogression` to clear.
+17. Test underworld: Dig or explore downward past Y ≈ -90 (or use creative / give yourself a way down). The solid material should switch to ashrock. Look for open spaces containing glowing moltenflow (lava) that deals damage on contact. Confirm no Lua errors.
 
 ## Goals
 
