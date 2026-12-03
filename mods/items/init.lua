@@ -5,6 +5,7 @@
 -- Day 11: Ranged weapon (timberbow) + pointed_arrow
 -- Day 12: Gloom Lens summon item for Gloomseer boss (usable at night)
 -- Day 15: Magic weapon prototype (sparkstaff)
+-- Day 18: Ember Guide summon item for Embermaw hardmode boss (usable in underworld)
 -- All names and designs original
 
 core.log("action", "[items] Items mod loaded")
@@ -210,4 +211,30 @@ minetest.register_tool("items:sparkstaff", {
     end,
 })
 
-core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, and sparkstaff registered")
+-- Day 18: Ember Guide - summon item for the Embermaw hardmode boss (only in underworld)
+minetest.register_craftitem("items:ember_guide", {
+    description = "Ember Guide\nUse in the underworld (deep below) to summon the Embermaw",
+    inventory_image = "items_gloom_lens.png",  -- placeholder reuse until dedicated art
+    groups = {summon = 1},
+    on_use = function(itemstack, user, pointed_thing)
+        if not user or not user:is_player() then return itemstack end
+        local pos = user:get_pos()
+        if not pos or pos.y > -70 then
+            minetest.chat_send_player(user:get_player_name(), "The Ember Guide only works deep in the underworld.")
+            return itemstack
+        end
+        -- Consume one
+        itemstack:take_item(1)
+        local spawn_pos = {
+            x = pos.x + (math.random() - 0.5) * 12,
+            y = pos.y + 4,
+            z = pos.z + (math.random() - 0.5) * 12,
+        }
+        minetest.add_entity(spawn_pos, "entities:embermaw")
+        minetest.chat_send_all("An Embermaw has been summoned in the depths!")
+        core.log("action", "[items] Embermaw summoned by " .. user:get_player_name())
+        return itemstack
+    end,
+})
+
+core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, and ember_guide registered")
