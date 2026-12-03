@@ -299,3 +299,42 @@ Format for each entry:
 
 **Next**:
 - Day 18: Hardmode trigger boss (Wall-of-Flesh style mechanics, original name) + world transformation.
+
+---
+
+## 2026-12-03 — Day 18: Hardmode trigger boss (Embermaw) + world transformation
+
+**Status**: Done
+
+**What was done**:
+- Implemented the hardmode trigger boss `entities:embermaw` (original name/design: large ash-and-molten wall-like maw) in new `mods/entities/hardmode_boss.lua` (loaded from init.lua).
+  - Advances toward the nearest player (wall-like pursuit), contact damage, periodically shoots `entities:emberbolt` projectiles.
+  - Phase 2 (below half HP): Larger visual, faster, higher damage, higher glow, chat announcement.
+  - On death: Drops `entities:ember_core` + gel residue, marks boss defeated, and sets hardmode flag (announces world transformation).
+- Added summon options:
+  - Craftable `items:ember_guide` (usable only in underworld Y < -70; consumes and spawns the boss nearby).
+  - Debug chat command `/spawnembermaw`.
+- Extended progression system with `progression.is_hardmode()` / `progression.set_hardmode()`, updated `/progression` and `/resetprogression` to include hardmode status and the new boss.
+- Added recipe for Ember Guide (Gloom Shard + ashrock + gel residue).
+- Updated texture placeholder notes.
+- All names, mechanics presentation, and visuals original (cube/sprite placeholders).
+
+**Commits / files**:
+- mods/entities/hardmode_boss.lua (new Embermaw entity + emberbolt + drop + command)
+- mods/entities/init.lua (dofile the hardmode boss file)
+- mods/progression/init.lua (hardmode flag API + Embermaw tracking)
+- mods/items/init.lua (ember_guide summon item with underworld check)
+- mods/crafting/init.lua (ember_guide recipe)
+- mods/entities/textures/README.md (updated)
+- README.md (status + testing updated)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Boss visual is a large rotating cube using existing node textures as placeholders (dark phase 1, brighter phase 2). Emberbolt uses foliage texture as glowing sprite. Can be replaced with dedicated original art later.
+- AI is simple velocity-based advance and projectile spam (original implementation of classic underworld wall-boss patterns). No multi-segment wall or advanced pathfinding yet.
+- World transformation is currently the persistent hardmode flag + global announcement. Full biome conversion (e.g., surface changes, new ores) is deferred to later days (Day 19+).
+- Please test in Luanti: Go deep (Y < -70), craft or `/giveme items:ember_guide` and use it, or `/spawnembermaw`. Fight the large cube: it advances, damages on contact, shoots emberbolts, switches to phase 2, and on death announces hardmode + drops items. Run `/progression` to confirm Embermaw defeated and Hardmode: Yes. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 19: Hardmode ores + new tools/weapons.
