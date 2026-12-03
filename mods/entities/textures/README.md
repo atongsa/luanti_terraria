@@ -7,6 +7,7 @@ Placeholder notes for original entity visuals.
 - Gloomseer boss uses `nodes_cragstone.png` (phase 1, gray cube) and switches to `nodes_turf.png` (phase 2, green) as large floating placeholders.
 - Wayseer NPC uses `nodes_timber.png` as a tall brown cube placeholder for the standing figure.
 - Sparkbolt magic projectile uses `nodes_foliage.png` as a bright green glowing sprite placeholder.
-- Future: simple original pixel art for the hopping blob, arrow shaft, large eye-like boss, humanoid NPC, and magic bolt (no external assets).
+- Embermaw hardmode boss uses `nodes_cragstone.png` (phase 1, large dark cube) and switches to `nodes_turf.png` (phase 2) as a wall-like placeholder. Emberbolt uses `nodes_foliage.png` as a glowing sprite.
+- Future: simple original pixel art for the hopping blob, arrow shaft, large eye-like boss, humanoid NPC, magic bolt, and underworld wall-maw (no external assets).
 
 All visuals are original placeholders.
