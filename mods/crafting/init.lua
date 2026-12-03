@@ -5,6 +5,7 @@
 -- Day 12: Recipe for Gloom Lens (boss summon)
 -- Day 14: Recipes for shelter furniture (glowlantern, timber stool)
 -- Day 15: Recipe for Sparkstaff magic weapon
+-- Day 18: Recipe for Ember Guide (hardmode boss summon)
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -253,4 +254,14 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, and sparkstaff")
+-- Day 18: Ember Guide (hardmode boss summon item)
+minetest.register_craft({
+    output = "items:ember_guide",
+    recipe = {
+        {"entities:gloom_shard", "nodes:ashrock", "entities:gloom_shard"},
+        {"nodes:ashrock", "entities:gel_residue", "nodes:ashrock"},
+        {"entities:gloom_shard", "nodes:ashrock", "entities:gloom_shard"},
+    }
+})
+
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, and ember guide")
