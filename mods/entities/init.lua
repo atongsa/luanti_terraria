@@ -4,6 +4,7 @@
 -- Day 12: First boss (Gloomseer) loaded from boss.lua
 -- Day 13: Basic NPC (Wayseer) loaded from npc.lua
 -- Day 15: Sparkbolt magic projectile
+-- Day 18: Hardmode trigger boss (Embermaw) loaded from hardmode_boss.lua
 -- Original name and design: green hopping blob that approaches players and damages on contact
 
 core.log("action", "[entities] Entities mod loaded")
@@ -337,4 +338,7 @@ dofile(minetest.get_modpath("entities") .. "/boss.lua")
 -- Load the basic NPC
 dofile(minetest.get_modpath("entities") .. "/npc.lua")
 
-core.log("action", "[entities] Gelblob enemy, basic melee combat, pointed_arrow projectile, Gloomseer boss, Wayseer NPC, and sparkbolt loaded")
+-- Load the hardmode trigger boss
+dofile(minetest.get_modpath("entities") .. "/hardmode_boss.lua")
+
+core.log("action", "[entities] Gelblob enemy, basic melee combat, pointed_arrow projectile, Gloomseer boss, Wayseer NPC, sparkbolt, and Embermaw hardmode boss loaded")
