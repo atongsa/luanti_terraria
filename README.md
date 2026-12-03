@@ -6,7 +6,7 @@ A 3D voxel sandbox adventure game inspired by Terraria, built on the Luanti (for
 
 ## Status
 
-Day 17 complete: Underworld / deep layer mapgen + lava. Below Y ≈ -90 the world becomes ashrock with moltenflow (lava) pools in open spaces. Previous features (progression flags, mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
+Day 18 complete: Hardmode trigger boss (Embermaw, Wall-of-Flesh style mechanics with original name/design) + world transformation flag. Defeat it in the underworld to activate hardmode. Previous features (underworld ashrock/moltenflow, progression flags, mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan and 30-day roadmap.
 See [PROGRESS.md](PROGRESS.md) for daily logs.
@@ -18,7 +18,7 @@ See [PROGRESS.md](PROGRESS.md) for daily logs.
 3. Launch Luanti, select the game, create a new world.
 4. It should generate a layered world with varying biomes: forest (turf + occasional trees), desert (sand), snow. Underground has cragstone with early ores (copral near surface, others deeper). Caves still present.
 5. Movement should feel snappier with higher jumps and floatier gravity. Falling more than ~8 blocks deals custom damage (reduced if armor equipped).
-6. Dig timber and craft a Craftbench (2x2 timber) or `/giveme crafting:craftbench`. Place it and right-click to open the 3x3 crafting grid. Craft tools from timber/cragstone/soil. Craft hide armor and gel charm from gel residue (drop from gelblobs). Craft timberbow (timber) and pointed arrows (cragstone + timber, yields 8). Craft Gloom Lens from gel residue + cragstone. Craft Glowlantern and Timber Stool for shelters. Craft Sparkstaff from gel residue + timber.
+6. Dig timber and craft a Craftbench (2x2 timber) or `/giveme crafting:craftbench`. Place it and right-click to open the 3x3 crafting grid. Craft tools from timber/cragstone/soil. Craft hide armor and gel charm from gel residue (drop from gelblobs). Craft timberbow (timber) and pointed arrows (cragstone + timber, yields 8). Craft Gloom Lens from gel residue + cragstone. Craft Glowlantern and Timber Stool for shelters. Craft Sparkstaff from gel residue + timber. Craft Ember Guide from Gloom Shard + ashrock + gel residue.
 7. Give yourself tools with `/giveme items:cragpick` (or timberaxe, soilscoop, shortblade) and confirm they dig the matching nodes at reasonable speeds and lose durability. Ores dig with cragpick.
 8. Observe the day/night cycle: lighting on the surface changes from bright day to dark night. Use `/time` to view current time of day, or `/time 0.5` (noon) / `/time 0` (midnight) to jump the clock. Confirm sky, sun, and stars appear appropriately.
 9. Test combat: `/spawnblob` to spawn a gelblob. It hops toward you and damages on close contact. Punch it (preferably with the shortblade) until it dies and drops gel residue. Confirm knockback and no Lua errors.
@@ -30,6 +30,7 @@ See [PROGRESS.md](PROGRESS.md) for daily logs.
 15. Test magic: Observe the mana HUD (bottom of screen, starts at 100). Use `/mana` to check or set it. Craft or `/giveme items:sparkstaff`. Wield the Sparkstaff and left-click/use it. It should consume 15 mana and fire a green sparkbolt projectile that damages gelblobs or vanishes on solid nodes. Mana regenerates over time. Confirm no Lua errors.
 16. Test progression: Defeat the Gloomseer (as above), then use `/progression` to confirm the flag is set. Restart the world and confirm it persists. Use `/resetprogression` to clear.
 17. Test underworld: Dig or explore downward past Y ≈ -90 (or use creative / give yourself a way down). The solid material should switch to ashrock. Look for open spaces containing glowing moltenflow (lava) that deals damage on contact. Confirm no Lua errors.
+18. Test hardmode boss: Go deep into the underworld (Y < -70). Craft or `/giveme items:ember_guide` and use it, or use `/spawnembermaw`. The large Embermaw cube will advance toward you, deal contact damage, and shoot glowing emberbolts. It has a phase 2 when damaged enough. Defeat it to drop an Ember Core + gel residue, mark the boss defeated, and activate hardmode (chat announcement "Hardmode has begun! The world transforms..."). Run `/progression` to confirm both the boss and Hardmode: Yes. Use `/resetprogression` to clear. Confirm no Lua errors.
 
 ## Goals
 
