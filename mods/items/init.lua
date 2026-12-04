@@ -6,6 +6,7 @@
 -- Day 12: Gloom Lens summon item for Gloomseer boss (usable at night)
 -- Day 15: Magic weapon prototype (sparkstaff)
 -- Day 18: Ember Guide summon item for Embermaw hardmode boss (usable in underworld)
+-- Day 19: Hardmode tools/weapons from new ores (cobaline pick, mythral blade, adamantine pick)
 -- All names and designs original
 
 core.log("action", "[items] Items mod loaded")
@@ -31,7 +32,7 @@ end
 register_basic_tool("cragpick", "Cragpick",
     "items_cragpick.png",
     {
-        cracky = {times = {[3] = 1.50}, uses = 40, maxlevel = 1},
+        cracky = {times = {[3] = 1.50, [2] = 2.0}, uses = 40, maxlevel = 1},
     },
     3
 )
@@ -237,4 +238,32 @@ minetest.register_craftitem("items:ember_guide", {
     end,
 })
 
-core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, and ember_guide registered")
+-- Day 19: Hardmode tools (require higher maxlevel to mine hardmode ores efficiently)
+-- Cobaline Pick - first hardmode pickaxe (mines hardmode ores)
+register_basic_tool("cobaline_pick", "Cobaline Pick",
+    "items_cragpick.png",  -- placeholder reuse
+    {
+        cracky = {times = {[3] = 0.80, [2] = 1.20, [1] = 1.80}, uses = 120, maxlevel = 2},
+    },
+    4
+)
+
+-- Mythral Blade - better melee weapon
+register_basic_tool("mythral_blade", "Mythral Blade",
+    "items_shortblade.png",  -- placeholder
+    {
+        snappy = {times = {[3] = 0.30, [2] = 0.50}, uses = 100, maxlevel = 2},
+    },
+    8
+)
+
+-- Adamantine Pick - top-tier hardmode pick
+register_basic_tool("adamantine_pick", "Adamantine Pick",
+    "items_cragpick.png",  -- placeholder
+    {
+        cracky = {times = {[3] = 0.50, [2] = 0.80, [1] = 1.20}, uses = 200, maxlevel = 3},
+    },
+    5
+)
+
+core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, ember_guide, and hardmode tools registered")

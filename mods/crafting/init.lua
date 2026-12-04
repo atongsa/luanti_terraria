@@ -6,6 +6,7 @@
 -- Day 14: Recipes for shelter furniture (glowlantern, timber stool)
 -- Day 15: Recipe for Sparkstaff magic weapon
 -- Day 18: Recipe for Ember Guide (hardmode boss summon)
+-- Day 19: Recipes for hardmode tools from new ores
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -264,4 +265,32 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, and ember guide")
+-- Day 19: Hardmode tools from hardmode ores
+minetest.register_craft({
+    output = "items:cobaline_pick",
+    recipe = {
+        {"nodes:cobaline_ore", "nodes:cobaline_ore", "nodes:cobaline_ore"},
+        {"", "nodes:timber", ""},
+        {"", "nodes:timber", ""},
+    }
+})
+
+minetest.register_craft({
+    output = "items:mythral_blade",
+    recipe = {
+        {"nodes:mythral_ore"},
+        {"nodes:mythral_ore"},
+        {"nodes:timber"},
+    }
+})
+
+minetest.register_craft({
+    output = "items:adamantine_pick",
+    recipe = {
+        {"nodes:adamantine_ore", "nodes:adamantine_ore", "nodes:adamantine_ore"},
+        {"", "nodes:timber", ""},
+        {"", "nodes:timber", ""},
+    }
+})
+
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, and hardmode tools")

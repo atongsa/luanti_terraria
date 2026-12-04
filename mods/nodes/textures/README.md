@@ -15,6 +15,9 @@ Place 16x16 PNG textures here with these exact names:
 - nodes_aurite_ore.png — gold-colored ore in stone (aurite)
 - nodes_ashrock.png — dark gray/reddish underworld stone (ashrock)
 - nodes_moltenflow.png — bright orange/red lava texture (moltenflow)
+- nodes_cobaline_ore.png — blue-tinted ore in stone (cobaline, hardmode)
+- nodes_mythral_ore.png — green-tinted ore in stone (mythral, hardmode)
+- nodes_adamantine_ore.png — red-tinted ore in stone (adamantine, hardmode)
 
 Until these files are added, the nodes will display the missing texture (pink/black) or fallback placeholders in-game.
 

@@ -2,6 +2,7 @@
 -- Day 3: Custom mapgen - surface + underground + basic caves (Terraria-style vertical layers)
 -- Day 9: Expanded with surface biomes (forest, desert, snow) + early-tier ore distribution
 -- Day 17: Underworld / deep layer (ashrock solid + moltenflow lava pools)
+-- Day 19: Hardmode ore placement (cobaline/mythral/adamantine) when hardmode is active
 -- Original implementation: biome selection via large-scale noise, trees in forest, depth-based ores, deep underworld layer
 
 core.log("action", "[mapgen] Custom mapgen mod loaded")
@@ -24,6 +25,9 @@ local c_argentite = minetest.get_content_id("nodes:argentite_ore")
 local c_aurite = minetest.get_content_id("nodes:aurite_ore")
 local c_ashrock = minetest.get_content_id("nodes:ashrock")
 local c_molten = minetest.get_content_id("nodes:moltenflow")
+local c_cobaline = minetest.get_content_id("nodes:cobaline_ore")
+local c_mythral = minetest.get_content_id("nodes:mythral_ore")
+local c_adamantine = minetest.get_content_id("nodes:adamantine_ore")
 
 -- Base surface height (Y level)
 local BASE_SURFACE = 8
@@ -49,6 +53,7 @@ minetest.register_on_generated(function(minp, maxp, seed)
 	local area = VoxelArea:new{MinEdge = emin, MaxEdge = emax}
 	local data = vm:get_data()
 	local pr = PseudoRandom(seed + minp.x + minp.z * 100)
+	local is_hardmode = progression and progression.is_hardmode and progression.is_hardmode()
 
 	-- Generate layered terrain with biomes
 	for z = minp.z, maxp.z do
@@ -89,18 +94,32 @@ minetest.register_on_generated(function(minp, maxp, seed)
 							data[vi] = c_ashrock
 						end
 					else
-						-- Normal underground stone with ore placement (early Terraria-tier feel: copper shallow, gold deeper)
+						-- Normal underground stone with ore placement
 						local ore_roll = pr:next(1, 200)
-						if y > -10 and ore_roll <= 3 then
-							data[vi] = c_copral -- shallow copper-like
-						elseif y > -40 and y <= -5 and ore_roll <= 2 then
-							data[vi] = c_ferrite -- mid iron-like
-						elseif y > -80 and y <= -30 and ore_roll <= 1 then
-							data[vi] = c_argentite -- deeper silver-like
-						elseif y <= -60 and ore_roll <= 1 then
-							data[vi] = c_aurite -- deepest early gold-like
+						if is_hardmode then
+							-- Hardmode ores (original depth tiers: cobaline shallower, adamantine deeper)
+							if y > -30 and ore_roll <= 5 then
+								data[vi] = c_cobaline
+							elseif y > -60 and y <= -15 and ore_roll <= 4 then
+								data[vi] = c_mythral
+							elseif y <= -40 and ore_roll <= 3 then
+								data[vi] = c_adamantine
+							else
+								data[vi] = c_stone
+							end
 						else
-							data[vi] = c_stone
+							-- Early-tier ores (pre-hardmode)
+							if y > -10 and ore_roll <= 3 then
+								data[vi] = c_copral
+							elseif y > -40 and y <= -5 and ore_roll <= 2 then
+								data[vi] = c_ferrite
+							elseif y > -80 and y <= -30 and ore_roll <= 1 then
+								data[vi] = c_argentite
+							elseif y <= -60 and ore_roll <= 1 then
+								data[vi] = c_aurite
+							else
+								data[vi] = c_stone
+							end
 						end
 					end
 				end
@@ -132,13 +151,12 @@ minetest.register_on_generated(function(minp, maxp, seed)
 							end
 						end
 					end
-				end
+			end
 			end
 		end
 	end
 
 	-- Basic caves: carve small random voids in the underground stone layer
-	-- (Terraria-style underground exploration feel, original simple implementation)
 	local cave_attempts = 15
 	for i = 1, cave_attempts do
 		local cx = pr:next(minp.x, maxp.x)
@@ -154,7 +172,8 @@ minetest.register_on_generated(function(minp, maxp, seed)
 							local nx, ny, nz = cx + dx, cy + dy, cz + dz
 							if nx >= minp.x and nx <= maxp.x and ny >= minp.y and ny <= maxp.y and nz >= minp.z and nz <= maxp.z then
 								local vi = area:index(nx, ny, nz)
-								if data[vi] == c_stone or data[vi] == c_copral or data[vi] == c_ferrite or data[vi] == c_argentite or data[vi] == c_aurite then
+								if data[vi] == c_stone or data[vi] == c_copral or data[vi] == c_ferrite or data[vi] == c_argentite or data[vi] == c_aurite or
+								   data[vi] == c_cobaline or data[vi] == c_mythral or data[vi] == c_adamantine then
 									data[vi] = c_air
 								end
 							end
@@ -201,4 +220,45 @@ minetest.register_on_generated(function(minp, maxp, seed)
 	vm:write_to_map()
 end)
 
-core.log("action", "[mapgen] Expanded mapgen registered (biomes + ores + caves + underworld ashrock/moltenflow)")
+-- Day 19: Simple hardmode ore conversion for existing areas (called on hardmode start)
+function mapgen.spawn_hardmode_ores_near(center, radius)
+	if not center then return end
+	radius = radius or 30
+	local count = 0
+	for dx = -radius, radius, 3 do
+		for dz = -radius, radius, 3 do
+			for dy = -40, 5 do
+				local p = {x = center.x + dx, y = center.y + dy, z = center.z + dz}
+				local node = minetest.get_node(p)
+				if node.name == "nodes:cragstone" and math.random(1, 12) == 1 then
+					local y = p.y
+					if y > -25 then
+						minetest.set_node(p, {name = "nodes:cobaline_ore"})
+					elseif y > -55 then
+						minetest.set_node(p, {name = "nodes:mythral_ore"})
+					else
+						minetest.set_node(p, {name = "nodes:adamantine_ore"})
+					end
+					count = count + 1
+				end
+			end
+		end
+	end
+	core.log("action", "[mapgen] Spawned ~" .. count .. " hardmode ores near " .. minetest.pos_to_string(center))
+	return count
+end
+
+minetest.register_chatcommand("spawnhardmodeores", {
+	description = "Spawn hardmode ores near you (testing; requires hardmode)",
+	func = function(name)
+		if not progression or not progression.is_hardmode() then
+			return false, "Hardmode is not active."
+		end
+		local player = minetest.get_player_by_name(name)
+		if not player then return false, "Player not found." end
+		local count = mapgen.spawn_hardmode_ores_near(player:get_pos(), 40)
+		return true, "Spawned hardmode ores nearby (" .. (count or 0) .. " nodes). Dig with a hardmode pick."
+	end,
+})
+
+core.log("action", "[mapgen] Expanded mapgen registered (biomes + ores + caves + underworld + hardmode ores)")

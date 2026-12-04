@@ -1,5 +1,6 @@
 -- Day 16: World progression flags (bosses defeated stored in world meta / mod storage)
 -- Day 18: Hardmode flag + Embermaw boss tracking
+-- Day 19: Trigger hardmode ore conversion on hardmode activation
 -- Uses core.get_mod_storage() for persistent per-world flags.
 
 progression = progression or {}
@@ -33,6 +34,16 @@ function progression.set_hardmode(enabled)
         storage:set_string("hardmode", "true")
         core.log("action", "[progression] Hardmode activated")
         minetest.chat_send_all("Hardmode has begun! The world transforms...")
+        -- Day 19: Spawn hardmode ores near players
+        if mapgen and mapgen.spawn_hardmode_ores_near then
+            for _, player in ipairs(minetest.get_connected_players()) do
+                local pos = player:get_pos()
+                if pos then
+                    mapgen.spawn_hardmode_ores_near(pos, 50)
+                end
+            end
+            minetest.chat_send_all("Hardmode ores are appearing underground near you! Use /spawnhardmodeores if needed.")
+        end
     else
         storage:set_string("hardmode", "")
         core.log("action", "[progression] Hardmode deactivated")

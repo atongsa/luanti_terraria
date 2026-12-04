@@ -2,6 +2,7 @@
 -- Day 2: Basic nodes - soil (dirt), turf (grass), cragstone (stone), timber (wood), foliage (leaves)
 -- Day 9: Added sand, snow, and early-tier ore nodes (original names)
 -- Day 17: Added ashrock (underworld stone) and moltenflow (lava) for deep layer
+-- Day 19: Hardmode ores (cobaline, mythral, adamantine) that appear after hardmode
 -- All names and designs original
 
 core.log("action", "[nodes] Nodes mod loaded")
@@ -152,4 +153,32 @@ minetest.register_node("nodes:moltenflow_flowing", {
 	diggable = false,
 	buildable_to = true,
 	is_ground_content = false,
+})
+
+-- Day 19: Hardmode ores (original names; appear after hardmode / Embermaw defeat)
+-- Cobaline (cobalt-like, first hardmode tier)
+minetest.register_node("nodes:cobaline_ore", {
+	description = "Cobaline Ore",
+	tiles = {"nodes_cragstone.png"}, -- placeholder; blue-tinted later
+	groups = {cracky = 2, stone = 1, cobaline = 1, hardmode_ore = 1},
+	is_ground_content = true,
+	drop = "nodes:cobaline_ore",
+})
+
+-- Mythral (mythril-like, mid hardmode tier)
+minetest.register_node("nodes:mythral_ore", {
+	description = "Mythral Ore",
+	tiles = {"nodes_cragstone.png"}, -- placeholder; green-tinted later
+	groups = {cracky = 2, stone = 1, mythral = 1, hardmode_ore = 1},
+	is_ground_content = true,
+	drop = "nodes:mythral_ore",
+})
+
+-- Adamantine (adamantite-like, high hardmode tier)
+minetest.register_node("nodes:adamantine_ore", {
+	description = "Adamantine Ore",
+	tiles = {"nodes_cragstone.png"}, -- placeholder; red-tinted later
+	groups = {cracky = 2, stone = 1, adamantine = 1, hardmode_ore = 1},
+	is_ground_content = true,
+	drop = "nodes:adamantine_ore",
 })

@@ -338,3 +338,51 @@ Format for each entry:
 
 **Next**:
 - Day 19: Hardmode ores + new tools/weapons.
+
+---
+
+## 2026-12-04 — Day 19: Hardmode ores + new tools/weapons
+
+**Status**: Done
+
+**What was done**:
+- Registered three original hardmode ore nodes in `mods/nodes/init.lua`:
+  - `nodes:cobaline_ore` (cobalt-like, shallower hardmode)
+  - `nodes:mythral_ore` (mythril-like, mid)
+  - `nodes:adamantine_ore` (adamantite-like, deeper)
+  - All use cracky=2 so early tools (maxlevel=1) cannot mine them efficiently; hardmode tools can.
+- Updated mapgen in `mods/mapgen/init.lua`:
+  - Places the hardmode ores in underground layers only when `progression.is_hardmode()` is true (depth-tiered).
+  - Added `mapgen.spawn_hardmode_ores_near(pos, radius)` for converting existing stone to hardmode ores.
+  - Chat command `/spawnhardmodeores` for testing.
+  - mapgen now depends on progression.
+- Added new hardmode tools in `mods/items/init.lua`:
+  - `items:cobaline_pick` (maxlevel=2, better durability/speed on cracky)
+  - `items:mythral_blade` (higher melee damage)
+  - `items:adamantine_pick` (maxlevel=3, best pick)
+- Added shaped recipes in `mods/crafting/init.lua` for the three tools (from the corresponding ores + timber).
+- Hooked progression.set_hardmode(true) to automatically spawn ores near connected players.
+- Updated texture placeholder READMEs.
+- All names, mechanics, and visuals original (placeholders reuse existing textures).
+
+**Commits / files**:
+- mods/nodes/init.lua (cobaline/mythral/adamantine ore registrations)
+- mods/mapgen/init.lua (hardmode ore placement in generation + spawn helper + command)
+- mods/mapgen/mod.conf (added progression dependency)
+- mods/items/init.lua (hardmode tools: cobaline_pick, mythral_blade, adamantine_pick)
+- mods/crafting/init.lua (recipes for the new tools)
+- mods/progression/init.lua (call ore spawn on hardmode activation)
+- mods/nodes/textures/README.md (updated)
+- mods/items/textures/README.md (updated)
+- README.md (status + testing updated)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Ores use existing cragstone texture as placeholder (will show missing/pink until dedicated blue/green/red art is added).
+- Tools reuse early tool inventory images as placeholders.
+- Existing world conversion is local (near players on hardmode start or via command); newly generated chunks after hardmode automatically include the ores. Full-world conversion can be refined later.
+- Please test in Luanti: Activate hardmode (defeat Embermaw or set via progression if needed), then dig underground or run `/spawnhardmodeores`. Confirm hardmode ores appear. Early cragpick should dig them slowly or poorly; craft or `/giveme items:cobaline_pick` (etc.) and confirm faster mining + higher durability. Craft the mythral_blade and test higher punch damage. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 20: Invasion / event system skeleton (Blood Moon style).

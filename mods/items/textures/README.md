@@ -25,6 +25,11 @@ Simple solid-color 16x16 PNG placeholders.
 ## Magic (Day 15)
 - `items_sparkstaff.png` — bright cyan or green (sparkstaff magic weapon; placeholder)
 
+## Hardmode Tools (Day 19)
+- `items_cobaline_pick.png` — blue-gray (cobaline pick; currently reuses cragpick placeholder)
+- `items_mythral_blade.png` — green-gray (mythral blade; currently reuses shortblade placeholder)
+- `items_adamantine_pick.png` — red-gray (adamantine pick; currently reuses cragpick placeholder)
+
 These are original solid-color placeholders (similar to node textures). Replace with better original pixel art later.
 
 Items reference these via `inventory_image`. If a file is missing, Luanti shows a missing-texture indicator until added.
