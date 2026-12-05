@@ -6,7 +6,7 @@ A 3D voxel sandbox adventure game inspired by Terraria, built on the Luanti (for
 
 ## Status
 
-Day 19 complete: Hardmode ores (cobaline, mythral, adamantine) + new tools/weapons. Ores generate in new underground chunks after hardmode and can be spawned near players. New picks (cobaline_pick, adamantine_pick) and mythral_blade crafted from the ores; higher-tier tools required to mine them efficiently. Previous features (Embermaw hardmode boss, underworld, progression flags, mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
+Day 20 complete: Invasion / event system skeleton (Blood Moon style). New `events` mod implements Gloomtide — a rare night event that tints the sky red and increases gelblob spawn rates near players. Auto-triggers with low chance on nights, ends at dawn; force with commands. Previous features (hardmode ores/tools, Embermaw hardmode boss, underworld, progression flags, mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan and 30-day roadmap.
 See [PROGRESS.md](PROGRESS.md) for daily logs.
@@ -32,6 +32,7 @@ See [PROGRESS.md](PROGRESS.md) for daily logs.
 17. Test underworld: Dig or explore downward past Y ≈ -90 (or use creative / give yourself a way down). The solid material should switch to ashrock. Look for open spaces containing glowing moltenflow (lava) that deals damage on contact. Confirm no Lua errors.
 18. Test hardmode boss: Go deep into the underworld (Y < -70). Craft or `/giveme items:ember_guide` and use it, or use `/spawnembermaw`. The large Embermaw cube will advance toward you, deal contact damage, and shoot glowing emberbolts. It has a phase 2 when damaged enough. Defeat it to drop an Ember Core + gel residue, mark the boss defeated, and activate hardmode (chat announcement "Hardmode has begun! The world transforms..."). Run `/progression` to confirm both the boss and Hardmode: Yes. Use `/resetprogression` to clear. Confirm no Lua errors.
 19. Test hardmode ores + tools: After hardmode is active, dig underground (or explore new chunks) to find cobaline/mythral/adamantine ores, or use `/spawnhardmodeores` (near you). Early tools (cragpick) struggle with them; craft or `/giveme items:cobaline_pick` (and higher) to mine efficiently. Craft the mythral_blade for better melee. Confirm ores drop, tools dig faster with higher durability, and no Lua errors.
+20. Test Gloomtide event: Use `/startgloomtide` (works any time; auto-starts rarely on nights). Sky should tint dark red and gelblobs should spawn more frequently near you. Use `/eventstatus` to check. Use `/time 0.5` to reach day and confirm it ends (or `/stopgloomtide`). Confirm chat announcements and no Lua errors.
 
 ## Goals
 
