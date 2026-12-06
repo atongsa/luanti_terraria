@@ -1,6 +1,7 @@
 -- Day 16: World progression flags (bosses defeated stored in world meta / mod storage)
 -- Day 18: Hardmode flag + Embermaw boss tracking
 -- Day 19: Trigger hardmode ore conversion on hardmode activation
+-- Day 21: Track Cogmaw mechanical boss
 -- Uses core.get_mod_storage() for persistent per-world flags.
 
 progression = progression or {}
@@ -8,7 +9,7 @@ progression = progression or {}
 local storage = core.get_mod_storage()
 
 -- Early-game known bosses (expand later for hardmode etc.)
-local KNOWN_BOSSES = {"gloomseer", "embermaw"}
+local KNOWN_BOSSES = {"gloomseer", "embermaw", "cogmaw"}
 
 function progression.is_boss_defeated(boss_id)
     if not boss_id or boss_id == "" then return false end
