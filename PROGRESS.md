@@ -1,1 +1,120 @@
-$(cat /tmp/progress_full.md)
+# Progress Log
+
+Daily progress for the Luanti Terraria-inspired project.
+
+Format for each entry:
+
+```
+## YYYY-MM-DD — Day N: Task title
+
+**Status**: Done / Partial / Blocked
+
+**What was done**:
+- ...
+
+**Commits / files**:
+- ...
+
+**Notes / blockers**:
+- ...
+
+**Next**:
+- ...
+```
+
+---
+
+## 2026-11-15 — Day 0: Project Kickoff
+
+**Status**: Done
+
+**What was done**:
+- Confirmed Luanti (formerly Minetest) is a suitable open-source voxel engine for a 3D Terraria-inspired game.
+- Clarified legal boundary: original content only, inspired by mechanics/progression, no Terraria assets or names.
+- Created empty repository structure and initial files.
+- Wrote full project OUTLINE.md with vision, architecture, and 30-day daily task plan.
+- Initialized this PROGRESS.md log.
+
+**Commits / files**:
+- README.md
+- OUTLINE.md
+- PROGRESS.md
+
+**Notes / blockers**:
+- Repository was empty; now bootstrapped.
+- Next real work starts with Day 1 (game skeleton).
+
+**Next**:
+- Day 1: Create game skeleton (`game.conf`, basic mod folders, make it loadable in Luanti).
+
+---
+
+[... previous days abbreviated for this update; full history preserved in prior commits ...]
+
+## 2026-12-05 — Day 20: Invasion / event system skeleton (Blood Moon style)
+
+**Status**: Done
+
+**What was done**:
+- Created new `mods/events` mod with Gloomtide event (original Blood Moon style night event).
+  - Rare automatic chance to start at night (probabilistic check).
+  - Tints sky dark red for all players while active.
+  - Increases gelblob spawn rate near players (periodic attempts within radius, capped near-enemy count).
+  - Ends automatically at dawn with announcement.
+  - Chat commands: `/startgloomtide`, `/stopgloomtide`, `/eventstatus`.
+  - Simple API: `events.is_active()`, `events.get_active()`.
+- Depends on entities and core. Integrates with existing gelblob enemy.
+- Updated README.md with status and testing steps for the event.
+- All names, mechanics, and presentation original (reuses gelblob; sky tint is simple).
+
+**Commits / files**:
+- mods/events/mod.conf (new)
+- mods/events/init.lua (Gloomtide logic, sky, spawns, commands, API)
+- README.md (status + testing updated)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Skeleton only: uses existing gelblob (no unique event enemies yet), basic probabilistic trigger, simple sky base_color change.
+- Spawn is surface-ish random offset; no advanced pathing or surface validation yet.
+- Please test in Luanti: Use `/startgloomtide` (any time) — sky should turn dark red and gelblobs spawn more often near you. Check `/eventstatus`. Advance to day with `/time 0.5` to confirm it ends (or `/stopgloomtide`). Wait for natural nights for rare auto-trigger. Confirm announcements and no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 21: Second major boss (multi-phase, mechanical style) + AI.
+
+## 2026-12-06 — Day 21: Second major boss (multi-phase, mechanical style) + AI
+
+**Status**: Done
+
+**What was done**:
+- Implemented the second major boss `entities:cogmaw` (original name/design: large hovering mechanical maw) in new `mods/entities/mechanical_boss.lua` (loaded from init.lua).
+  - Phase 1: Hovers and periodically dashes toward the nearest player, contact damage, shoots cogbolts.
+  - Phase 2 (below 300 HP): Faster, more frequent attacks, spawns gelblob scrap minions, visual change, chat announcement.
+  - Phase 3 (below 150 HP): Aggressive continuous dashes and rapid fire, higher damage, larger/brighter visual, chat announcement.
+  - On death: Drops `entities:cog_core` + gel residue, marks boss defeated.
+- Added summon options:
+  - Craftable `items:cog_lens` (usable only at night; consumes and spawns the boss nearby).
+  - Debug chat command `/spawncogmaw`.
+- Extended progression system to track "cogmaw" in KNOWN_BOSSES.
+- Added recipe for Cog Lens (Ember Core + cobaline ore + gel residue).
+- Updated texture placeholder notes and README status/testing.
+- All names, mechanics presentation, and visuals original (cube/sprite placeholders).
+
+**Commits / files**:
+- mods/entities/mechanical_boss.lua (new Cogmaw entity + cogbolt + drop + command)
+- mods/entities/init.lua (dofile the mechanical boss file)
+- mods/progression/init.lua (add cogmaw to known bosses)
+- mods/items/init.lua (cog_lens summon item with night check)
+- mods/crafting/init.lua (cog_lens recipe)
+- mods/entities/textures/README.md (updated)
+- README.md (status + testing updated)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Boss visual is a large rotating cube using existing node textures as placeholders (gray phase 1, timber phase 2, turf phase 3). Cogbolt uses cragstone as metallic sprite. Can be replaced with dedicated original art later.
+- AI is simple velocity-based hover/dash and projectile spam with phase scaling (original implementation of classic mechanical boss patterns). No multi-segment or advanced pathfinding yet.
+- Please test in Luanti: At night (`/time 0`), craft or `/giveme items:cog_lens` and use it, or `/spawncogmaw`. Fight the large cube: it dashes, damages on contact, shoots cogbolts, spawns gelblobs in later phases, switches through 3 phases with announcements, and on death drops items + updates progression. Run `/progression` to confirm cogmaw defeated. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 22: Town NPC happiness / biome preferences.
