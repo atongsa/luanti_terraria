@@ -7,6 +7,7 @@
 -- Day 15: Magic weapon prototype (sparkstaff)
 -- Day 18: Ember Guide summon item for Embermaw hardmode boss (usable in underworld)
 -- Day 19: Hardmode tools/weapons from new ores (cobaline pick, mythral blade, adamantine pick)
+-- Day 21: Cog Lens summon item for Cogmaw mechanical boss (usable at night)
 -- All names and designs original
 
 core.log("action", "[items] Items mod loaded")
@@ -266,4 +267,32 @@ register_basic_tool("adamantine_pick", "Adamantine Pick",
     5
 )
 
-core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, ember_guide, and hardmode tools registered")
+-- Day 21: Cog Lens - summon item for the Cogmaw mechanical boss (only at night)
+minetest.register_craftitem("items:cog_lens", {
+    description = "Cog Lens\nUse at night to summon the Cogmaw",
+    inventory_image = "items_gloom_lens.png",  -- placeholder reuse until dedicated art
+    groups = {summon = 1},
+    on_use = function(itemstack, user, pointed_thing)
+        if not user or not user:is_player() then return itemstack end
+        local tod = minetest.get_timeofday()
+        local is_night = (tod < 0.25 or tod > 0.75)
+        if not is_night then
+            minetest.chat_send_player(user:get_player_name(), "The Cog Lens only works at night.")
+            return itemstack
+        end
+        -- Consume one
+        itemstack:take_item(1)
+        local pos = user:get_pos()
+        if pos then
+            pos.y = pos.y + 7
+            pos.x = pos.x + (math.random() - 0.5) * 12
+            pos.z = pos.z + (math.random() - 0.5) * 12
+            minetest.add_entity(pos, "entities:cogmaw")
+            minetest.chat_send_all("A Cogmaw has been summoned!")
+            core.log("action", "[items] Cogmaw summoned by " .. user:get_player_name())
+        end
+        return itemstack
+    end,
+})
+
+core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, ember_guide, hardmode tools, and cog_lens registered")
