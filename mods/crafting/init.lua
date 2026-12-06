@@ -7,6 +7,7 @@
 -- Day 15: Recipe for Sparkstaff magic weapon
 -- Day 18: Recipe for Ember Guide (hardmode boss summon)
 -- Day 19: Recipes for hardmode tools from new ores
+-- Day 21: Recipe for Cog Lens (mechanical boss summon)
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -293,4 +294,14 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, and hardmode tools")
+-- Day 21: Cog Lens (mechanical boss summon item)
+minetest.register_craft({
+    output = "items:cog_lens",
+    recipe = {
+        {"entities:ember_core", "nodes:cobaline_ore", "entities:ember_core"},
+        {"nodes:cobaline_ore", "entities:gel_residue", "nodes:cobaline_ore"},
+        {"entities:ember_core", "nodes:cobaline_ore", "entities:ember_core"},
+    }
+})
+
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, and cog lens")
