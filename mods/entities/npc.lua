@@ -1,19 +1,30 @@
 -- Day 13: Basic NPC (Wayseer - Guide equivalent)
 -- Day 14: Integrated with housing/shelter system (prefers valid rooms)
+-- Day 22: Town NPC happiness / biome preferences (Wayseer likes forest, dislikes desert)
 -- Original name/design: tall standing figure that offers tips via dialog formspec.
 -- Does not attack; right-click to talk. Spawns via command or naturally near surface on first join.
 -- Will try to move into a valid shelter if one is nearby.
+-- Happiness affects dialog tone and status display.
 
 local WAYSEER_TIPS = {
-    "Welcome, traveler. The world is vast and layered. Dig carefully.",
-    "Gelblobs hop toward you and damage on contact. Punch them with a shortblade.",
-    "Craft a Craftbench from timber to unlock better recipes.",
-    "Hide armor reduces damage. Equip it with /equip after crafting from gel residue.",
-    "The Timberbow fires pointed arrows. Aim carefully and keep ammunition stocked.",
-    "At night, a Gloomseer may appear if you are wounded. Use a Gloom Lens to summon it deliberately.",
-    "Explore different surface biomes: forests, deserts, and snowy lands.",
-    "Deeper underground holds rarer ores. Bring a strong pickaxe.",
-    "Build a small enclosed shelter with a Glowlantern and Timber Stool so I can stay nearby.",
+    happy = {
+        "The forest feels right. I am glad to be here with you.",
+        "This shelter is comfortable. Ask me anything, traveler.",
+        "The layered world holds many secrets. Dig carefully and explore the forests.",
+        "You are doing well. Keep building and crafting.",
+    },
+    neutral = {
+        "Welcome, traveler. The world is vast and layered. Dig carefully.",
+        "Gelblobs hop toward you and damage on contact. Punch them with a shortblade.",
+        "Craft a Craftbench from timber to unlock better recipes.",
+        "Explore different surface biomes: forests, deserts, and snowy lands.",
+    },
+    unhappy = {
+        "This place is not ideal. A forest shelter would be better.",
+        "I prefer the trees and soft ground of the forest.",
+        "The open desert feels harsh. Perhaps we can move?",
+        "Build a proper shelter with a Glowlantern and Timber Stool.",
+    },
 }
 
 minetest.register_entity("entities:wayseer", {
@@ -29,13 +40,20 @@ minetest.register_entity("entities:wayseer", {
     },
     idle_timer = 0,
     house_timer = 0,
+    happiness_timer = 0,
     housed = false,
+    happiness_score = 50,
+    happiness_label = "neutral",
+    current_biome = "forest",
 
     on_activate = function(self, staticdata)
         self.object:set_armor_groups({fleshy = 100})
         self.idle_timer = math.random() * 3
         self.house_timer = 0
+        self.happiness_timer = 0
         self.housed = false
+        self.happiness_score = 50
+        self.happiness_label = "neutral"
         -- Slight hover so it stands on ground
         self.object:set_acceleration({x = 0, y = -9.8, z = 0})
         core.log("action", "[entities] Wayseer activated")
@@ -44,6 +62,7 @@ minetest.register_entity("entities:wayseer", {
     on_step = function(self, dtime)
         self.idle_timer = self.idle_timer + dtime
         self.house_timer = self.house_timer + dtime
+        self.happiness_timer = self.happiness_timer + dtime
         local pos = self.object:get_pos()
         if not pos then return end
 
@@ -72,6 +91,15 @@ minetest.register_entity("entities:wayseer", {
             end
         end
 
+        -- Recalculate happiness periodically
+        if self.happiness_timer > 5 and biomes and biomes.calculate_happiness then
+            self.happiness_timer = 0
+            local score, label, biome = biomes.calculate_happiness("wayseer", pos, self.housed)
+            self.happiness_score = score
+            self.happiness_label = label
+            self.current_biome = biome or "unknown"
+        end
+
         -- Idle slight bob or random look (simple velocity zero most of the time)
         if not self.housed and self.idle_timer > 4 then
             local vel = {
@@ -93,14 +121,24 @@ minetest.register_entity("entities:wayseer", {
     on_rightclick = function(self, clicker)
         if not clicker or not clicker:is_player() then return end
         local name = clicker:get_player_name()
-        local tip = WAYSEER_TIPS[math.random(#WAYSEER_TIPS)]
+
+        local tips = WAYSEER_TIPS.neutral
+        if self.happiness_label == "ecstatic" or self.happiness_label == "happy" then
+            tips = WAYSEER_TIPS.happy
+        elseif self.happiness_label == "unhappy" or self.happiness_label == "miserable" then
+            tips = WAYSEER_TIPS.unhappy
+        end
+        local tip = tips[math.random(#tips)]
+
         local status = self.housed and " (housed)" or " (needs shelter)"
+        local happy_status = string.format(" [%s: %d/100 in %s]", self.happiness_label, self.happiness_score, self.current_biome)
+
         local formspec = "size[8,6]" ..
-            "label[0.5,0.5;Wayseer" .. status .. "]" ..
+            "label[0.5,0.5;Wayseer" .. status .. happy_status .. "]" ..
             "textarea[0.5,1.2;7,3.5;;" .. minetest.formspec_escape(tip) .. ";]" ..
             "button_exit[3,5;2,0.8;close;Close]"
         minetest.show_formspec(name, "entities:wayseer_dialog", formspec)
-        core.log("action", "[entities] Wayseer dialog opened for " .. name)
+        core.log("action", "[entities] Wayseer dialog opened for " .. name .. " (happiness " .. self.happiness_score .. ")")
     end,
 
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir)
@@ -122,6 +160,36 @@ minetest.register_chatcommand("spawnwayseer", {
         pos.x = pos.x + 2
         minetest.add_entity(pos, "entities:wayseer")
         return true, "Spawned Wayseer"
+    end,
+})
+
+-- Check happiness of nearest Wayseer
+minetest.register_chatcommand("npchappiness", {
+    description = "Check the happiness of the nearest Wayseer NPC",
+    func = function(name)
+        local player = minetest.get_player_by_name(name)
+        if not player then return false, "Player not found" end
+        local ppos = player:get_pos()
+        local nearest = nil
+        local min_dist = 32
+        for _, obj in ipairs(minetest.get_objects_inside_radius(ppos, 32)) do
+            local ent = obj:get_luaentity()
+            if ent and ent.name == "entities:wayseer" then
+                local dist = vector.distance(ppos, obj:get_pos())
+                if dist < min_dist then
+                    min_dist = dist
+                    nearest = ent
+                end
+            end
+        end
+        if not nearest then
+            return false, "No Wayseer nearby."
+        end
+        return true, string.format("Wayseer happiness: %d/100 (%s) in %s biome%s",
+            nearest.happiness_score,
+            nearest.happiness_label,
+            nearest.current_biome,
+            nearest.housed and " (housed)" or " (unsheltered)")
     end,
 })
 
@@ -151,4 +219,4 @@ minetest.register_on_joinplayer(function(player)
     end)
 end)
 
-core.log("action", "[entities] Wayseer NPC registered (with housing integration)")
+core.log("action", "[entities] Wayseer NPC registered (with housing + happiness integration)")
