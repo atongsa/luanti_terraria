@@ -6,7 +6,7 @@ A 3D voxel sandbox adventure game inspired by Terraria, built on the Luanti (for
 
 ## Status
 
-Day 21 complete: Second major boss (multi-phase, mechanical style). New `entities:cogmaw` (Cogmaw) is a hovering mechanical maw with 3 phases of increasing aggression (dashes, cogbolts, scrap minions). Summon with Cog Lens at night or `/spawncogmaw`. Drops Cog Core and marks progression. Previous features (Gloomtide event, hardmode ores/tools, Embermaw hardmode boss, underworld, progression flags, mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
+Day 22 complete: Town NPC happiness / biome preferences. Wayseer now tracks happiness based on current biome (prefers forest, dislikes desert), shelter status, and nearby crowding. Happiness affects dialog tips and is shown in the formspec. Use `/npchappiness` to check. Previous features (Cogmaw mechanical boss, Gloomtide event, hardmode ores/tools, Embermaw hardmode boss, underworld, progression flags, mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan and 30-day roadmap.
 See [PROGRESS.md](PROGRESS.md) for daily logs.
@@ -34,6 +34,7 @@ See [PROGRESS.md](PROGRESS.md) for daily logs.
 19. Test hardmode ores + tools: After hardmode is active, dig underground (or explore new chunks) to find cobaline/mythral/adamantine ores, or use `/spawnhardmodeores` (near you). Early tools (cragpick) struggle with them; craft or `/giveme items:cobaline_pick` (and higher) to mine efficiently. Craft the mythral_blade for better melee. Confirm ores drop, tools dig faster with higher durability, and no Lua errors.
 20. Test Gloomtide event: Use `/startgloomtide` (works any time; auto-starts rarely on nights). Sky should tint dark red and gelblobs should spawn more frequently near you. Use `/eventstatus` to check. Use `/time 0.5` to reach day and confirm it ends (or `/stopgloomtide`). Confirm chat announcements and no Lua errors.
 21. Test mechanical boss: At night (`/time 0`), craft or `/giveme items:cog_lens` and use it, or use `/spawncogmaw`. The large Cogmaw cube hovers, dashes toward you, shoots cogbolts, and in later phases spawns gelblob minions while accelerating. It has three phases with chat announcements and visual changes. Defeat it to drop a Cog Core + gel residue and mark the boss defeated. Run `/progression` to confirm cogmaw is listed. Confirm no Lua errors.
+22. Test NPC happiness: Spawn a Wayseer (`/spawnwayseer`). Right-click it to see happiness status and biome in the dialog. Use `/npchappiness` for a chat summary. Move to a desert (sand surface) and wait a few seconds — happiness should drop and tips become more negative. Build a valid shelter in a forest and confirm it rises (housed + preferred biome). Confirm no Lua errors.
 
 ## Goals
 
