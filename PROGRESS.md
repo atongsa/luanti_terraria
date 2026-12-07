@@ -118,3 +118,37 @@ Format for each entry:
 
 **Next**:
 - Day 22: Town NPC happiness / biome preferences.
+
+## 2026-12-07 — Day 22: Town NPC happiness / biome preferences
+
+**Status**: Done
+
+**What was done**:
+- Extended `mods/biomes` with biome detection helper (`biomes.get_biome`) matching mapgen noise and a happiness calculation API (`biomes.calculate_happiness`).
+  - Wayseer preferences: forest +25, snow 0, desert -20.
+  - Score factors: biome modifier, housed bonus/penalty, simple nearby crowding check.
+  - Returns score (0-100) + label (miserable/unhappy/neutral/happy/ecstatic) + biome.
+- Integrated into Wayseer NPC (`mods/entities/npc.lua`):
+  - Periodic happiness recalculation.
+  - Dialog formspec shows happiness status, score, and current biome.
+  - Tips vary by happiness level (positive when happy, complaining when unhappy).
+  - New chat command `/npchappiness` to query nearest Wayseer.
+- Updated entities mod.conf to depend on biomes.
+- Updated README.md status and added testing step for happiness.
+- All names, mechanics, and presentation original.
+
+**Commits / files**:
+- mods/biomes/init.lua (biome helper + happiness API)
+- mods/entities/mod.conf (depend on biomes)
+- mods/entities/npc.lua (happiness tracking, dialog, command)
+- README.md (status + testing updated)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Skeleton system focused on the single existing NPC (Wayseer). Crowding check is basic (counts other Wayseers). Ready for more NPCs later.
+- Happiness is calculated client-side on the entity and does not yet affect shop prices or spawn conditions (future extension).
+- Please test in Luanti: `/spawnwayseer`, right-click for dialog (note happiness/biome), run `/npchappiness`. Travel to desert (sand) and forest (turf/trees), build a valid shelter, and confirm score changes after a few seconds. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 23: More building blocks + painting / furniture.
