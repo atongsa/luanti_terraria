@@ -1,6 +1,7 @@
 -- Housing / Shelter system (Day 14)
 -- Original room detection for NPCs: enclosed air volume with light and comfort item.
 -- NPCs prefer to stay in valid shelters.
+-- Day 23: Additional furniture (table, chair, chest)
 
 core.log("action", "[housing] Housing mod loaded")
 
@@ -30,6 +31,66 @@ minetest.register_node("housing:timberstool", {
         },
     },
     is_ground_content = false,
+})
+
+-- Day 23: More furniture
+minetest.register_node("housing:timbertable", {
+    description = "Timber Table",
+    tiles = {"nodes_timber.png"},
+    drawtype = "nodebox",
+    node_box = {
+        type = "fixed",
+        fixed = {
+            {-0.5, 0.3, -0.5, 0.5, 0.5, 0.5}, -- tabletop
+            {-0.1, -0.5, -0.1, 0.1, 0.3, 0.1}, -- center leg
+        },
+    },
+    groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 2},
+    is_ground_content = false,
+})
+
+minetest.register_node("housing:timberchair", {
+    description = "Timber Chair",
+    tiles = {"nodes_timber.png"},
+    drawtype = "nodebox",
+    node_box = {
+        type = "fixed",
+        fixed = {
+            {-0.3, -0.5, -0.3, 0.3, -0.4, 0.3}, -- seat
+            {-0.3, -0.4, 0.2, 0.3, 0.5, 0.3}, -- backrest
+            {-0.05, -0.5, -0.05, 0.05, -0.4, 0.05}, -- leg
+        },
+    },
+    groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 2},
+    is_ground_content = false,
+})
+
+minetest.register_node("housing:timberchest", {
+    description = "Timber Chest",
+    tiles = {"nodes_timber.png"},
+    groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 1},
+    is_ground_content = false,
+    on_construct = function(pos)
+        local meta = minetest.get_meta(pos)
+        meta:set_string("formspec",
+            "size[8,9]" ..
+            "list[context;main;0,0;8,4;]" ..
+            "list[current_player;main;0,5;8,4;]" ..
+            "listring[context;main]" ..
+            "listring[current_player;main]"
+        )
+        local inv = meta:get_inventory()
+        inv:set_size("main", 8 * 4)
+    end,
+    on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
+        minetest.log("action", player:get_player_name() .. " moved items in timberchest at " .. minetest.pos_to_string(pos))
+    end,
+    on_metadata_inventory_put = function(pos, listname, index, stack, player)
+        minetest.log("action", player:get_player_name() .. " put items in timberchest at " .. minetest.pos_to_string(pos))
+    end,
+    on_metadata_inventory_take = function(pos, listname, index, stack, player)
+        minetest.log("action", player:get_player_name() .. " took items from timberchest at " .. minetest.pos_to_string(pos))
+    end,
 })
 
 local function is_walkable(node_name)

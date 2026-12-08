@@ -3,6 +3,7 @@
 -- Day 9: Added sand, snow, and early-tier ore nodes (original names)
 -- Day 17: Added ashrock (underworld stone) and moltenflow (lava) for deep layer
 -- Day 19: Hardmode ores (cobaline, mythral, adamantine) that appear after hardmode
+-- Day 23: More building blocks (planks, bricks, clearpane, rails) + painted plank variants
 -- All names and designs original
 
 core.log("action", "[nodes] Nodes mod loaded")
@@ -182,3 +183,56 @@ minetest.register_node("nodes:adamantine_ore", {
 	is_ground_content = true,
 	drop = "nodes:adamantine_ore",
 })
+
+-- Day 23: More building blocks
+minetest.register_node("nodes:timberplank", {
+	description = "Timber Plank",
+	tiles = {"nodes_timber.png"},
+	groups = {choppy = 2, wood = 1, flammable = 2, plank = 1},
+	is_ground_content = false,
+})
+
+minetest.register_node("nodes:cragbrick", {
+	description = "Cragbrick",
+	tiles = {"nodes_cragstone.png"},
+	groups = {cracky = 2, stone = 1, brick = 1},
+	is_ground_content = false,
+})
+
+minetest.register_node("nodes:clearpane", {
+	description = "Clearpane",
+	tiles = {"nodes_turf.png"}, -- placeholder; transparent glass texture later
+	drawtype = "glasslike",
+	paramtype = "light",
+	sunlight_propagates = true,
+	groups = {cracky = 3, oddly_breakable_by_hand = 3, glass = 1},
+	is_ground_content = false,
+})
+
+minetest.register_node("nodes:timberrail", {
+	description = "Timber Rail",
+	tiles = {"nodes_timber.png"},
+	drawtype = "fencelike",
+	paramtype = "light",
+	groups = {choppy = 2, flammable = 2, wood = 1},
+	is_ground_content = false,
+})
+
+-- Painted plank variants (original color names; textures are placeholders until dedicated art)
+local paint_variants = {
+	{name = "crimson", desc = "Crimson Timber Plank"},
+	{name = "azure", desc = "Azure Timber Plank"},
+	{name = "verdant", desc = "Verdant Timber Plank"},
+	{name = "gilded", desc = "Gilded Timber Plank"},
+}
+
+for _, v in ipairs(paint_variants) do
+	minetest.register_node("nodes:timberplank_" .. v.name, {
+		description = v.desc,
+		tiles = {"nodes_timber.png"}, -- placeholder; will tint or replace later
+		groups = {choppy = 2, wood = 1, flammable = 2, plank = 1, painted = 1},
+		is_ground_content = false,
+	})
+end
+
+core.log("action", "[nodes] Building blocks and painted variants registered")

@@ -8,6 +8,7 @@
 -- Day 18: Ember Guide summon item for Embermaw hardmode boss (usable in underworld)
 -- Day 19: Hardmode tools/weapons from new ores (cobaline pick, mythral blade, adamantine pick)
 -- Day 21: Cog Lens summon item for Cogmaw mechanical boss (usable at night)
+-- Day 23: Chroma Brush for painting timber planks (cycles original color variants)
 -- All names and designs original
 
 core.log("action", "[items] Items mod loaded")
@@ -295,4 +296,35 @@ minetest.register_craftitem("items:cog_lens", {
     end,
 })
 
-core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, ember_guide, hardmode tools, and cog_lens registered")
+-- Day 23: Chroma Brush - cycles paint colors on timber planks (non-consumable)
+minetest.register_tool("items:chromabrush", {
+    description = "Chroma Brush\nUse on timber plank to cycle paint colors (crimson, azure, verdant, gilded)",
+    inventory_image = "items_shortblade.png", -- placeholder until dedicated art
+    on_use = function(itemstack, user, pointed_thing)
+        if not user or not user:is_player() then return itemstack end
+        if pointed_thing.type ~= "node" then return itemstack end
+        local pos = pointed_thing.under
+        if not pos then return itemstack end
+        local node = minetest.get_node(pos)
+        local sequence = {
+            "nodes:timberplank",
+            "nodes:timberplank_crimson",
+            "nodes:timberplank_azure",
+            "nodes:timberplank_verdant",
+            "nodes:timberplank_gilded",
+        }
+        local current_idx = 1
+        for i, name in ipairs(sequence) do
+            if node.name == name then
+                current_idx = i
+                break
+            end
+        end
+        local next_idx = (current_idx % #sequence) + 1
+        minetest.set_node(pos, {name = sequence[next_idx]})
+        core.log("action", "[items] Chroma Brush painted node at " .. minetest.pos_to_string(pos) .. " by " .. user:get_player_name())
+        return itemstack
+    end,
+})
+
+core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, ember_guide, hardmode tools, cog_lens, and chromabrush registered")

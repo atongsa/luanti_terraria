@@ -8,6 +8,7 @@
 -- Day 18: Recipe for Ember Guide (hardmode boss summon)
 -- Day 19: Recipes for hardmode tools from new ores
 -- Day 21: Recipe for Cog Lens (mechanical boss summon)
+-- Day 23: Recipes for building blocks, chroma brush, and extra furniture
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -304,4 +305,74 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, and cog lens")
+-- Day 23: Building blocks
+minetest.register_craft({
+    output = "nodes:timberplank 4",
+    recipe = {
+        {"nodes:timber", "nodes:timber"},
+        {"nodes:timber", "nodes:timber"},
+    }
+})
+
+minetest.register_craft({
+    output = "nodes:cragbrick 4",
+    recipe = {
+        {"nodes:cragstone", "nodes:cragstone"},
+        {"nodes:cragstone", "nodes:cragstone"},
+    }
+})
+
+minetest.register_craft({
+    output = "nodes:clearpane 4",
+    recipe = {
+        {"nodes:sand", "nodes:sand"},
+        {"nodes:sand", "nodes:sand"},
+    }
+})
+
+minetest.register_craft({
+    output = "nodes:timberrail 4",
+    recipe = {
+        {"nodes:timberplank", "nodes:timberplank"},
+        {"nodes:timberplank", "nodes:timberplank"},
+    }
+})
+
+-- Chroma Brush
+minetest.register_craft({
+    output = "items:chromabrush",
+    recipe = {
+        {"entities:gel_residue", "nodes:timber"},
+        {"nodes:timber", "entities:gel_residue"},
+    }
+})
+
+-- Extra furniture
+minetest.register_craft({
+    output = "housing:timbertable",
+    recipe = {
+        {"nodes:timberplank", "nodes:timberplank", "nodes:timberplank"},
+        {"", "nodes:timber", ""},
+        {"", "nodes:timber", ""},
+    }
+})
+
+minetest.register_craft({
+    output = "housing:timberchair",
+    recipe = {
+        {"", "nodes:timberplank", ""},
+        {"nodes:timberplank", "nodes:timberplank", "nodes:timberplank"},
+        {"nodes:timber", "", "nodes:timber"},
+    }
+})
+
+minetest.register_craft({
+    output = "housing:timberchest",
+    recipe = {
+        {"nodes:timberplank", "nodes:timberplank", "nodes:timberplank"},
+        {"nodes:timberplank", "", "nodes:timberplank"},
+        {"nodes:timberplank", "nodes:timberplank", "nodes:timberplank"},
+    }
+})
+
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, and extra furniture")

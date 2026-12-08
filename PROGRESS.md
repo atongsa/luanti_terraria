@@ -90,7 +90,7 @@ Format for each entry:
 - Implemented the second major boss `entities:cogmaw` (original name/design: large hovering mechanical maw) in new `mods/entities/mechanical_boss.lua` (loaded from init.lua).
   - Phase 1: Hovers and periodically dashes toward the nearest player, contact damage, shoots cogbolts.
   - Phase 2 (below 300 HP): Faster, more frequent attacks, spawns gelblob scrap minions, visual change, chat announcement.
-  - Phase 3 (below 150 HP): Aggressive continuous dashes and rapid fire, higher damage, larger/brighter visual, chat announcement.
+  3: Aggressive continuous dashes and rapid fire, higher damage, larger/brighter visual, chat announcement.
   - On death: Drops `entities:cog_core` + gel residue, marks boss defeated.
 - Added summon options:
   - Craftable `items:cog_lens` (usable only at night; consumes and spawns the boss nearby).
@@ -152,3 +152,34 @@ Format for each entry:
 
 **Next**:
 - Day 23: More building blocks + painting / furniture.
+
+## 2026-12-08 — Day 23: More building blocks + painting / furniture
+
+**Status**: Done
+
+**What was done**:
+- Added building blocks in `mods/nodes`: timberplank (craftable from timber), cragbrick (from cragstone), clearpane (glass-like from sand), timberrail (fence-like from planks).
+- Added painted plank variants (crimson, azure, verdant, gilded) with original names.
+- Implemented non-consumable `items:chromabrush` that cycles a pointed timberplank through the color sequence on use.
+- Added extra furniture in `mods/housing`: timbertable, timberchair, timberchest (basic 32-slot storage with formspec).
+- Added corresponding recipes in `mods/crafting`.
+- Updated texture placeholder notes.
+- All names, mechanics, and presentation original.
+
+**Commits / files**:
+- mods/nodes/init.lua (building blocks + painted variants)
+- mods/items/init.lua (chromabrush)
+- mods/housing/init.lua (table, chair, chest)
+- mods/crafting/init.lua (new recipes)
+- mods/nodes/textures/README.md (updated)
+- PROGRESS.md (this update)
+- README.md (status + testing updated)
+
+**Notes / blockers**:
+- Painted variants currently share the timber placeholder texture (dedicated colored textures later). Brush works on plain and colored planks.
+- Chest is basic inventory; no locking or advanced features yet.
+- Please test in Luanti: Craft or `/giveme nodes:timberplank`, `nodes:cragbrick`, `nodes:clearpane`, `nodes:timberrail`, `items:chromabrush`, `housing:timbertable`, `housing:timberchair`, `housing:timberchest`. Place planks, use the brush on them to cycle colors. Place furniture and open the chest. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 24: Cave decorations, background walls, ambient effects.
