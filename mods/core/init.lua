@@ -2,6 +2,7 @@
 -- Day 4: Player physics tuning (speed, jump, gravity, fall damage)
 -- Day 7: Day/night cycle + basic time-of-day lighting
 -- Day 15: Mana system for magic weapons
+-- Day 24: Ambient cave effects (dust particles underground)
 
 core.log("action", "[core] Luanti Terraria-inspired game core mod loaded")
 
@@ -121,7 +122,7 @@ minetest.register_on_player_hpchange(function(player, hp_change, reason)
     return hp_change
 end, true)
 
--- Track falls and apply custom damage on landing + mana regen
+-- Track falls and apply custom damage on landing + mana regen + ambient cave effects
 minetest.register_globalstep(function(dtime)
     for _, player in ipairs(minetest.get_connected_players()) do
         local name = player:get_player_name()
@@ -157,6 +158,19 @@ minetest.register_globalstep(function(dtime)
         if current < MAX_MANA then
             local regen = MANA_REGEN_RATE * dtime
             set_mana(player, current + regen)
+        end
+
+        -- Day 24: Ambient cave dust particles when underground
+        if y < 0 and math.random() < 0.05 then
+            minetest.add_particle({
+                pos = {x = pos.x + (math.random() - 0.5) * 2, y = pos.y + math.random(), z = pos.z + (math.random() - 0.5) * 2},
+                velocity = {x = 0, y = 0.05, z = 0},
+                acceleration = {x = 0, y = 0.01, z = 0},
+                expirationtime = 3,
+                size = 0.8,
+                texture = "nodes_cragstone.png^[opacity:80",
+                glow = 1,
+            })
         end
     end
 end)
@@ -220,3 +234,4 @@ minetest.register_chatcommand("mana", {
 core.log("action", "[core] Player physics tuning registered (Terraria-like 3D feel)")
 core.log("action", "[core] Day/night cycle enabled with time_speed=72 and basic sky lighting")
 core.log("action", "[core] Mana system registered (max 100, regen 8/s, HUD)")
+core.log("action", "[core] Ambient cave dust particles enabled underground")

@@ -6,7 +6,7 @@ A 3D voxel sandbox adventure game inspired by Terraria, built on the Luanti (for
 
 ## Status
 
-Day 23 complete: More building blocks + painting / furniture. Added timberplank, cragbrick, clearpane, timberrail, painted plank variants (crimson/azure/verdant/gilded), a non-consumable Chroma Brush that cycles colors on planks, and extra furniture (timbertable, timberchair, timberchest with storage). Previous features (NPC happiness, Cogmaw mechanical boss, Gloomtide event, hardmode ores/tools, Embermaw hardmode boss, underworld, progression flags, mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
+Day 24 complete: Cave decorations, background walls, ambient effects. Added cragspike, dampmoss, glintcrystal, cavevine decorations plus non-solid cavewall/deepwall nodes placed in mapgen; ambient dust particles underground. Previous features (building blocks/painting/furniture, NPC happiness, Cogmaw mechanical boss, Gloomtide event, hardmode ores/tools, Embermaw hardmode boss, underworld, progression flags, mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan and 30-day roadmap.
 See [PROGRESS.md](PROGRESS.md) for daily logs.
@@ -36,6 +36,7 @@ See [PROGRESS.md](PROGRESS.md) for daily logs.
 21. Test mechanical boss: At night (`/time 0`), craft or `/giveme items:cog_lens` and use it, or use `/spawncogmaw`. The large Cogmaw cube hovers, dashes toward you, shoots cogbolts, and in later phases spawns gelblob minions while accelerating. It has three phases with chat announcements and visual changes. Defeat it to drop a Cog Core + gel residue and mark the boss defeated. Run `/progression` to confirm cogmaw is listed. Confirm no Lua errors.
 22. Test NPC happiness: Spawn a Wayseer (`/spawnwayseer`). Right-click it to see happiness status and biome in the dialog. Use `/npchappiness` for a chat summary. Move to a desert (sand surface) and wait a few seconds — happiness should drop and tips become more negative. Build a valid shelter in a forest and confirm it rises (housed + preferred biome). Confirm no Lua errors.
 23. Test building blocks + painting + furniture: Craft or `/giveme nodes:timberplank`, `nodes:cragbrick`, `nodes:clearpane`, `nodes:timberrail`, `items:chromabrush`, `housing:timbertable`, `housing:timberchair`, `housing:timberchest`. Place the blocks. Wield the Chroma Brush and use it on a timberplank to cycle through crimson/azure/verdant/gilded variants. Place the table/chair and right-click the chest to open its inventory. Confirm no Lua errors.
+24. Test cave decorations + ambient: Dig underground into caves. Look for cragspikes, dampmoss, glowing glintcrystals, hanging cavevines, and non-walkable cavewall/deepwall nodes near solid stone. When your Y is below 0, occasional faint dust particles should float nearby. Confirm no Lua errors.
 
 ## Goals
 

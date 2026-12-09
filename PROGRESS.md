@@ -183,3 +183,32 @@ Format for each entry:
 
 **Next**:
 - Day 24: Cave decorations, background walls, ambient effects.
+
+## 2026-12-09 — Day 24: Cave decorations, background walls, ambient effects
+
+**Status**: Done
+
+**What was done**:
+- Added cave decoration nodes in `mods/nodes`: cragspike (nodebox spike), dampmoss (floor moss), glintcrystal (light-emitting), cavevine (hanging plantlike).
+- Added non-walkable background wall nodes: cavewall and deepwall (for visual depth in caves).
+- Extended mapgen to probabilistically place decorations on cave floors/ceilings and background walls adjacent to solid stone after carving.
+- Added ambient cave dust particles in `mods/core` globalstep (occasional floating particles when player is underground).
+- Updated texture placeholder notes.
+- All names, mechanics, and presentation original.
+
+**Commits / files**:
+- mods/nodes/init.lua (decorations + walls)
+- mods/mapgen/init.lua (placement logic)
+- mods/core/init.lua (ambient particles)
+- mods/nodes/textures/README.md (updated)
+- PROGRESS.md (this update)
+- README.md (status + testing updated)
+
+**Notes / blockers**:
+- Decorations and walls use existing placeholder textures. Placement is probabilistic and limited to performance.
+- Ambient particles are simple and client-visible; density can be tuned.
+- Please test in Luanti: Explore underground caves (dig down or use creative). Look for spikes, moss, glowing crystals, hanging vines, and non-solid wall nodes filling some air near stone. When underground (Y < 0), faint dust particles should occasionally float nearby. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 25: Sound effects + basic music hooks.

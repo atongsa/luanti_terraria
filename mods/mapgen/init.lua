@@ -3,6 +3,7 @@
 -- Day 9: Expanded with surface biomes (forest, desert, snow) + early-tier ore distribution
 -- Day 17: Underworld / deep layer (ashrock solid + moltenflow lava pools)
 -- Day 19: Hardmode ore placement (cobaline/mythral/adamantine) when hardmode is active
+-- Day 24: Cave decorations and background walls placement
 -- Original implementation: biome selection via large-scale noise, trees in forest, depth-based ores, deep underworld layer
 
 core.log("action", "[mapgen] Custom mapgen mod loaded")
@@ -28,6 +29,12 @@ local c_molten = minetest.get_content_id("nodes:moltenflow")
 local c_cobaline = minetest.get_content_id("nodes:cobaline_ore")
 local c_mythral = minetest.get_content_id("nodes:mythral_ore")
 local c_adamantine = minetest.get_content_id("nodes:adamantine_ore")
+local c_cavewall = minetest.get_content_id("nodes:cavewall")
+local c_deepwall = minetest.get_content_id("nodes:deepwall")
+local c_cragspike = minetest.get_content_id("nodes:cragspike")
+local c_dampmoss = minetest.get_content_id("nodes:dampmoss")
+local c_glintcrystal = minetest.get_content_id("nodes:glintcrystal")
+local c_cavevine = minetest.get_content_id("nodes:cavevine")
 
 -- Base surface height (Y level)
 local BASE_SURFACE = 8
@@ -214,6 +221,60 @@ minetest.register_on_generated(function(minp, maxp, seed)
 		end
 	end
 
+	-- Day 24: Place cave decorations and background walls
+	local dec_attempts = 40
+	for i = 1, dec_attempts do
+		local dx = pr:next(minp.x, maxp.x)
+		local dz = pr:next(minp.z, maxp.z)
+		local dy = pr:next(math.max(minp.y, UNDERWORLD_TOP), BASE_SURFACE - 6)
+		local vi = area:index(dx, dy, dz)
+		if data[vi] == c_air then
+			-- Place on floor if solid below
+			local below_vi = area:index(dx, dy - 1, dz)
+			if dy - 1 >= minp.y and data[below_vi] == c_stone then
+				local roll = pr:next(1, 10)
+				if roll <= 2 then
+					data[vi] = c_cragspike
+				elseif roll <= 4 then
+					data[vi] = c_dampmoss
+				elseif roll == 5 then
+					data[vi] = c_glintcrystal
+				end
+			end
+			-- Place hanging vine if solid above
+			local above_vi = area:index(dx, dy + 1, dz)
+			if dy + 1 <= maxp.y and data[above_vi] == c_stone and pr:next(1, 8) == 1 then
+				data[vi] = c_cavevine
+			end
+		end
+	end
+
+	-- Place some background walls in cave air adjacent to solid
+	local wall_attempts = 60
+	for i = 1, wall_attempts do
+		local wx = pr:next(minp.x, maxp.x)
+		local wz = pr:next(minp.z, maxp.z)
+		local wy = pr:next(math.max(minp.y, UNDERWORLD_TOP + 1), BASE_SURFACE - 8)
+		local wvi = area:index(wx, wy, wz)
+		if data[wvi] == c_air then
+			local has_neighbor = false
+			local dirs = {{1,0,0},{-1,0,0},{0,1,0},{0,-1,0},{0,0,1},{0,0,-1}}
+			for _, d in ipairs(dirs) do
+				local nx, ny, nz = wx + d[1], wy + d[2], wz + d[3]
+				if nx >= minp.x and nx <= maxp.x and ny >= minp.y and ny <= maxp.y and nz >= minp.z and nz <= maxp.z then
+					local nvi = area:index(nx, ny, nz)
+					if data[nvi] == c_stone or data[nvi] == c_ashrock then
+						has_neighbor = true
+						break
+					end
+				end
+			end
+			if has_neighbor and pr:next(1, 3) == 1 then
+				data[wvi] = (wy < -50) and c_deepwall or c_cavewall
+			end
+		end
+	end
+
 	vm:set_data(data)
 	vm:set_lighting({day = 0, night = 0})
 	vm:calc_lighting()
@@ -261,4 +322,4 @@ minetest.register_chatcommand("spawnhardmodeores", {
 	end,
 })
 
-core.log("action", "[mapgen] Expanded mapgen registered (biomes + ores + caves + underworld + hardmode ores)")
+core.log("action", "[mapgen] Expanded mapgen registered (biomes + ores + caves + underworld + hardmode ores + cave decorations)")

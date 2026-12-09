@@ -4,6 +4,7 @@
 -- Day 17: Added ashrock (underworld stone) and moltenflow (lava) for deep layer
 -- Day 19: Hardmode ores (cobaline, mythral, adamantine) that appear after hardmode
 -- Day 23: More building blocks (planks, bricks, clearpane, rails) + painted plank variants
+-- Day 24: Cave decorations (cragspike, dampmoss, glintcrystal, cavevine) + background walls
 -- All names and designs original
 
 core.log("action", "[nodes] Nodes mod loaded")
@@ -235,4 +236,75 @@ for _, v in ipairs(paint_variants) do
 	})
 end
 
-core.log("action", "[nodes] Building blocks and painted variants registered")
+-- Day 24: Cave decorations and background walls
+minetest.register_node("nodes:cavewall", {
+	description = "Cave Wall",
+	tiles = {"nodes_cragstone.png"},
+	groups = {cracky = 3, wall = 1, not_in_creative_inventory = 1},
+	walkable = false,
+	pointable = true,
+	diggable = true,
+	buildable_to = false,
+	is_ground_content = false,
+	paramtype = "light",
+})
+
+minetest.register_node("nodes:deepwall", {
+	description = "Deep Wall",
+	tiles = {"nodes_cragstone.png"},
+	groups = {cracky = 3, wall = 1, not_in_creative_inventory = 1},
+	walkable = false,
+	pointable = true,
+	diggable = true,
+	buildable_to = false,
+	is_ground_content = false,
+	paramtype = "light",
+})
+
+minetest.register_node("nodes:cragspike", {
+	description = "Cragspike",
+	tiles = {"nodes_cragstone.png"},
+	groups = {cracky = 3, decoration = 1},
+	drawtype = "nodebox",
+	node_box = {
+		type = "fixed",
+		fixed = {-0.25, -0.5, -0.25, 0.25, 0.5, 0.25},
+	},
+	paramtype = "light",
+	is_ground_content = false,
+})
+
+minetest.register_node("nodes:dampmoss", {
+	description = "Dampmoss",
+	tiles = {"nodes_turf.png"},
+	groups = {snappy = 3, decoration = 1, flammable = 1},
+	drawtype = "nodebox",
+	node_box = {
+		type = "fixed",
+		fixed = {-0.5, -0.5, -0.5, 0.5, -0.4, 0.5},
+	},
+	paramtype = "light",
+	is_ground_content = false,
+})
+
+minetest.register_node("nodes:glintcrystal", {
+	description = "Glintcrystal",
+	tiles = {"nodes_cragstone.png"},
+	groups = {cracky = 2, decoration = 1},
+	light_source = 7,
+	paramtype = "light",
+	is_ground_content = false,
+})
+
+minetest.register_node("nodes:cavevine", {
+	description = "Cavevine",
+	tiles = {"nodes_foliage.png"},
+	groups = {snappy = 3, decoration = 1, flammable = 1},
+	drawtype = "plantlike",
+	paramtype = "light",
+	waving = 1,
+	walkable = false,
+	is_ground_content = false,
+})
+
+core.log("action", "[nodes] Building blocks, painted variants, cave decorations and background walls registered")

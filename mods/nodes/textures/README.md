@@ -26,6 +26,12 @@ Place 16x16 PNG textures here with these exact names:
 - nodes_timberplank_azure.png — azure-tinted plank
 - nodes_timberplank_verdant.png — verdant-tinted plank
 - nodes_timberplank_gilded.png — gilded-tinted plank
+- nodes_cavewall.png — gray cave background wall
+- nodes_deepwall.png — darker deep cave wall
+- nodes_cragspike.png — stone spike decoration
+- nodes_dampmoss.png — mossy floor decoration
+- nodes_glintcrystal.png — glowing crystal
+- nodes_cavevine.png — hanging vine
 
 Until these files are added, the nodes will display the missing texture (pink/black) or fallback placeholders in-game.
 
