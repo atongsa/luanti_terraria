@@ -6,6 +6,7 @@
 -- Day 15: Sparkbolt magic projectile
 -- Day 18: Hardmode trigger boss (Embermaw) loaded from hardmode_boss.lua
 -- Day 21: Second major boss (Cogmaw mechanical) loaded from mechanical_boss.lua
+-- Day 25: Sound hooks for combat
 -- Original name and design: green hopping blob that approaches players and damages on contact
 
 core.log("action", "[entities] Entities mod loaded")
@@ -97,6 +98,9 @@ minetest.register_entity("entities:gelblob", {
                 nearest:add_velocity({x = knock.x * 4, y = 2, z = knock.z * 4})
                 self.damage_timer = DAMAGE_COOLDOWN
                 core.log("action", "[entities] Gelblob damaged player for " .. GELBLOB_DAMAGE)
+                if sounds and sounds.play then
+                    sounds.play("player_hurt", {pos = pos, gain = 0.6})
+                end
             end
         else
             -- Idle random hop
@@ -132,6 +136,10 @@ minetest.register_entity("entities:gelblob", {
                 y = current.y + 3,
                 z = current.z + dir.z * 6,
             })
+        end
+
+        if sounds and sounds.play then
+            sounds.play("hit_entity", {pos = self.object:get_pos(), gain = 0.7})
         end
 
         if self.hp <= 0 then
