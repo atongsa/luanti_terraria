@@ -6,7 +6,7 @@ A 3D voxel sandbox adventure game inspired by Terraria, built on the Luanti (for
 
 ## Status
 
-Day 24 complete: Cave decorations, background walls, ambient effects. Added cragspike, dampmoss, glintcrystal, cavevine decorations plus non-solid cavewall/deepwall nodes placed in mapgen; ambient dust particles underground. Previous features (building blocks/painting/furniture, NPC happiness, Cogmaw mechanical boss, Gloomtide event, hardmode ores/tools, Embermaw hardmode boss, underworld, progression flags, mana + Sparkstaff, housing, Wayseer NPC, Gloomseer boss, ranged weapons, equipment/armor, biomes/ores, gelblob combat, day/night, crafting, tools, physics, basic nodes) remain in place.
+Day 25 complete: Sound effects + basic music hooks. New `mods/sounds` with API (`sounds.play`), dig/place/hurt hooks, time-of-day and Gloomtide music switching, and combat/weapon/summon sound calls. Expects original .ogg files in `mods/sounds/sounds/` (see README there; missing files warn but do not crash). Previous features remain in place.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan and 30-day roadmap.
 See [PROGRESS.md](PROGRESS.md) for daily logs.
@@ -37,6 +37,7 @@ See [PROGRESS.md](PROGRESS.md) for daily logs.
 22. Test NPC happiness: Spawn a Wayseer (`/spawnwayseer`). Right-click it to see happiness status and biome in the dialog. Use `/npchappiness` for a chat summary. Move to a desert (sand surface) and wait a few seconds — happiness should drop and tips become more negative. Build a valid shelter in a forest and confirm it rises (housed + preferred biome). Confirm no Lua errors.
 23. Test building blocks + painting + furniture: Craft or `/giveme nodes:timberplank`, `nodes:cragbrick`, `nodes:clearpane`, `nodes:timberrail`, `items:chromabrush`, `housing:timbertable`, `housing:timberchair`, `housing:timberchest`. Place the blocks. Wield the Chroma Brush and use it on a timberplank to cycle through crimson/azure/verdant/gilded variants. Place the table/chair and right-click the chest to open its inventory. Confirm no Lua errors.
 24. Test cave decorations + ambient: Dig underground into caves. Look for cragspikes, dampmoss, glowing glintcrystals, hanging cavevines, and non-walkable cavewall/deepwall nodes near solid stone. When your Y is below 0, occasional faint dust particles should float nearby. Confirm no Lua errors.
+25. Test sounds + music: Dig nodes (should attempt dig sounds), punch gelblobs (hit_entity), take damage (player_hurt), fire bow/magic or summon bosses (bow_shoot/magic_cast/boss_spawn). Background music should switch between day_ambient / night_ambient (use `/time`) and gloomtide_music during `/startgloomtide`. Use `/playsound dig_node` (or other names) to test individual clips. Missing .ogg files produce console warnings only. Confirm no Lua errors. Add original .ogg files to `mods/sounds/sounds/` for full audio.
 
 ## Goals
 
