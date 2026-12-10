@@ -212,3 +212,34 @@ Format for each entry:
 
 **Next**:
 - Day 25: Sound effects + basic music hooks.
+
+## 2026-12-10 — Day 25: Sound effects + basic music hooks
+
+**Status**: Done
+
+**What was done**:
+- Created new `mods/sounds` mod with sound API (`sounds.play`, `sounds.stop`, `sounds.set_music`).
+- Implemented dig/place node sound hooks, player hurt on HP change, and time-of-day / Gloomtide event music switching (day_ambient, night_ambient, gloomtide_music).
+- Integrated sound calls into gelblob combat (hit_entity on punch, player_hurt on contact), weapon uses (bow_shoot, magic_cast), and boss summons (boss_spawn).
+- Added test commands `/playsound` and `/stopmusic`.
+- Documented expected original .ogg files in `mods/sounds/sounds/README.md`.
+- Updated README.md with status and testing step.
+- All names, mechanics, and presentation original.
+
+**Commits / files**:
+- mods/sounds/mod.conf (new)
+- mods/sounds/init.lua (API, hooks, music system, commands)
+- mods/sounds/sounds/README.md (expected sound list)
+- mods/entities/init.lua (gelblob sound calls)
+- mods/items/init.lua (weapon/summon sound calls)
+- README.md (status + testing updated)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- No actual audio files are included (original .ogg must be added by the user or later). Missing files produce Luanti console warnings only; the game continues.
+- Music is global and switches every ~5 seconds based on time of day or active Gloomtide.
+- Please test in Luanti: Dig blocks, punch gelblobs, fire the timberbow or sparkstaff, summon a boss, change time with `/time`, start Gloomtide. Use `/playsound dig_node` (etc.) to verify the API. Add original .ogg files to `mods/sounds/sounds/` for audible results. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 26: Particle effects, death animations, screen shake.
