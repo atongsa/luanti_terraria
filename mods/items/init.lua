@@ -9,6 +9,7 @@
 -- Day 19: Hardmode tools/weapons from new ores (cobaline pick, mythral blade, adamantine pick)
 -- Day 21: Cog Lens summon item for Cogmaw mechanical boss (usable at night)
 -- Day 23: Chroma Brush for painting timber planks (cycles original color variants)
+-- Day 25: Sound hooks for weapons and summons
 -- All names and designs original
 
 core.log("action", "[items] Items mod loaded")
@@ -25,7 +26,7 @@ local function register_basic_tool(name, desc, inventory_image, groupcaps, damag
             damage_groups = {fleshy = damage or 2},
         },
         groups = {[name] = 1},
-        sound = {breaks = "default_tool_breaks"},
+        sound = {breaks = "tool_break"},
     })
     core.log("action", "[items] Registered tool items:" .. name)
 end
@@ -135,6 +136,9 @@ minetest.register_tool("items:timberbow", {
         end
         -- Apply wear (durability)
         itemstack:add_wear(800)
+        if sounds and sounds.play then
+            sounds.play("bow_shoot", {pos = pos, gain = 0.8})
+        end
         core.log("action", "[items] Timberbow fired by " .. user:get_player_name())
         return itemstack
     end,
@@ -162,6 +166,9 @@ minetest.register_craftitem("items:gloom_lens", {
             pos.z = pos.z + (math.random() - 0.5) * 10
             minetest.add_entity(pos, "entities:gloomseer")
             minetest.chat_send_all("A Gloomseer has been summoned!")
+            if sounds and sounds.play then
+                sounds.play("boss_spawn", {pos = pos, gain = 1.0})
+            end
             core.log("action", "[items] Gloomseer summoned by " .. user:get_player_name())
         end
         return itemstack
@@ -209,6 +216,9 @@ minetest.register_tool("items:sparkstaff", {
         end
         -- Apply wear (durability)
         itemstack:add_wear(500)
+        if sounds and sounds.play then
+            sounds.play("magic_cast", {pos = pos, gain = 0.75})
+        end
         core.log("action", "[items] Sparkstaff cast by " .. user:get_player_name())
         return itemstack
     end,
@@ -235,6 +245,9 @@ minetest.register_craftitem("items:ember_guide", {
         }
         minetest.add_entity(spawn_pos, "entities:embermaw")
         minetest.chat_send_all("An Embermaw has been summoned in the depths!")
+        if sounds and sounds.play then
+            sounds.play("boss_spawn", {pos = spawn_pos, gain = 1.0})
+        end
         core.log("action", "[items] Embermaw summoned by " .. user:get_player_name())
         return itemstack
     end,
@@ -290,6 +303,9 @@ minetest.register_craftitem("items:cog_lens", {
             pos.z = pos.z + (math.random() - 0.5) * 12
             minetest.add_entity(pos, "entities:cogmaw")
             minetest.chat_send_all("A Cogmaw has been summoned!")
+            if sounds and sounds.play then
+                sounds.play("boss_spawn", {pos = pos, gain = 1.0})
+            end
             core.log("action", "[items] Cogmaw summoned by " .. user:get_player_name())
         end
         return itemstack
