@@ -3,6 +3,7 @@
 -- Day 7: Day/night cycle + basic time-of-day lighting
 -- Day 15: Mana system for magic weapons
 -- Day 24: Ambient cave effects (dust particles underground)
+-- Day 26: Particle effects, death animations, screen shake API
 
 core.log("action", "[core] Luanti Terraria-inspired game core mod loaded")
 
@@ -68,6 +69,62 @@ core.set_mana = set_mana
 core.consume_mana = consume_mana
 core.max_mana = MAX_MANA
 
+-- Day 26: Effects API (particles, screen shake, death helpers)
+core.effects = {}
+
+function core.effects.particle_burst(pos, texture, count, size, expiration)
+    if not pos or not texture then return end
+    count = count or 16
+    size = size or 1.2
+    expiration = expiration or 1.5
+    for i = 1, count do
+        minetest.add_particle({
+            pos = {x = pos.x + (math.random() - 0.5) * 0.8, y = pos.y + (math.random() - 0.5) * 0.8, z = pos.z + (math.random() - 0.5) * 0.8},
+            velocity = {x = (math.random() - 0.5) * 4, y = math.random() * 3 + 1, z = (math.random() - 0.5) * 4},
+            acceleration = {x = 0, y = -6, z = 0},
+            expirationtime = expiration * (0.6 + math.random() * 0.8),
+            size = size * (0.7 + math.random() * 0.6),
+            texture = texture,
+            glow = 2,
+        })
+    end
+end
+
+local shake_state = {}  -- name -> {intensity, remaining, original_offset}
+
+function core.effects.screen_shake(player, intensity, duration)
+    if not player then return end
+    local name = player:get_player_name()
+    intensity = intensity or 0.4
+    duration = duration or 0.4
+    local original = player:get_eye_offset()
+    shake_state[name] = {
+        intensity = intensity,
+        remaining = duration,
+        original = original,
+    }
+end
+
+-- Process screen shake in globalstep
+local function process_screen_shakes(dtime)
+    for name, state in pairs(shake_state) do
+        local player = minetest.get_player_by_name(name)
+        if not player or state.remaining <= 0 then
+            if player and state.original then
+                player:set_eye_offset(state.original, state.original)
+            end
+            shake_state[name] = nil
+        else
+            state.remaining = state.remaining - dtime
+            local jitter = state.intensity * (state.remaining / 0.4)  -- fade out
+            local ox = (math.random() - 0.5) * jitter * 2
+            local oy = (math.random() - 0.5) * jitter * 1.5
+            local oz = (math.random() - 0.5) * jitter * 2
+            player:set_eye_offset({x = ox, y = oy, z = oz}, {x = ox, y = oy, z = oz})
+        end
+    end
+end
+
 minetest.register_on_joinplayer(function(player)
     local name = player:get_player_name()
     player:set_physics_override(PHYSICS)
@@ -112,6 +169,7 @@ minetest.register_on_leaveplayer(function(player)
     last_y[name] = nil
     is_falling[name] = nil
     mana_hud[name] = nil
+    shake_state[name] = nil
 end)
 
 -- Cancel default engine fall damage so we control it
@@ -119,11 +177,17 @@ minetest.register_on_player_hpchange(function(player, hp_change, reason)
     if reason and reason.type == "fall" then
         return 0  -- cancel
     end
+    -- Day 26: Screen shake on damage
+    if hp_change < 0 then
+        core.effects.screen_shake(player, 0.6, 0.35)
+    end
     return hp_change
 end, true)
 
--- Track falls and apply custom damage on landing + mana regen + ambient cave effects
+-- Track falls and apply custom damage on landing + mana regen + ambient cave effects + shake processing
 minetest.register_globalstep(function(dtime)
+    process_screen_shakes(dtime)
+
     for _, player in ipairs(minetest.get_connected_players()) do
         local name = player:get_player_name()
         if not last_y[name] then
@@ -146,6 +210,9 @@ minetest.register_globalstep(function(dtime)
                     local hp = player:get_hp()
                     player:set_hp(math.max(0, hp - damage))
                     core.log("action", "[core] Fall damage " .. damage .. " to " .. name .. " (fell " .. math.floor(fall_dist) .. " blocks)")
+                    -- Extra shake for hard landings
+                    core.effects.screen_shake(player, 0.8, 0.5)
+                    core.effects.particle_burst(pos, "nodes_soil.png", 12, 1.0, 1.2)
                 end
             end
             is_falling[name] = false
@@ -231,7 +298,21 @@ minetest.register_chatcommand("mana", {
     end,
 })
 
+-- Day 26: Test command for effects
+minetest.register_chatcommand("testeffects", {
+    description = "Trigger a particle burst and screen shake on yourself",
+    func = function(name)
+        local player = minetest.get_player_by_name(name)
+        if not player then return false, "Player not found" end
+        local pos = player:get_pos()
+        core.effects.particle_burst(pos, "nodes_turf.png", 24, 1.5, 2.0)
+        core.effects.screen_shake(player, 1.0, 0.6)
+        return true, "Effects triggered"
+    end,
+})
+
 core.log("action", "[core] Player physics tuning registered (Terraria-like 3D feel)")
 core.log("action", "[core] Day/night cycle enabled with time_speed=72 and basic sky lighting")
 core.log("action", "[core] Mana system registered (max 100, regen 8/s, HUD)")
 core.log("action", "[core] Ambient cave dust particles enabled underground")
+core.log("action", "[core] Effects API registered (particle bursts, screen shake)")
