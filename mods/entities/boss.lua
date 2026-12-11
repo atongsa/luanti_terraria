@@ -2,6 +2,7 @@
 -- Original name/design: large floating eye-like entity that dashes and spawns servants at night.
 -- Mechanics inspired by classic eye boss (phases, dashes, minions) but fully original names and design.
 -- Day 16: On death, marks the boss as defeated in world progression flags.
+-- Day 26: Death particle burst
 
 local GLOOMSEER_HP = 180
 local PHASE2_HP = 90
@@ -159,6 +160,12 @@ minetest.register_entity("entities:gloomseer", {
             })
         end
 
+        -- Hit particles
+        local hit_pos = self.object:get_pos()
+        if hit_pos and core.effects and core.effects.particle_burst then
+            core.effects.particle_burst(hit_pos, "nodes_cragstone.png", 8, 1.2, 1.0)
+        end
+
         -- Phase transition
         if self.phase == 1 and self.hp <= PHASE2_HP then
             self.phase = 2
@@ -176,6 +183,11 @@ minetest.register_entity("entities:gloomseer", {
             if drop_pos then
                 minetest.add_item(drop_pos, "entities:gel_residue 4")
                 minetest.add_item(drop_pos, "entities:gloom_shard")
+                -- Death particle burst
+                if core.effects and core.effects.particle_burst then
+                    core.effects.particle_burst(drop_pos, "nodes_turf.png", 40, 2.0, 2.5)
+                    core.effects.particle_burst(drop_pos, "nodes_cragstone.png", 30, 1.8, 2.0)
+                end
             end
             self.object:remove()
             minetest.chat_send_all("The Gloomseer has been defeated!")
