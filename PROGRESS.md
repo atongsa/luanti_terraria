@@ -243,3 +243,33 @@ Format for each entry:
 
 **Next**:
 - Day 26: Particle effects, death animations, screen shake.
+
+## 2026-12-11 — Day 26: Particle effects, death animations, screen shake
+
+**Status**: Done
+
+**What was done**:
+- Added effects API to `mods/core`: `core.effects.particle_burst(pos, texture, count, size, expiration)` for simple particle bursts and `core.effects.screen_shake(player, intensity, duration)` using temporary eye-offset jitter that fades out.
+- Screen shake triggers automatically on any HP loss (including fall damage) and hard landings.
+- Gelblob: hit particles on punch, contact-damage particles on player, and a short scale-down death animation followed by a larger particle burst before removal.
+- Projectiles (pointed_arrow, sparkbolt): small particle bursts on impact with nodes or entities.
+- Gloomseer boss: hit particles on punch and a large dual-texture death burst.
+- Added `/testeffects` command to manually trigger a burst + shake.
+- All names, mechanics, and presentation original (uses existing placeholder textures for particles).
+
+**Commits / files**:
+- mods/core/init.lua (effects API, shake processing, damage hooks, test command)
+- mods/entities/init.lua (gelblob death animation + hit particles, projectile impact particles)
+- mods/entities/boss.lua (Gloomseer hit and death particles)
+- PROGRESS.md (this update)
+- README.md (status + testing updated)
+
+**Notes / blockers**:
+- Screen shake is a simple client-side eye-offset jitter (works in singleplayer and is visible to the affected player). Intensity and duration can be tuned.
+- Death animation is a brief scale-down for gelblob only; bosses currently use particle bursts on removal (full scale-down possible later).
+- Particles use existing node textures as placeholders; dedicated particle textures can be added later.
+- Please test in Luanti: `/spawnblob` and punch it — green particles on hit, then a shrinking death + burst. Take damage from a gelblob or a high fall — screen should jitter briefly. Fire arrows or sparkbolts and watch impact particles. Defeat a Gloomseer for a larger death burst. Use `/testeffects` to force the effects. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 27: UI polish (HUD, inventory, boss health bars).
