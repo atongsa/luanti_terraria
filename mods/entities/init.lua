@@ -7,6 +7,7 @@
 -- Day 18: Hardmode trigger boss (Embermaw) loaded from hardmode_boss.lua
 -- Day 21: Second major boss (Cogmaw mechanical) loaded from mechanical_boss.lua
 -- Day 25: Sound hooks for combat
+-- Day 26: Particle effects and death animations for gelblob
 -- Original name and design: green hopping blob that approaches players and damages on contact
 
 core.log("action", "[entities] Entities mod loaded")
@@ -39,12 +40,16 @@ minetest.register_entity("entities:gelblob", {
     hp = GELBLOB_HP,
     timer = 0,
     damage_timer = 0,
+    dying = false,
+    death_timer = 0,
 
     on_activate = function(self, staticdata)
         self.object:set_armor_groups({fleshy = 100})
         self.hp = GELBLOB_HP
         self.timer = math.random() * 2
         self.damage_timer = 0
+        self.dying = false
+        self.death_timer = 0
         -- Give a small initial upward nudge so it starts hopping
         self.object:set_velocity({x = 0, y = 2, z = 0})
     end,
@@ -55,6 +60,22 @@ minetest.register_entity("entities:gelblob", {
 
         local pos = self.object:get_pos()
         if not pos then return end
+
+        -- Death animation
+        if self.dying then
+            self.death_timer = self.death_timer + dtime
+            local scale = math.max(0.1, 0.7 - self.death_timer * 2.5)
+            self.object:set_properties({
+                visual_size = {x = scale, y = scale, z = scale},
+            })
+            if self.death_timer > 0.4 then
+                if core.effects and core.effects.particle_burst then
+                    core.effects.particle_burst(pos, "nodes_turf.png", 20, 1.4, 1.8)
+                end
+                self.object:remove()
+            end
+            return
+        end
 
         -- Apply light gravity so hops feel bouncy
         local vel = self.object:get_velocity()
@@ -101,6 +122,10 @@ minetest.register_entity("entities:gelblob", {
                 if sounds and sounds.play then
                     sounds.play("player_hurt", {pos = pos, gain = 0.6})
                 end
+                -- Hit particles on player
+                if core.effects and core.effects.particle_burst then
+                    core.effects.particle_burst(nearest:get_pos(), "nodes_soil.png", 8, 0.8, 0.8)
+                end
             end
         else
             -- Idle random hop
@@ -119,6 +144,7 @@ minetest.register_entity("entities:gelblob", {
     on_punch = function(self, puncher, time_from_last_punch, tool_capabilities, dir)
         if not puncher or not puncher:is_player() then return end
         if time_from_last_punch < 0.4 then return end  -- basic attack cooldown
+        if self.dying then return end
 
         local damage = 2
         if tool_capabilities and tool_capabilities.damage_groups and tool_capabilities.damage_groups.fleshy then
@@ -127,6 +153,12 @@ minetest.register_entity("entities:gelblob", {
 
         self.hp = self.hp - damage
         core.log("action", "[entities] Gelblob punched for " .. damage .. " damage, HP remaining: " .. self.hp)
+
+        -- Hit particles
+        local hit_pos = self.object:get_pos()
+        if hit_pos and core.effects and core.effects.particle_burst then
+            core.effects.particle_burst(hit_pos, "nodes_turf.png", 10, 1.0, 1.0)
+        end
 
         -- Knockback from punch direction
         if dir then
@@ -143,12 +175,13 @@ minetest.register_entity("entities:gelblob", {
         end
 
         if self.hp <= 0 then
+            self.dying = true
+            self.death_timer = 0
             local drop_pos = self.object:get_pos()
             if drop_pos then
                 minetest.add_item(drop_pos, "entities:gel_residue")
             end
-            self.object:remove()
-            core.log("action", "[entities] Gelblob defeated")
+            core.log("action", "[entities] Gelblob defeated (death animation starting)")
         end
     end,
 })
@@ -216,6 +249,9 @@ minetest.register_entity("entities:pointed_arrow", {
         local node = minetest.get_node(pos)
         if node and node.name ~= "air" and node.name ~= "ignore" then
             -- Stick briefly then remove (or just remove)
+            if core.effects and core.effects.particle_burst then
+                core.effects.particle_burst(pos, "nodes_timber.png", 6, 0.6, 0.6)
+            end
             self.object:remove()
             return
         end
@@ -246,6 +282,9 @@ minetest.register_entity("entities:pointed_arrow", {
                     end
                 end
                 if hit then
+                    if core.effects and core.effects.particle_burst then
+                        core.effects.particle_burst(pos, "nodes_timber.png", 8, 0.8, 0.8)
+                    end
                     self.object:remove()
                     return
                 end
@@ -304,6 +343,9 @@ minetest.register_entity("entities:sparkbolt", {
         -- Check for solid node collision
         local node = minetest.get_node(pos)
         if node and node.name ~= "air" and node.name ~= "ignore" then
+            if core.effects and core.effects.particle_burst then
+                core.effects.particle_burst(pos, "nodes_foliage.png", 10, 1.0, 1.0)
+            end
             self.object:remove()
             return
         end
@@ -333,6 +375,9 @@ minetest.register_entity("entities:sparkbolt", {
                     end
                 end
                 if hit then
+                    if core.effects and core.effects.particle_burst then
+                        core.effects.particle_burst(pos, "nodes_foliage.png", 12, 1.2, 1.2)
+                    end
                     self.object:remove()
                     return
                 end
