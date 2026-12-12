@@ -6,7 +6,7 @@ A 3D voxel sandbox adventure game inspired by Terraria, built on the Luanti (for
 
 ## Status
 
-Day 26 complete: Particle effects, death animations, screen shake. New effects API in `mods/core` (`core.effects.particle_burst` and `core.effects.screen_shake`). Gelblob has hit particles and a short scale-down death animation + burst. Projectiles and the Gloomseer boss produce impact/death particles. Screen shake triggers on damage and hard falls. Previous features remain in place.
+Day 27 complete: UI polish (HUD, inventory, boss health bars). The `mods/ui` mod now shows live HP and Defense text overlays, a cleaner inventory/equipment formspec, and a top-center boss health bar that appears when fighting Gloomseer, Embermaw, or Cogmaw (name + HP + phase). Previous features remain in place.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan and 30-day roadmap.
 See [PROGRESS.md](PROGRESS.md) for daily logs.
@@ -39,6 +39,7 @@ See [PROGRESS.md](PROGRESS.md) for daily logs.
 24. Test cave decorations + ambient: Dig underground into caves. Look for cragspikes, dampmoss, glowing glintcrystals, hanging cavevines, and non-walkable cavewall/deepwall nodes near solid stone. When your Y is below 0, occasional faint dust particles should float nearby. Confirm no Lua errors.
 25. Test sounds + music: Dig nodes (should attempt dig sounds), punch gelblobs (hit_entity), take damage (player_hurt), fire bow/magic or summon bosses (bow_shoot/magic_cast/boss_spawn). Background music should switch between day_ambient / night_ambient (use `/time`) and gloomtide_music during `/startgloomtide`. Use `/playsound dig_node` (or other names) to test individual clips. Missing .ogg files produce console warnings only. Confirm no Lua errors. Add original .ogg files to `mods/sounds/sounds/` for full audio.
 26. Test particles, death animations, and screen shake: `/spawnblob` and punch the gelblob — green particles appear on each hit. When it dies it briefly shrinks then bursts into particles before vanishing. Take damage (from a gelblob or a high fall) — your view should briefly jitter (screen shake). Fire a timberbow or sparkstaff and watch small impact particles when the projectile hits a wall or enemy. Defeat a Gloomseer for a larger death particle burst. Use `/testeffects` to manually trigger a burst + shake. Confirm no Lua errors.
+27. Test UI polish and boss bars: Observe the bottom-left HP and Defense text (updates when damaged or when armor is equipped). Use `/equip` to open the improved equipment formspec. Spawn any boss (`/spawngloomseer`, `/spawnembermaw`, or `/spawncogmaw`) and move near it — a boss health bar should appear at the top of the screen showing the name, current/max HP, and phase number after it transitions. The bar should disappear when the boss dies or you move far away. Confirm no Lua errors.
 
 ## Goals
 
