@@ -273,3 +273,34 @@ Format for each entry:
 
 **Next**:
 - Day 27: UI polish (HUD, inventory, boss health bars).
+
+## 2026-12-12 — Day 27: UI polish (HUD, inventory, boss health bars)
+
+**Status**: Done
+
+**What was done**:
+- Enhanced the `mods/ui` mod with player status HUD elements:
+  - HP text overlay (bottom-left, updates live).
+  - Defense text overlay.
+  - Boss health bar (top-center text that appears when a boss is within ~48 blocks, showing name, current/max HP, and phase if >1).
+- Supports Gloomseer, Embermaw, and Cogmaw (reads their luaentity.hp).
+- Improved equipment formspec (formspec_version 4, clearer layout and labels).
+- Set a slightly cleaner default inventory formspec.
+- Updated mod.conf depends to include core and entities.
+- All names, mechanics, and presentation original.
+
+**Commits / files**:
+- mods/ui/mod.conf (depends updated)
+- mods/ui/init.lua (HUD elements, boss bar scanning, improved formspecs)
+- PROGRESS.md (this update)
+- README.md (status + testing updated)
+
+**Notes / blockers**:
+- HUD elements are simple text overlays (no custom bar images yet; dedicated textures can be added later for visual bars).
+- Boss bar appears for the nearest boss within range and hides when none are present. Updates ~4 times per second.
+- Default health hearts remain visible alongside the new HP text.
+- Please test in Luanti: Check bottom-left for HP and Defense numbers (they update when you take damage or equip armor). Use `/equip` for the improved formspec. Spawn a boss (`/spawngloomseer`, `/spawnembermaw`, or `/spawncogmaw`) and approach it — a boss health bar should appear at the top showing name and HP (and phase after enough damage). Confirm it disappears when the boss dies or you move far away. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 28: Multiplayer testing + basic server config.
