@@ -304,3 +304,33 @@ Format for each entry:
 
 **Next**:
 - Day 28: Multiplayer testing + basic server config.
+
+## 2026-12-13 — Day 28: Multiplayer testing + basic server config
+
+**Status**: Done
+
+**What was done**:
+- Created `docs/MULTIPLAYER.md` with:
+  - Recommended `minetest.conf` settings for a dedicated server (server name, description, MOTD, port, max_users, announce flag, gameplay defaults).
+  - Instructions for starting a server from CLI or GUI.
+  - Multiplayer testing checklist (shared world state, entities, progression, events, HUD, commands).
+- Enhanced `mods/core` with multiplayer basics:
+  - Chat announcements on player join and leave.
+  - New `/players` chat command that lists currently connected players.
+- Updated README.md with status, link to the multiplayer guide, and a new testing step.
+- All names, mechanics, and presentation original.
+
+**Commits / files**:
+- docs/MULTIPLAYER.md (new server config + testing guide)
+- mods/core/init.lua (join/leave announcements, /players command)
+- README.md (status + testing updated)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Actual multiplayer sessions require a running Luanti server and at least two clients; this change provides the configuration documentation and basic multiplayer conveniences.
+- Systems are already server-authoritative and should sync correctly (progression is world meta, entities are server-side).
+- Please test: Follow docs/MULTIPLAYER.md — start a server, join with a second client, confirm join announcements, `/players` works, shared bosses/events/progression, and no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 29: Balance pass + bug fixing from playtests.

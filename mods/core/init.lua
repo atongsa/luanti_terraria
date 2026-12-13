@@ -4,6 +4,7 @@
 -- Day 15: Mana system for magic weapons
 -- Day 24: Ambient cave effects (dust particles underground)
 -- Day 26: Particle effects, death animations, screen shake API
+-- Day 28: Multiplayer basics (join/leave announcements, /players command)
 
 core.log("action", "[core] Luanti Terraria-inspired game core mod loaded")
 
@@ -132,6 +133,9 @@ minetest.register_on_joinplayer(function(player)
     is_falling[name] = false
     core.log("action", "[core] Applied physics overrides to " .. name)
 
+    -- Day 28: Multiplayer join announcement
+    minetest.chat_send_all("*** " .. name .. " joined the world ***")
+
     -- Day 7: Basic sky for time-of-day lighting (engine handles sunlight fade)
     player:set_sky({
         base_color = {r=135, g=206, b=235},
@@ -170,6 +174,8 @@ minetest.register_on_leaveplayer(function(player)
     is_falling[name] = nil
     mana_hud[name] = nil
     shake_state[name] = nil
+    -- Day 28: Multiplayer leave announcement
+    minetest.chat_send_all("*** " .. name .. " left the world ***")
 end)
 
 -- Cancel default engine fall damage so we control it
@@ -311,8 +317,25 @@ minetest.register_chatcommand("testeffects", {
     end,
 })
 
+-- Day 28: Multiplayer player list command
+minetest.register_chatcommand("players", {
+    description = "List currently connected players",
+    func = function(name)
+        local players = minetest.get_connected_players()
+        if #players == 0 then
+            return true, "No players connected."
+        end
+        local names = {}
+        for _, p in ipairs(players) do
+            table.insert(names, p:get_player_name())
+        end
+        return true, "Players online (" .. #players .. "): " .. table.concat(names, ", ")
+    end,
+})
+
 core.log("action", "[core] Player physics tuning registered (Terraria-like 3D feel)")
 core.log("action", "[core] Day/night cycle enabled with time_speed=72 and basic sky lighting")
 core.log("action", "[core] Mana system registered (max 100, regen 8/s, HUD)")
 core.log("action", "[core] Ambient cave dust particles enabled underground")
 core.log("action", "[core] Effects API registered (particle bursts, screen shake)")
+core.log("action", "[core] Multiplayer join/leave announcements and /players command registered")
