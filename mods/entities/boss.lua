@@ -3,12 +3,13 @@
 -- Mechanics inspired by classic eye boss (phases, dashes, minions) but fully original names and design.
 -- Day 16: On death, marks the boss as defeated in world progression flags.
 -- Day 26: Death particle burst
+-- Day 29: Balance pass (HP 200, reduced contact damage)
 
-local GLOOMSEER_HP = 180
-local PHASE2_HP = 90
+local GLOOMSEER_HP = 200
+local PHASE2_HP = 100
 local BOSS_CONTACT_RANGE = 2.2
-local BOSS_DAMAGE_P1 = 6
-local BOSS_DAMAGE_P2 = 10
+local BOSS_DAMAGE_P1 = 5
+local BOSS_DAMAGE_P2 = 8
 local BOSS_AGGRO = 40
 
 minetest.register_entity("entities:gloomseer", {
