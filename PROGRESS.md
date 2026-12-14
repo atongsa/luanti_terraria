@@ -334,3 +334,40 @@ Format for each entry:
 
 **Next**:
 - Day 29: Balance pass + bug fixing from playtests.
+
+## 2026-12-14 — Day 29: Balance pass + bug fixing from playtests
+
+**Status**: Done
+
+**What was done**:
+- Performed a focused balance pass on early combat, magic, and bosses based on typical progression feel (no external playtest logs available).
+  - Gelblob: HP 12 → 16, damage cooldown 1.2s → 1.0s.
+  - Hide armor defense increased (Cap 2, Tunic 3, Leggings 2).
+  - Early tool durability raised (most uses 40 → 60).
+  - Mana regen slowed 8/s → 5/s.
+  - Boss HP and contact damage tuned (Gloomseer 200 HP / 5-8 dmg; Embermaw 280 HP / 7-12 dmg; Cogmaw 400 HP / 5-8-12 dmg).
+- Bug fixes:
+  - Projectiles (pointed_arrow, sparkbolt) now punch any entity instead of only gelblobs, so they correctly damage bosses.
+  - UI HUD globalstep no longer early-returns and skips remaining players when one lacks HUD data.
+- Added `docs/BALANCE.md` summarizing the changes and future tuning notes.
+- All names, mechanics, and presentation remain original.
+
+**Commits / files**:
+- mods/entities/init.lua (gelblob balance + projectile hit logic)
+- mods/items/init.lua (tool uses + armor defense)
+- mods/core/init.lua (mana regen)
+- mods/entities/boss.lua (Gloomseer balance)
+- mods/entities/hardmode_boss.lua (Embermaw balance)
+- mods/entities/mechanical_boss.lua (Cogmaw balance)
+- mods/ui/init.lua (HUD loop fix + boss max HP sync)
+- docs/BALANCE.md (new notes)
+- PROGRESS.md (this update)
+- README.md (status updated)
+
+**Notes / blockers**:
+- Balance is heuristic (no live playtest data). Recommend real sessions to validate fight lengths, Gloomtide density, and mana economy.
+- Please test in Luanti: Fight gelblobs and bosses with early gear vs. hardmode tools. Fire arrows/sparkbolts at bosses (should now deal damage). Equip full hide set and confirm higher Defense HUD value. Check `/mana` regen feels slower. Confirm no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 30: Package for ContentDB, final docs, v0.1 release tag.
