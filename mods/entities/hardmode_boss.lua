@@ -2,12 +2,13 @@
 -- Original name/design: large ash-and-molten wall-like maw that advances through the underworld,
 -- dealing contact damage and launching ember bolts. Defeating it triggers hardmode (world transformation flag).
 -- Mechanics inspired by classic underworld wall boss but fully original names, design, and implementation.
+-- Day 29: Balance pass (HP 280, reduced contact damage)
 
-local EMBERMAW_HP = 320
-local PHASE2_HP = 160
+local EMBERMAW_HP = 280
+local PHASE2_HP = 140
 local BOSS_CONTACT_RANGE = 3.0
-local BOSS_DAMAGE_P1 = 8
-local BOSS_DAMAGE_P2 = 14
+local BOSS_DAMAGE_P1 = 7
+local BOSS_DAMAGE_P2 = 12
 local BOSS_AGGRO = 48
 local UNDERWORLD_THRESHOLD = -70  -- only relevant in deep layers
 
