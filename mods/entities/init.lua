@@ -8,6 +8,7 @@
 -- Day 21: Second major boss (Cogmaw mechanical) loaded from mechanical_boss.lua
 -- Day 25: Sound hooks for combat
 -- Day 26: Particle effects and death animations for gelblob
+-- Day 29: Balance pass (gelblob HP 16, cooldown 1.0) + bugfix (projectiles damage any entity)
 -- Original name and design: green hopping blob that approaches players and damages on contact
 
 core.log("action", "[entities] Entities mod loaded")
@@ -19,12 +20,12 @@ minetest.register_craftitem("entities:gel_residue", {
     groups = {gel = 1},
 })
 
-local GELBLOB_HP = 12
+local GELBLOB_HP = 16
 local GELBLOB_DAMAGE = 2
 local GELBLOB_HOP_SPEED = 2.5
 local CONTACT_RANGE = 1.3
 local AGGRO_RANGE = 14
-local DAMAGE_COOLDOWN = 1.2
+local DAMAGE_COOLDOWN = 1.0
 
 minetest.register_entity("entities:gelblob", {
     initial_properties = {
@@ -271,13 +272,13 @@ minetest.register_entity("entities:pointed_arrow", {
                     end
                 else
                     local ent = obj:get_luaentity()
-                    if ent and ent.name == "entities:gelblob" then
-                        -- Punch the gelblob so it uses its on_punch logic
+                    if ent then
+                        -- Punch any entity so it uses its on_punch logic (bosses, gelblobs, etc.)
                         obj:punch(self.object, 1.0, {
                             full_punch_interval = 1.0,
                             damage_groups = {fleshy = self.damage},
                         }, nil)
-                        core.log("action", "[entities] Pointed arrow hit gelblob for " .. self.damage)
+                        core.log("action", "[entities] Pointed arrow hit entity " .. (ent.name or "unknown") .. " for " .. self.damage)
                         hit = true
                     end
                 end
@@ -365,12 +366,12 @@ minetest.register_entity("entities:sparkbolt", {
                     end
                 else
                     local ent = obj:get_luaentity()
-                    if ent and ent.name == "entities:gelblob" then
+                    if ent then
                         obj:punch(self.object, 1.0, {
                             full_punch_interval = 1.0,
                             damage_groups = {fleshy = self.damage},
                         }, nil)
-                        core.log("action", "[entities] Sparkbolt hit gelblob for " .. self.damage)
+                        core.log("action", "[entities] Sparkbolt hit entity " .. (ent.name or "unknown") .. " for " .. self.damage)
                         hit = true
                     end
                 end
