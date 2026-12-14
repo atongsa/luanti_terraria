@@ -10,6 +10,7 @@
 -- Day 21: Cog Lens summon item for Cogmaw mechanical boss (usable at night)
 -- Day 23: Chroma Brush for painting timber planks (cycles original color variants)
 -- Day 25: Sound hooks for weapons and summons
+-- Day 29: Balance pass (higher early tool uses, stronger hide armor defense)
 -- All names and designs original
 
 core.log("action", "[items] Items mod loaded")
@@ -35,7 +36,7 @@ end
 register_basic_tool("cragpick", "Cragpick",
     "items_cragpick.png",
     {
-        cracky = {times = {[3] = 1.50, [2] = 2.0}, uses = 40, maxlevel = 1},
+        cracky = {times = {[3] = 1.50, [2] = 2.0}, uses = 60, maxlevel = 1},
     },
     3
 )
@@ -44,7 +45,7 @@ register_basic_tool("cragpick", "Cragpick",
 register_basic_tool("timberaxe", "Timberaxe",
     "items_timberaxe.png",
     {
-        choppy = {times = {[2] = 1.40}, uses = 40, maxlevel = 1},
+        choppy = {times = {[2] = 1.40}, uses = 60, maxlevel = 1},
     },
     3
 )
@@ -53,7 +54,7 @@ register_basic_tool("timberaxe", "Timberaxe",
 register_basic_tool("soilscoop", "Soilscoop",
     "items_soilscoop.png",
     {
-        crumbly = {times = {[3] = 0.50}, uses = 40, maxlevel = 1},
+        crumbly = {times = {[3] = 0.50}, uses = 60, maxlevel = 1},
     },
     2
 )
@@ -62,7 +63,7 @@ register_basic_tool("soilscoop", "Soilscoop",
 register_basic_tool("shortblade", "Shortblade",
     "items_shortblade.png",
     {
-        snappy = {times = {[3] = 0.40}, uses = 50, maxlevel = 1},
+        snappy = {times = {[3] = 0.40}, uses = 70, maxlevel = 1},
     },
     5
 )
@@ -82,9 +83,9 @@ local function register_armor(name, desc, inventory_image, slot, defense)
     core.log("action", "[items] Registered armor items:" .. name .. " (slot=" .. slot .. ", def=" .. defense .. ")")
 end
 
-register_armor("hide_cap", "Hide Cap", "items_hide_cap.png", "head", 1)
-register_armor("hide_tunic", "Hide Tunic", "items_hide_tunic.png", "chest", 2)
-register_armor("hide_leggings", "Hide Leggings", "items_hide_leggings.png", "legs", 1)
+register_armor("hide_cap", "Hide Cap", "items_hide_cap.png", "head", 2)
+register_armor("hide_tunic", "Hide Tunic", "items_hide_tunic.png", "chest", 3)
+register_armor("hide_leggings", "Hide Leggings", "items_hide_leggings.png", "legs", 2)
 register_armor("hide_boots", "Hide Boots", "items_hide_boots.png", "feet", 1)
 
 -- Simple accessory (can go in either accessory slot)
