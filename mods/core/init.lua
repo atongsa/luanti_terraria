@@ -5,6 +5,7 @@
 -- Day 24: Ambient cave effects (dust particles underground)
 -- Day 26: Particle effects, death animations, screen shake API
 -- Day 28: Multiplayer basics (join/leave announcements, /players command)
+-- Day 29: Balance pass (slower mana regen)
 
 core.log("action", "[core] Luanti Terraria-inspired game core mod loaded")
 
@@ -29,7 +30,7 @@ local is_falling = {}
 
 -- Day 15: Mana system
 local MAX_MANA = 100
-local MANA_REGEN_RATE = 8  -- mana per second
+local MANA_REGEN_RATE = 5  -- mana per second (balanced down from 8)
 local mana_hud = {}
 
 local function get_mana(player)
@@ -335,7 +336,7 @@ minetest.register_chatcommand("players", {
 
 core.log("action", "[core] Player physics tuning registered (Terraria-like 3D feel)")
 core.log("action", "[core] Day/night cycle enabled with time_speed=72 and basic sky lighting")
-core.log("action", "[core] Mana system registered (max 100, regen 8/s, HUD)")
+core.log("action", "[core] Mana system registered (max 100, regen 5/s, HUD)")
 core.log("action", "[core] Ambient cave dust particles enabled underground")
 core.log("action", "[core] Effects API registered (particle bursts, screen shake)")
 core.log("action", "[core] Multiplayer join/leave announcements and /players command registered")
