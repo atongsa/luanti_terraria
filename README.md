@@ -6,11 +6,12 @@ A 3D voxel sandbox adventure game inspired by Terraria, built on the Luanti (for
 
 ## Status
 
-Day 28 complete: Multiplayer testing + basic server config. Added `docs/MULTIPLAYER.md` with server setup instructions, recommended `minetest.conf` settings, and multiplayer testing checklist. Core mod now announces player joins/leaves and provides a `/players` command. Previous features remain in place.
+Day 29 complete: Balance pass + bug fixing. Tuned gelblob HP, early armor defense, tool durability, mana regen, and boss HP/damage. Fixed projectiles so they damage all entities (including bosses) and a HUD update loop bug. Added `docs/BALANCE.md`. Previous features remain in place.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan and 30-day roadmap.
 See [PROGRESS.md](PROGRESS.md) for daily logs.
 See [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) for server hosting guide.
+See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 
 ## How to test
 
@@ -24,11 +25,11 @@ See [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) for server hosting guide.
 8. Observe the day/night cycle: lighting on the surface changes from bright day to dark night. Use `/time` to view current time of day, or `/time 0.5` (noon) / `/time 0` (midnight) to jump the clock. Confirm sky, sun, and stars appear appropriately.
 9. Test combat: `/spawnblob` to spawn a gelblob. It hops toward you and damages on close contact. Punch it (preferably with the shortblade) until it dies and drops gel residue. Confirm knockback and no Lua errors.
 10. Test equipment: `/giveme items:hide_tunic` (or other hide pieces / gel_charm). Use `/equip` to open the equipment formspec. Place matching armor in the correct slots (head/chest/legs/feet/accessories). Defense total is shown. Take damage from a gelblob or a fall and confirm reduced damage. Confirm no Lua errors in the console.
-11. Test ranged: `/giveme items:timberbow` and `/giveme items:pointed_arrow 16` (or craft them). Wield the timberbow and left-click/use it while having arrows in inventory. An arrow projectile should fly in your look direction, hit a gelblob (damaging it via punch logic) or a wall (disappear), and consume one arrow + wear the bow. Confirm no Lua errors.
+11. Test ranged: `/giveme items:timberbow` and `/giveme items:pointed_arrow 16` (or craft them). Wield the timberbow and left-click/use it while having arrows in inventory. An arrow projectile should fly in your look direction, hit a gelblob or boss (damaging it via punch logic) or a wall (disappear), and consume one arrow + wear the bow. Confirm no Lua errors.
 12. Test first boss: Craft or `/giveme items:gloom_lens`. At night (`/time 0` or wait), use the lens to summon the Gloomseer (large floating cube). It will dash at you, deal contact damage, spawn gelblob minions, and switch to a faster phase 2 when damaged enough. Defeat it for gel residue + Gloom Shard. Alternatively use `/spawngloomseer`. Confirm phase change message, drops, and no Lua errors. After defeat, run `/progression` — it should list gloomseer as defeated. Use `/resetprogression` to clear flags if needed.
 13. Test NPC: Use `/spawnwayseer` or join a new world (natural spawn after a few seconds near surface). Right-click the tall brown cube to open the Wayseer dialog formspec with a random tip. Confirm it is friendly (punching shows a chat message and does not kill it). Confirm no Lua errors.
 14. Test housing: Craft or `/giveme housing:glowlantern` and `/giveme housing:timberstool`. Build a small enclosed room (solid walls/floor/ceiling), place the lantern and stool inside, stand in the room and run `/checkshelter`. It should report a valid shelter. Spawn a Wayseer nearby; after a short time it should teleport into the room and show "(housed)" in its dialog. Confirm no Lua errors.
-15. Test magic: Observe the mana HUD (bottom of screen, starts at 100). Use `/mana` to check or set it. Craft or `/giveme items:sparkstaff`. Wield the Sparkstaff and left-click/use it. It should consume 15 mana and fire a green sparkbolt projectile that damages gelblobs or vanishes on solid nodes. Mana regenerates over time. Confirm no Lua errors.
+15. Test magic: Observe the mana HUD (bottom of screen, starts at 100). Use `/mana` to check or set it. Craft or `/giveme items:sparkstaff`. Wield the Sparkstaff and left-click/use it. It should consume 15 mana and fire a green sparkbolt projectile that damages gelblobs, bosses, or vanishes on solid nodes. Mana regenerates over time (slower than before). Confirm no Lua errors.
 16. Test progression: Defeat the Gloomseer (as above), then use `/progression` to confirm the flag is set. Restart the world and confirm it persists. Use `/resetprogression` to clear.
 17. Test underworld: Dig or explore downward past Y ≈ -90 (or use creative / give yourself a way down). The solid material should switch to ashrock. Look for open spaces containing glowing moltenflow (lava) that deals damage on contact. Confirm no Lua errors.
 18. Test hardmode boss: Go deep into the underworld (Y < -70). Craft or `/giveme items:ember_guide` and use it, or use `/spawnembermaw`. The large Embermaw cube will advance toward you, deal contact damage, and shoot glowing emberbolts. It has a phase 2 when damaged enough. Defeat it to drop an Ember Core + gel residue, mark the boss defeated, and activate hardmode (chat announcement "Hardmode has begun! The world transforms..."). Run `/progression` to confirm both the boss and Hardmode: Yes. Use `/resetprogression` to clear. Confirm no Lua errors.
@@ -42,6 +43,7 @@ See [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) for server hosting guide.
 26. Test particles, death animations, and screen shake: `/spawnblob` and punch the gelblob — green particles appear on each hit. When it dies it briefly shrinks then bursts into particles before vanishing. Take damage (from a gelblob or a high fall) — your view should briefly jitter (screen shake). Fire a timberbow or sparkstaff and watch small impact particles when the projectile hits a wall or enemy. Defeat a Gloomseer for a larger death particle burst. Use `/testeffects` to manually trigger a burst + shake. Confirm no Lua errors.
 27. Test UI polish and boss bars: Observe the bottom-left HP and Defense text (updates when damaged or when armor is equipped). Use `/equip` to open the improved equipment formspec. Spawn any boss (`/spawngloomseer`, `/spawnembermaw`, or `/spawncogmaw`) and move near it — a boss health bar should appear at the top of the screen showing the name, current/max HP, and phase number after it transitions. The bar should disappear when the boss dies or you move far away. Confirm no Lua errors.
 28. Test multiplayer: Follow the guide in [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md). Start a server, join with a second client, verify shared world state (blocks, bosses, progression, events), player announcements, and `/players`. Confirm no Lua errors.
+29. Test balance changes: Equip full hide armor and confirm higher Defense. Fight a Gloomseer with arrows/sparkbolts (should take damage). Note slightly tougher gelblobs and slower mana regen. See [docs/BALANCE.md](docs/BALANCE.md) for details.
 
 ## Goals
 
