@@ -2,14 +2,15 @@
 -- Original name/design: large hovering mechanical maw with gear-like behavior.
 -- Multi-phase AI: phase 1 hover + periodic bolts, phase 2 faster dashes + more fire + minions,
 -- phase 3 aggressive continuous attacks. Original implementation of classic mechanical boss patterns.
+-- Day 29: Balance pass (HP 400, reduced contact damage)
 
-local COGMAW_HP = 450
-local PHASE2_HP = 300
-local PHASE3_HP = 150
+local COGMAW_HP = 400
+local PHASE2_HP = 260
+local PHASE3_HP = 130
 local BOSS_CONTACT_RANGE = 2.6
-local BOSS_DAMAGE_P1 = 6
-local BOSS_DAMAGE_P2 = 10
-local BOSS_DAMAGE_P3 = 14
+local BOSS_DAMAGE_P1 = 5
+local BOSS_DAMAGE_P2 = 8
+local BOSS_DAMAGE_P3 = 12
 local BOSS_AGGRO = 40
 
 minetest.register_entity("entities:cogmaw", {
