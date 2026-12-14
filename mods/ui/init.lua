@@ -1,6 +1,7 @@
 -- UI mod
 -- Day 10: Inventory & equipment slots (armor + accessories)
 -- Day 27: UI polish (HUD elements, improved inventory/equipment formspecs, boss health bars)
+-- Day 29: Fix globalstep early return bug when HUD missing; sync boss max HP after balance
 -- Original early hide armor set + gel charm accessory
 -- Equipment formspec, slot validation, damage reduction, status HUD, and nearby boss bars
 
@@ -19,11 +20,11 @@ local ALL_EQUIP_LISTS = {
     "equip_acc1", "equip_acc2",
 }
 
--- Boss definitions for health bars (name, max HP)
+-- Boss definitions for health bars (name, max HP) - updated for Day 29 balance
 local BOSS_INFO = {
-    ["entities:gloomseer"] = {name = "Gloomseer", max_hp = 180},
-    ["entities:embermaw"] = {name = "Embermaw", max_hp = 320},
-    ["entities:cogmaw"] = {name = "Cogmaw", max_hp = 450},
+    ["entities:gloomseer"] = {name = "Gloomseer", max_hp = 200},
+    ["entities:embermaw"] = {name = "Embermaw", max_hp = 280},
+    ["entities:cogmaw"] = {name = "Cogmaw", max_hp = 400},
 }
 
 local player_huds = {}  -- name -> {hp, defense, boss}
@@ -154,28 +155,28 @@ minetest.register_globalstep(function(dtime)
     for _, player in ipairs(minetest.get_connected_players()) do
         local name = player:get_player_name()
         local huds = player_huds[name]
-        if not huds then return end
+        if huds then
+            -- HP
+            local hp = player:get_hp()
+            local hp_max = player:get_properties().hp_max or 20
+            player:hud_change(huds.hp, "text", string.format("HP: %d / %d", hp, hp_max))
 
-        -- HP
-        local hp = player:get_hp()
-        local hp_max = player:get_properties().hp_max or 20
-        player:hud_change(huds.hp, "text", string.format("HP: %d / %d", hp, hp_max))
+            -- Defense
+            local defense = get_player_defense(player)
+            player:hud_change(huds.defense, "text", "Defense: " .. defense)
 
-        -- Defense
-        local defense = get_player_defense(player)
-        player:hud_change(huds.defense, "text", "Defense: " .. defense)
-
-        -- Boss bar
-        local boss = get_nearest_boss(player)
-        if boss then
-            local info = BOSS_INFO[boss.name]
-            local text = string.format("%s: %d / %d", info.name, math.max(0, math.floor(boss.hp)), info.max_hp)
-            if boss.phase and boss.phase > 1 then
-                text = text .. " (Phase " .. boss.phase .. ")"
+            -- Boss bar
+            local boss = get_nearest_boss(player)
+            if boss then
+                local info = BOSS_INFO[boss.name]
+                local text = string.format("%s: %d / %d", info.name, math.max(0, math.floor(boss.hp)), info.max_hp)
+                if boss.phase and boss.phase > 1 then
+                    text = text .. " (Phase " .. boss.phase .. ")"
+                end
+                player:hud_change(huds.boss, "text", text)
+            else
+                player:hud_change(huds.boss, "text", "")
             end
-            player:hud_change(huds.boss, "text", text)
-        else
-            player:hud_change(huds.boss, "text", "")
         end
     end
 end)
