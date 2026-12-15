@@ -371,3 +371,30 @@ Format for each entry:
 
 **Next**:
 - Day 30: Package for ContentDB, final docs, v0.1 release tag.
+
+## 2026-12-15 — Day 30: Package for ContentDB, final docs, v0.1 release tag
+
+**Status**: Done
+
+**What was done**:
+- Added MIT LICENSE file.
+- Updated game.conf with refined description and release = 0.1.
+- Created docs/CONTENTDB.md with local install, GitHub release, and manual zip packaging instructions for ContentDB.
+- Finalized README.md as the v0.1 release document (status, features summary, install notes, license link).
+- All packaging files prepared for v0.1. GitHub release tag v0.1 can be created from the current main commit (tooling limitation; create via GitHub UI or `gh release create v0.1` if preferred).
+
+**Commits / files**:
+- LICENSE (new)
+- game.conf (updated description + release)
+- docs/CONTENTDB.md (new packaging guide)
+- README.md (finalized for v0.1)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- v0.1 is a playable MVP with placeholder textures and missing .ogg audio (documented). Dedicated original assets can be added post-release.
+- ContentDB submission is ready once a GitHub release is tagged (recommended method).
+- No further blockers for the 30-day plan. The mod structure is clean for continued development.
+
+**Next**:
+- Create the v0.1 GitHub release tag if not done automatically.
+- Optional: add original textures/sounds, more content, or submit to ContentDB.
