@@ -9,6 +9,7 @@
 -- Day 25: Sound hooks for combat
 -- Day 26: Particle effects and death animations for gelblob
 -- Day 29: Balance pass (gelblob HP 16, cooldown 1.0) + bugfix (projectiles damage any entity)
+-- Day 31: Barterwight merchant NPC loaded from merchant.lua
 -- Original name and design: green hopping blob that approaches players and damages on contact
 
 core.log("action", "[entities] Entities mod loaded")
@@ -399,4 +400,7 @@ dofile(minetest.get_modpath("entities") .. "/hardmode_boss.lua")
 -- Load the mechanical boss
 dofile(minetest.get_modpath("entities") .. "/mechanical_boss.lua")
 
-core.log("action", "[entities] Gelblob enemy, basic melee combat, pointed_arrow projectile, Gloomseer boss, Wayseer NPC, sparkbolt, Embermaw hardmode boss, and Cogmaw mechanical boss loaded")
+-- Load the merchant NPC
+dofile(minetest.get_modpath("entities") .. "/merchant.lua")
+
+core.log("action", "[entities] Gelblob enemy, basic melee combat, pointed_arrow projectile, Gloomseer boss, Wayseer NPC, sparkbolt, Embermaw hardmode boss, Cogmaw mechanical boss, and Barterwight merchant loaded")
