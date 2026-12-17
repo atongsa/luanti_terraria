@@ -1,5 +1,6 @@
 -- Biomes mod
 -- Day 22: Biome detection helper + NPC happiness / biome preference system
+-- Day 31: Added Barterwight preference and updated crowding to include both NPCs
 -- Original implementation matching the mapgen biome noise so NPCs can evaluate their surroundings.
 
 core.log("action", "[biomes] Biomes mod loaded")
@@ -26,7 +27,11 @@ biomes.preferences = {
         snow = 0,
         desert = -20,
     },
-    -- Future NPCs can be added here
+    barterwight = {
+        forest = 15,
+        snow = -5,
+        desert = 5,
+    },
 }
 
 -- Calculate happiness score (0-100) for an NPC type at a position
@@ -47,14 +52,13 @@ function biomes.calculate_happiness(npc_type, pos, is_housed)
         score = score - 12
     end
 
-    -- Simple crowding: count other NPC-like entities nearby
+    -- Simple crowding: count other friendly NPCs nearby
     local nearby = 0
     local objs = minetest.get_objects_inside_radius(pos, 12)
     for _, obj in ipairs(objs) do
         local ent = obj:get_luaentity()
-        if ent and ent.name and ent.name:find("entities:") and ent.name ~= "entities:" .. npc_type then
-            -- Rough check for other friendly NPCs (extend later)
-            if ent.name == "entities:wayseer" then
+        if ent and ent.name and ent.name ~= "entities:" .. npc_type then
+            if ent.name == "entities:wayseer" or ent.name == "entities:barterwight" then
                 nearby = nearby + 1
             end
         end
