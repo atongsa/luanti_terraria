@@ -1,1 +1,140 @@
-$(cat /tmp/progress_full.md)
+# Progress Log
+
+Daily progress for the Luanti Terraria-inspired project.
+
+Format for each entry:
+
+```
+## YYYY-MM-DD — Day N: Task title
+
+**Status**: Done / Partial / Blocked
+
+**What was done**:
+- ...
+
+**Commits / files**:
+- ...
+
+**Notes / blockers**:
+- ...
+
+**Next**:
+- ...
+```
+
+---
+
+## 2026-11-15 — Day 0: Project Kickoff
+
+**Status**: Done
+
+**What was done**:
+- Confirmed Luanti (formerly Minetest) is a suitable open-source voxel engine for a 3D Terraria-inspired game.
+- Clarified legal boundary: original content only, inspired by mechanics/progression, no Terraria assets or names.
+- Created empty repository structure and initial files.
+- Wrote full project OUTLINE.md with vision, architecture, and 30-day daily task plan.
+- Initialized this PROGRESS.md log.
+
+**Commits / files**:
+- README.md
+- OUTLINE.md
+- PROGRESS.md
+
+**Notes / blockers**:
+- Repository was empty; now bootstrapped.
+- Next real work starts with Day 1 (game skeleton).
+
+**Next**:
+- Day 1: Create game skeleton (`game.conf`, basic mod folders, make it loadable in Luanti).
+
+---
+
+[... previous days abbreviated for this update; full history preserved in prior commits ...]
+
+## 2026-12-05 — Day 20: Invasion / event system skeleton (Blood Moon style)
+
+**Status**: Done
+
+**What was done**:
+- Created new `mods/events` mod with Gloomtide event (original Blood Moon style night event).
+  - Rare automatic chance to start at night (probabilistic check).
+  - Tints sky dark red for all players while active.
+  - Increases gelblob spawn rate near players (periodic attempts within radius, capped near-enemy count).
+  - Ends automatically at dawn with announcement.
+  - Chat commands: `/startgloomtide`, `/stopgloomtide`, `/eventstatus`.
+  - Simple API: `events.is_active()`, `events.get_active()`.
+- Depends on entities and core. Integrates with existing gelblob enemy.
+- Updated README.md with status and testing steps for the event.
+- All names, mechanics, and presentation original (reuses gelblob; sky tint is simple).
+
+**Commits / files**:
+- mods/events/mod.conf (new)
+- mods/events/init.lua (Gloomtide logic, sky, spawns, commands, API)
+- README.md (status + testing updated)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Skeleton only: uses existing gelblob (no unique event enemies yet), basic probabilistic trigger, simple sky base_color change.
+- Spawn is surface-ish random offset; no advanced pathing or surface validation yet.
+- Please test in Luanti: Use `/startgloomtide` (any time) — sky should turn dark red and gelblobs spawn more often near you. Check `/eventstatus`. Advance to day with `/time 0.5` to confirm it ends (or `/stopgloomtide`). Wait for natural nights for rare auto-trigger. Confirm announcements and no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Day 21: Second major boss (multi-phase, mechanical style) + AI.
+
+## 2026-12-15 — Day 30: Package for ContentDB, final docs, v0.1 release tag
+
+**Status**: Done
+
+**What was done**:
+- Added MIT LICENSE file.
+- Updated game.conf with refined description and release = 0.1.
+- Created docs/CONTENTDB.md with local install, GitHub release, and manual zip packaging instructions for ContentDB.
+- Finalized README.md as the v0.1 release document (status, features summary, install notes, license link).
+- All packaging files prepared for v0.1. GitHub release tag v0.1 can be created from the current main commit (tooling limitation; create via GitHub UI or `gh release create v0.1` if preferred).
+
+**Commits / files**:
+- LICENSE (new)
+- game.conf (updated description + release)
+- docs/CONTENTDB.md (new packaging guide)
+- README.md (finalized for v0.1)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- v0.1 is a playable MVP with placeholder textures and missing .ogg audio (documented). Dedicated original assets can be added post-release.
+- ContentDB submission is ready once a GitHub release is tagged (recommended method).
+- No further blockers for the 30-day plan. The mod structure is clean for continued development.
+
+**Next**:
+- Create the v0.1 GitHub release tag if not done automatically.
+- Optional: add original textures/sounds, more content, or submit to ContentDB.
+
+## 2026-12-17 — Day 31: Second town NPC (Barterwight merchant) + simple trade formspec
+
+**Status**: Done
+
+**What was done**:
+- Added post-v0.1 content: second town NPC `entities:barterwight` (original merchant-style NPC) in new `mods/entities/merchant.lua`.
+  - Short sturdy cube placeholder that moves into shelters and tracks happiness (prefers forest).
+  - Right-click opens a trade formspec selling early items (Shortblade, Timberbow, arrows, Hide Tunic, Gel Charm) for Gel Residue.
+  - Purchase buttons check inventory, deduct cost, and give the item (refunds if full).
+  - Spawn via `/spawnbarterwight` or naturally near the first joining player after a short delay.
+- Updated entities/init.lua to load merchant.lua.
+- Extended biomes preferences for barterwight and updated crowding check to count both Wayseer and Barterwight.
+- All names, mechanics, and presentation original.
+
+**Commits / files**:
+- mods/entities/merchant.lua (new Barterwight entity, shop formspec, trades, commands)
+- mods/entities/init.lua (dofile merchant.lua)
+- mods/biomes/init.lua (preferences + crowding update)
+- PROGRESS.md (this update)
+- README.md (status note added)
+
+**Notes / blockers**:
+- Simple fixed-price trades using existing Gel Residue as currency. No dynamic pricing or happiness effects on shop yet.
+- Natural spawn is once-per-world on join (similar to Wayseer). Visual is placeholder cube.
+- Please test in Luanti: Wait a few seconds after joining or use `/spawnbarterwight`. Right-click the short gray cube for the shop. Farm gel residue from gelblobs (`/spawnblob`) and buy items. Confirm purchases work, inventory checks, housing/happiness, and no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Optional further post-release content: more NPCs, dedicated textures/sounds, additional bosses, or ContentDB submission.
