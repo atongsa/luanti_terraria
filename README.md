@@ -8,21 +8,23 @@ A 3D voxel sandbox adventure game inspired by Terraria systems and progression, 
 
 **v0.1 released** (Day 30 complete). Playable singleplayer MVP with layered world, biomes, early hardmode progression, three major bosses, NPCs + housing, crafting, events, UI polish, and balance pass. Ready for ContentDB packaging or local testing.
 
+**Post-v0.1 (Day 31)**: Added Barterwight merchant NPC with simple trade formspec (buy early items for Gel Residue). Spawn with `/spawnbarterwight` or naturally on join.
+
 See [OUTLINE.md](OUTLINE.md) for the full plan.
-See [PROGRESS.md](PROGRESS.md) for the 30-day log.
+See [PROGRESS.md](PROGRESS.md) for the 30-day log + post-release updates.
 See [docs/CONTENTDB.md](docs/CONTENTDB.md) for packaging instructions.
 See [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) for server hosting.
 See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 
-## Features (v0.1)
+## Features (v0.1 + Day 31)
 
 - Layered procedural world (surface biomes → underground caves → underworld with lava)
 - Biomes: forest (trees), desert, snow
 - Early ores + hardmode ores (cobaline, mythral, adamantine)
 - Tool, weapon, and armor progression (melee, ranged, magic)
 - Three major bosses with phase mechanics (Gloomseer, Embermaw, Cogmaw)
-- NPC (Wayseer) with dialog, housing system, and happiness
-- Crafting with workbench + furniture
+- NPCs: Wayseer (guide/dialog + happiness) and Barterwight (merchant with trades)
+- Housing system, crafting with workbench + furniture
 - Day/night cycle, Gloomtide night event
 - HUD (HP, defense, boss health bars), particles, screen shake, sound hooks
 - Multiplayer-ready (server-authoritative)
@@ -41,6 +43,7 @@ See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 - Build a shelter for the Wayseer.
 - Trigger hardmode by defeating Embermaw.
 - Use `/progression`, `/equip`, `/time`, and other commands.
+- Spawn or find the Barterwight and trade Gel Residue for items.
 
 Full detailed testing steps from previous days remain valid (see prior README history or PROGRESS.md).
 
