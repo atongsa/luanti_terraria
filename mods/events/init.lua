@@ -1,5 +1,6 @@
 -- Events mod
 -- Day 20: Invasion / event system skeleton (Blood Moon style)
+-- Day 32: Gloomtide now occasionally spawns Gloombat / Duskwalker for variety
 -- Original name: Gloomtide — a rare night event with increased enemy spawns and red-tinted sky
 
 core.log("action", "[events] Events mod loaded")
@@ -50,12 +51,12 @@ local function stop_gloomtide()
     set_sky_for_all(NORMAL_SKY)
 end
 
-local function count_gelblobs_near(pos, radius)
+local function count_enemies_near(pos, radius)
     local count = 0
     local objs = minetest.get_objects_inside_radius(pos, radius)
     for _, obj in ipairs(objs) do
         local ent = obj:get_luaentity()
-        if ent and ent.name == "entities:gelblob" then
+        if ent and (ent.name == "entities:gelblob" or ent.name == "entities:gloombat" or ent.name == "entities:duskwalker") then
             count = count + 1
         end
     end
@@ -65,7 +66,7 @@ end
 local function try_spawn_near_player(player)
     local ppos = player:get_pos()
     if not ppos then return end
-    if count_gelblobs_near(ppos, SPAWN_RADIUS) >= MAX_NEAR_ENEMIES then return end
+    if count_enemies_near(ppos, SPAWN_RADIUS) >= MAX_NEAR_ENEMIES then return end
 
     -- Random offset on surface-ish
     local offset = {
@@ -74,11 +75,18 @@ local function try_spawn_near_player(player)
         z = (math.random() - 0.5) * SPAWN_RADIUS * 2,
     }
     local spawn_pos = vector.add(ppos, offset)
-    -- Simple ground check: drop a bit if needed, but for skeleton just spawn slightly above
     local node = minetest.get_node(spawn_pos)
     if node and node.name == "air" then
-        minetest.add_entity(spawn_pos, "entities:gelblob")
-        core.log("action", "[events] Gloomtide spawned gelblob near " .. player:get_player_name())
+        -- Prefer gelblob, sometimes the new enemies
+        local roll = math.random()
+        local entity = "entities:gelblob"
+        if roll < 0.25 then
+            entity = "entities:gloombat"
+        elseif roll < 0.45 then
+            entity = "entities:duskwalker"
+        end
+        minetest.add_entity(spawn_pos, entity)
+        core.log("action", "[events] Gloomtide spawned " .. entity .. " near " .. player:get_player_name())
     end
 end
 
