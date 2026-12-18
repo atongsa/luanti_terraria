@@ -10,22 +10,25 @@ A 3D voxel sandbox adventure game inspired by Terraria systems and progression, 
 
 **Post-v0.1 (Day 31)**: Added Barterwight merchant NPC with simple trade formspec (buy early items for Gel Residue). Spawn with `/spawnbarterwight` or naturally on join.
 
+**Post-v0.1 (Day 32)**: Added Gloombat (flying cave enemy) and Duskwalker (night surface enemy) with natural spawning. Test with `/spawngloombat` / `/spawnduskwalker` or explore underground/at night. Gloomtide now mixes in these enemies.
+
 See [OUTLINE.md](OUTLINE.md) for the full plan.
 See [PROGRESS.md](PROGRESS.md) for the 30-day log + post-release updates.
 See [docs/CONTENTDB.md](docs/CONTENTDB.md) for packaging instructions.
 See [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) for server hosting.
 See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 
-## Features (v0.1 + Day 31)
+## Features (v0.1 + Day 31-32)
 
 - Layered procedural world (surface biomes → underground caves → underworld with lava)
 - Biomes: forest (trees), desert, snow
 - Early ores + hardmode ores (cobaline, mythral, adamantine)
 - Tool, weapon, and armor progression (melee, ranged, magic)
 - Three major bosses with phase mechanics (Gloomseer, Embermaw, Cogmaw)
+- Early enemies: Gelblob, Gloombat (caves), Duskwalker (night surface)
 - NPCs: Wayseer (guide/dialog + happiness) and Barterwight (merchant with trades)
 - Housing system, crafting with workbench + furniture
-- Day/night cycle, Gloomtide night event
+- Day/night cycle, Gloomtide night event (with mixed enemy spawns)
 - HUD (HP, defense, boss health bars), particles, screen shake, sound hooks
 - Multiplayer-ready (server-authoritative)
 
@@ -39,11 +42,12 @@ See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 ### Quick Test Checklist
 - World generates with surface biomes and underground layers.
 - Craft tools/armor/weapons at the craftbench.
-- Fight gelblobs, summon bosses at night or in the underworld.
+- Fight gelblobs, Gloombats (underground), and Duskwalkers (at night); summon bosses.
 - Build a shelter for the Wayseer.
 - Trigger hardmode by defeating Embermaw.
 - Use `/progression`, `/equip`, `/time`, and other commands.
 - Spawn or find the Barterwight and trade Gel Residue for items.
+- Try `/spawngloombat` and `/spawnduskwalker` to test new enemies.
 
 Full detailed testing steps from previous days remain valid (see prior README history or PROGRESS.md).
 
