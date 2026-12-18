@@ -138,3 +138,31 @@ Format for each entry:
 
 **Next**:
 - Optional further post-release content: more NPCs, dedicated textures/sounds, additional bosses, or ContentDB submission.
+
+## 2026-12-18 — Day 32: Additional early-game enemies (Gloombat + Duskwalker) + natural spawn
+
+**Status**: Done
+
+**What was done**:
+- Added two new early-game enemy types in `mods/entities/enemies.lua` (loaded from entities/init.lua).
+  - **Gloombat** (`entities:gloombat`): Small dark flying/hovering cave enemy. Darts toward players, contact damage, prefers underground (natural spawn when y < 8 near solid). Death animation + particle burst. Occasional gel residue drop.
+  - **Duskwalker** (`entities:duskwalker`): Taller slow ground walker that appears on the surface at night. Approaches players, contact damage. Natural spawn only at night on turf/sand/snow/soil. Death animation + particles. Occasional gel residue drop.
+- Lightweight natural spawn system (globalstep every ~12s, capped counts per player, simple air + ground checks).
+- Updated Gloomtide event to occasionally spawn Gloombats and Duskwalkers in addition to gelblobs for more variety during the event.
+- Testing commands: `/spawngloombat`, `/spawnduskwalker`.
+- All names, mechanics, and presentation original. Visuals are placeholder cubes using existing node textures.
+
+**Commits / files**:
+- mods/entities/enemies.lua (new: Gloombat, Duskwalker, natural spawn, commands)
+- mods/entities/init.lua (dofile enemies.lua + log update)
+- mods/events/init.lua (Gloomtide variety spawn)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Natural spawn is basic (no advanced pathfinding, biome-specific rates, or underground cave validation beyond y and air). Rates are conservative to avoid performance issues.
+- Visuals are simple dark cubes; dedicated original textures recommended later.
+- Please test in Luanti: Use `/spawngloombat` and `/spawnduskwalker` to confirm AI, contact damage, death animation, and particles. Dig underground or wait at night for natural spawns. Start `/startgloomtide` and observe mixed enemy types. Confirm no Lua errors in debug log.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Optional further post-release content: more NPCs or enemy types, dedicated textures/sounds, additional bosses, potions/consumables, or ContentDB submission.
