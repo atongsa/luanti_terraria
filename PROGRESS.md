@@ -166,3 +166,31 @@ Format for each entry:
 
 **Next**:
 - Optional further post-release content: more NPCs or enemy types, dedicated textures/sounds, additional bosses, potions/consumables, or ContentDB submission.
+
+## 2026-12-19 — Day 33: Basic consumables (healing and mana potions)
+
+**Status**: Done
+
+**What was done**:
+- Added two original consumable potions in `mods/items`:
+  - **Mendbrew** (`items:mendbrew`): Restores 8 HP (up to max). Refuses use if already full health. Placeholder green texture, particle burst and soft sound on use.
+  - **Aethersip** (`items:aethersip`): Restores 40 mana. Refuses use if mana is already full. Placeholder bright texture, particle burst and magic sound on use.
+- Stack size 20. Consumed on successful use via `on_use`.
+- Added simple recipes in `mods/crafting`:
+  - Mendbrew ×2 from 2 Gel Residue + 1 Timber.
+  - Aethersip ×2 from 2 Gel Residue + 1 Foliage.
+- Integrates with existing HP system and mana system in core. All names, mechanics, and presentation original.
+
+**Commits / files**:
+- mods/items/init.lua (new craftitems: mendbrew, aethersip)
+- mods/crafting/init.lua (recipes for the potions)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Textures are solid-color placeholders (turf/foliage). Dedicated original bottle/potion art recommended later.
+- No use cooldown beyond the full-health/mana check (can drink multiple in a row if needed). Sound falls back silently if .ogg missing.
+- Please test in Luanti: Farm gel residue (`/spawnblob`), gather timber/foliage, craft the potions at a Craftbench. Take some damage (or use `/time` and fall, or spawn enemies) then use Mendbrew. Spend mana with Sparkstaff then use Aethersip. Confirm healing/mana restore, item consumption, chat messages when full, particles, and no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Optional further post-release content: more potion types (buffs, regeneration), dedicated textures/sounds, additional enemies/NPCs/bosses, or ContentDB submission.
