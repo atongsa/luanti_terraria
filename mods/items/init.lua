@@ -11,6 +11,7 @@
 -- Day 23: Chroma Brush for painting timber planks (cycles original color variants)
 -- Day 25: Sound hooks for weapons and summons
 -- Day 29: Balance pass (higher early tool uses, stronger hide armor defense)
+-- Day 33: Basic consumables - Mendbrew (heal) and Aethersip (mana restore)
 -- All names and designs original
 
 core.log("action", "[items] Items mod loaded")
@@ -344,4 +345,68 @@ minetest.register_tool("items:chromabrush", {
     end,
 })
 
-core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, ember_guide, hardmode tools, cog_lens, and chromabrush registered")
+-- Day 33: Basic consumables - Mendbrew (heal) and Aethersip (mana restore)
+minetest.register_craftitem("items:mendbrew", {
+    description = "Mendbrew\nRestores 8 health",
+    inventory_image = "nodes_turf.png",  -- placeholder green
+    groups = {consumable = 1, potion = 1},
+    stack_max = 20,
+    on_use = function(itemstack, user, pointed_thing)
+        if not user or not user:is_player() then return itemstack end
+        local hp = user:get_hp()
+        local props = user:get_properties()
+        local max_hp = (props and props.hp_max) or 20
+        if hp >= max_hp then
+            minetest.chat_send_player(user:get_player_name(), "You are already at full health.")
+            return itemstack
+        end
+        local heal = 8
+        user:set_hp(math.min(max_hp, hp + heal))
+        itemstack:take_item(1)
+        if sounds and sounds.play then
+            sounds.play("place_node", {to_player = user:get_player_name(), gain = 0.5})
+        end
+        if core.effects and core.effects.particle_burst then
+            local pos = user:get_pos()
+            if pos then
+                core.effects.particle_burst(pos, "nodes_turf.png", 10, 1.0, 1.0)
+            end
+        end
+        core.log("action", "[items] " .. user:get_player_name() .. " used Mendbrew")
+        return itemstack
+    end,
+})
+
+minetest.register_craftitem("items:aethersip", {
+    description = "Aethersip\nRestores 40 mana",
+    inventory_image = "nodes_foliage.png",  -- placeholder bright
+    groups = {consumable = 1, potion = 1},
+    stack_max = 20,
+    on_use = function(itemstack, user, pointed_thing)
+        if not user or not user:is_player() then return itemstack end
+        if not core.get_mana or not core.set_mana or not core.max_mana then
+            minetest.chat_send_player(user:get_player_name(), "Mana system not available.")
+            return itemstack
+        end
+        local cur = core.get_mana(user)
+        if cur >= core.max_mana then
+            minetest.chat_send_player(user:get_player_name(), "Your mana is already full.")
+            return itemstack
+        end
+        core.set_mana(user, cur + 40)
+        itemstack:take_item(1)
+        if sounds and sounds.play then
+            sounds.play("magic_cast", {to_player = user:get_player_name(), gain = 0.4})
+        end
+        if core.effects and core.effects.particle_burst then
+            local pos = user:get_pos()
+            if pos then
+                core.effects.particle_burst(pos, "nodes_foliage.png", 10, 1.0, 1.0)
+            end
+        end
+        core.log("action", "[items] " .. user:get_player_name() .. " used Aethersip")
+        return itemstack
+    end,
+})
+
+core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, ember_guide, hardmode tools, cog_lens, chromabrush, mendbrew, and aethersip registered")
