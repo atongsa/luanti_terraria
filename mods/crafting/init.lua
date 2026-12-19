@@ -9,6 +9,7 @@
 -- Day 19: Recipes for hardmode tools from new ores
 -- Day 21: Recipe for Cog Lens (mechanical boss summon)
 -- Day 23: Recipes for building blocks, chroma brush, and extra furniture
+-- Day 33: Recipes for basic consumable potions (Mendbrew, Aethersip)
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -375,4 +376,21 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, and extra furniture")
+-- Day 33: Basic consumable potions
+minetest.register_craft({
+    output = "items:mendbrew 2",
+    recipe = {
+        {"entities:gel_residue", "entities:gel_residue"},
+        {"nodes:timber", ""},
+    }
+})
+
+minetest.register_craft({
+    output = "items:aethersip 2",
+    recipe = {
+        {"entities:gel_residue", "entities:gel_residue"},
+        {"nodes:foliage", ""},
+    }
+})
+
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, and consumable potions")
