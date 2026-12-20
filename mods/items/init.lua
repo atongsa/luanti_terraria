@@ -12,6 +12,7 @@
 -- Day 25: Sound hooks for weapons and summons
 -- Day 29: Balance pass (higher early tool uses, stronger hide armor defense)
 -- Day 33: Basic consumables - Mendbrew (heal) and Aethersip (mana restore)
+-- Day 34: Buff potions - Vitaldraught (regeneration) and Swiftbrew (swiftness)
 -- All names and designs original
 
 core.log("action", "[items] Items mod loaded")
@@ -409,4 +410,59 @@ minetest.register_craftitem("items:aethersip", {
     end,
 })
 
-core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, ember_guide, hardmode tools, cog_lens, chromabrush, mendbrew, and aethersip registered")
+-- Day 34: Buff potions - Vitaldraught (regeneration over time) and Swiftbrew (movement speed boost)
+minetest.register_craftitem("items:vitaldraught", {
+    description = "Vitaldraught\nGrants regeneration for 15 seconds (heals over time)",
+    inventory_image = "nodes_turf.png",  -- placeholder green
+    groups = {consumable = 1, potion = 1},
+    stack_max = 20,
+    on_use = function(itemstack, user, pointed_thing)
+        if not user or not user:is_player() then return itemstack end
+        if not core.apply_buff then
+            minetest.chat_send_player(user:get_player_name(), "Buff system not available.")
+            return itemstack
+        end
+        core.apply_buff(user, "regeneration", 15)
+        itemstack:take_item(1)
+        if sounds and sounds.play then
+            sounds.play("place_node", {to_player = user:get_player_name(), gain = 0.5})
+        end
+        if core.effects and core.effects.particle_burst then
+            local pos = user:get_pos()
+            if pos then
+                core.effects.particle_burst(pos, "nodes_turf.png", 12, 1.1, 1.2)
+            end
+        end
+        core.log("action", "[items] " .. user:get_player_name() .. " used Vitaldraught")
+        return itemstack
+    end,
+})
+
+minetest.register_craftitem("items:swiftbrew", {
+    description = "Swiftbrew\nGrants swiftness for 20 seconds (increased movement speed)",
+    inventory_image = "nodes_foliage.png",  -- placeholder bright
+    groups = {consumable = 1, potion = 1},
+    stack_max = 20,
+    on_use = function(itemstack, user, pointed_thing)
+        if not user or not user:is_player() then return itemstack end
+        if not core.apply_buff then
+            minetest.chat_send_player(user:get_player_name(), "Buff system not available.")
+            return itemstack
+        end
+        core.apply_buff(user, "swiftness", 20)
+        itemstack:take_item(1)
+        if sounds and sounds.play then
+            sounds.play("magic_cast", {to_player = user:get_player_name(), gain = 0.4})
+        end
+        if core.effects and core.effects.particle_burst then
+            local pos = user:get_pos()
+            if pos then
+                core.effects.particle_burst(pos, "nodes_foliage.png", 12, 1.1, 1.2)
+            end
+        end
+        core.log("action", "[items] " .. user:get_player_name() .. " used Swiftbrew")
+        return itemstack
+    end,
+})
+
+core.log("action", "[items] Basic tools, early armor/accessories, timberbow, gloom_lens, sparkstaff, ember_guide, hardmode tools, cog_lens, chromabrush, mendbrew, aethersip, vitaldraught, and swiftbrew registered")
