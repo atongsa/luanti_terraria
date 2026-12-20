@@ -10,6 +10,7 @@
 -- Day 21: Recipe for Cog Lens (mechanical boss summon)
 -- Day 23: Recipes for building blocks, chroma brush, and extra furniture
 -- Day 33: Recipes for basic consumable potions (Mendbrew, Aethersip)
+-- Day 34: Recipes for buff potions (Vitaldraught, Swiftbrew)
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -393,4 +394,21 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, and consumable potions")
+-- Day 34: Buff potions
+minetest.register_craft({
+    output = "items:vitaldraught 2",
+    recipe = {
+        {"entities:gel_residue", "entities:gel_residue", "entities:gel_residue"},
+        {"nodes:turf", "", ""},
+    }
+})
+
+minetest.register_craft({
+    output = "items:swiftbrew 2",
+    recipe = {
+        {"entities:gel_residue", "entities:gel_residue"},
+        {"nodes:foliage", "nodes:timber"},
+    }
+})
+
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, consumable potions, and buff potions")
