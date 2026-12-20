@@ -6,6 +6,7 @@
 -- Day 26: Particle effects, death animations, screen shake API
 -- Day 28: Multiplayer basics (join/leave announcements, /players command)
 -- Day 29: Balance pass (slower mana regen)
+-- Day 34: Temporary buffs / status effects system (regeneration, swiftness)
 
 core.log("action", "[core] Luanti Terraria-inspired game core mod loaded")
 
@@ -70,6 +71,89 @@ core.get_mana = get_mana
 core.set_mana = set_mana
 core.consume_mana = consume_mana
 core.max_mana = MAX_MANA
+
+-- Day 34: Temporary buffs / status effects
+-- Simple in-memory buff tracker with end times (short durations, cleared on leave)
+local player_buffs = {}  -- name -> {buff_name = end_gametime}
+local regen_accum = {}   -- for timed healing
+
+function core.apply_buff(player, buff_name, duration)
+    if not player or not buff_name or not duration then return end
+    local name = player:get_player_name()
+    player_buffs[name] = player_buffs[name] or {}
+    local end_time = minetest.get_gametime() + duration
+    player_buffs[name][buff_name] = end_time
+
+    -- Immediate effects
+    if buff_name == "swiftness" then
+        local override = table.copy(PHYSICS)
+        override.speed = PHYSICS.speed * 1.5
+        player:set_physics_override(override)
+    end
+
+    minetest.chat_send_player(name, "You feel the effects of " .. buff_name .. "! (" .. math.floor(duration) .. "s)")
+    core.log("action", "[core] Applied buff " .. buff_name .. " to " .. name .. " for " .. duration .. "s")
+end
+
+function core.has_buff(player, buff_name)
+    if not player then return false end
+    local name = player:get_player_name()
+    local buffs = player_buffs[name]
+    if not buffs or not buffs[buff_name] then return false end
+    return buffs[buff_name] > minetest.get_gametime()
+end
+
+local function process_buffs(dtime)
+    local now = minetest.get_gametime()
+    for name, buffs in pairs(player_buffs) do
+        local player = minetest.get_player_by_name(name)
+        if not player then
+            player_buffs[name] = nil
+            regen_accum[name] = nil
+        else
+            local to_remove = {}
+            for buff_name, end_time in pairs(buffs) do
+                if now >= end_time then
+                    table.insert(to_remove, buff_name)
+                    -- Restore effects
+                    if buff_name == "swiftness" then
+                        player:set_physics_override(PHYSICS)
+                        minetest.chat_send_player(name, "The swiftness effect has worn off.")
+                    elseif buff_name == "regeneration" then
+                        minetest.chat_send_player(name, "The regeneration effect has worn off.")
+                    end
+                    core.log("action", "[core] Buff " .. buff_name .. " expired for " .. name)
+                else
+                    -- Ongoing effects
+                    if buff_name == "regeneration" then
+                        regen_accum[name] = (regen_accum[name] or 0) + dtime
+                        if regen_accum[name] >= 2.0 then
+                            local hp = player:get_hp()
+                            local props = player:get_properties()
+                            local max_hp = (props and props.hp_max) or 20
+                            if hp < max_hp then
+                                player:set_hp(math.min(max_hp, hp + 1))
+                                if core.effects and core.effects.particle_burst then
+                                    local pos = player:get_pos()
+                                    if pos then
+                                        core.effects.particle_burst(pos, "nodes_turf.png", 4, 0.6, 0.6)
+                                    end
+                                end
+                            end
+                            regen_accum[name] = 0
+                        end
+                    end
+                end
+            end
+            for _, bn in ipairs(to_remove) do
+                buffs[bn] = nil
+            end
+            if next(buffs) == nil then
+                player_buffs[name] = nil
+            end
+        end
+    end
+end
 
 -- Day 26: Effects API (particles, screen shake, death helpers)
 core.effects = {}
@@ -175,6 +259,8 @@ minetest.register_on_leaveplayer(function(player)
     is_falling[name] = nil
     mana_hud[name] = nil
     shake_state[name] = nil
+    player_buffs[name] = nil
+    regen_accum[name] = nil
     -- Day 28: Multiplayer leave announcement
     minetest.chat_send_all("*** " .. name .. " left the world ***")
 end)
@@ -191,9 +277,10 @@ minetest.register_on_player_hpchange(function(player, hp_change, reason)
     return hp_change
 end, true)
 
--- Track falls and apply custom damage on landing + mana regen + ambient cave effects + shake processing
+-- Track falls and apply custom damage on landing + mana regen + ambient cave effects + shake processing + buffs
 minetest.register_globalstep(function(dtime)
     process_screen_shakes(dtime)
+    process_buffs(dtime)
 
     for _, player in ipairs(minetest.get_connected_players()) do
         local name = player:get_player_name()
@@ -334,9 +421,28 @@ minetest.register_chatcommand("players", {
     end,
 })
 
+-- Day 34: Debug command for buffs
+minetest.register_chatcommand("buffs", {
+    description = "List your active temporary buffs",
+    func = function(name)
+        local buffs = player_buffs[name]
+        if not buffs or next(buffs) == nil then
+            return true, "No active buffs."
+        end
+        local now = minetest.get_gametime()
+        local list = {}
+        for bn, et in pairs(buffs) do
+            local remaining = math.max(0, math.floor(et - now))
+            table.insert(list, bn .. " (" .. remaining .. "s)")
+        end
+        return true, "Active buffs: " .. table.concat(list, ", ")
+    end,
+})
+
 core.log("action", "[core] Player physics tuning registered (Terraria-like 3D feel)")
 core.log("action", "[core] Day/night cycle enabled with time_speed=72 and basic sky lighting")
 core.log("action", "[core] Mana system registered (max 100, regen 5/s, HUD)")
 core.log("action", "[core] Ambient cave dust particles enabled underground")
 core.log("action", "[core] Effects API registered (particle bursts, screen shake)")
 core.log("action", "[core] Multiplayer join/leave announcements and /players command registered")
+core.log("action", "[core] Temporary buffs system registered (regeneration, swiftness)")
