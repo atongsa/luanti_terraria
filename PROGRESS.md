@@ -194,3 +194,38 @@ Format for each entry:
 
 **Next**:
 - Optional further post-release content: more potion types (buffs, regeneration), dedicated textures/sounds, additional enemies/NPCs/bosses, or ContentDB submission.
+
+## 2026-12-20 — Day 34: Temporary buffs system + regeneration and swiftness potions
+
+**Status**: Done
+
+**What was done**:
+- Added a simple temporary buffs / status effects system in `mods/core`:
+  - API: `core.apply_buff(player, buff_name, duration)` and `core.has_buff`.
+  - Supports "regeneration" (heals 1 HP every 2 seconds while active) and "swiftness" (1.5× movement speed via physics override).
+  - Tracks end times in memory, processes in globalstep, restores effects and notifies on expire.
+  - Cleared on player leave. Debug command `/buffs` lists active buffs with remaining time.
+- Added two new original consumable potions in `mods/items`:
+  - **Vitaldraught** (`items:vitaldraught`): Applies regeneration buff for 15 seconds. Placeholder green texture, particle burst and soft sound on use.
+  - **Swiftbrew** (`items:swiftbrew`): Applies swiftness buff for 20 seconds. Placeholder bright texture, particle burst and magic sound on use.
+- Stack size 20. Consumed on use.
+- Added simple recipes in `mods/crafting`:
+  - Vitaldraught ×2 from 3 Gel Residue + 1 Turf.
+  - Swiftbrew ×2 from 2 Gel Residue + 1 Foliage + 1 Timber.
+- All names, mechanics, and presentation original. Integrates with existing HP, physics, effects, and sounds systems.
+
+**Commits / files**:
+- mods/core/init.lua (buffs API, process_buffs, /buffs command, physics restore)
+- mods/items/init.lua (vitaldraught and swiftbrew craftitems)
+- mods/crafting/init.lua (recipes for the buff potions)
+- PROGRESS.md (this update)
+
+**Notes / blockers**:
+- Buffs are short-duration and in-memory only (not persisted across restarts or leaves). Swiftness uses a simple physics override multiplier and restores the base on expire.
+- Regeneration heals only if below max HP; particles on each tick.
+- Textures are solid-color placeholders. Dedicated original potion art recommended later.
+- Please test in Luanti: Farm gel residue (`/spawnblob`), gather materials, craft the potions at a Craftbench. Use Vitaldraught while damaged and watch HP recover over time (check `/buffs`). Use Swiftbrew and notice increased movement speed, then wait for it to wear off. Confirm chat notifications, particles, item consumption, and no Lua errors.
+- All content original; no Terraria names or assets.
+
+**Next**:
+- Optional further post-release content: more buff types (e.g. defense, mana regen), dedicated textures/sounds, additional enemies/NPCs/bosses, or ContentDB submission.
