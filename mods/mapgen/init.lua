@@ -4,6 +4,7 @@
 -- Day 17: Underworld / deep layer (ashrock solid + moltenflow lava pools)
 -- Day 19: Hardmode ore placement (cobaline/mythral/adamantine) when hardmode is active
 -- Day 24: Cave decorations and background walls placement
+-- Day 35: Surface water pools in forest/snow for fishing
 -- Original implementation: biome selection via large-scale noise, trees in forest, depth-based ores, deep underworld layer
 
 core.log("action", "[mapgen] Custom mapgen mod loaded")
@@ -35,6 +36,7 @@ local c_cragspike = minetest.get_content_id("nodes:cragspike")
 local c_dampmoss = minetest.get_content_id("nodes:dampmoss")
 local c_glintcrystal = minetest.get_content_id("nodes:glintcrystal")
 local c_cavevine = minetest.get_content_id("nodes:cavevine")
+local c_water = minetest.get_content_id("nodes:water")
 
 -- Base surface height (Y level)
 local BASE_SURFACE = 8
@@ -126,6 +128,27 @@ minetest.register_on_generated(function(minp, maxp, seed)
 								data[vi] = c_aurite
 							else
 								data[vi] = c_stone
+							end
+						end
+					end
+				end
+			end
+
+			-- Day 35: Occasional surface water pools in non-desert biomes
+			if biome ~= "desert" and pr:next(1, 40) == 1 then
+				local pool_r = pr:next(2, 4)
+				for dx = -pool_r, pool_r do
+					for dz = -pool_r, pool_r do
+						if dx*dx + dz*dz <= pool_r * pool_r then
+							local px, pz = x + dx, z + dz
+							if px >= minp.x and px <= maxp.x and pz >= minp.z and pz <= maxp.z then
+								local svi = area:index(px, surface, pz)
+								data[svi] = c_water
+								-- Shallow water: one layer below if possible
+								if surface - 1 >= minp.y then
+									local bvi = area:index(px, surface - 1, pz)
+									data[bvi] = c_water
+								end
 							end
 						end
 					end
@@ -322,4 +345,4 @@ minetest.register_chatcommand("spawnhardmodeores", {
 	end,
 })
 
-core.log("action", "[mapgen] Expanded mapgen registered (biomes + ores + caves + underworld + hardmode ores + cave decorations)")
+core.log("action", "[mapgen] Expanded mapgen registered (biomes + ores + caves + underworld + hardmode ores + cave decorations + surface water pools)")
