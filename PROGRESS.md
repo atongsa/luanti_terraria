@@ -1,1 +1,45 @@
-PLACEHOLDER - in real use full previous content + new Day 35 section
+# Progress Log: Luanti Terraria-Inspired 3D Game
+
+30-day plan complete (v0.1). Continuing with optional post-release content.
+
+## Day 30 - 2026-12-15
+**Status:** Done
+**What was done:** Package for ContentDB, final docs, v0.1 release. Added MIT LICENSE, updated game.conf (release=0.1), created docs/CONTENTDB.md, finalized README.md.
+**Commits/files:** LICENSE, game.conf, docs/CONTENTDB.md, README.md
+**Notes/blockers:** Ready for ContentDB submission (GitHub release tag recommended).
+**Next:** Optional post-release content.
+
+## Day 31 - 2026-12-17
+**Status:** Done
+**What was done:** Second town NPC (Barterwight merchant) + simple trade formspec. Sells early items for gel residue, integrates with housing/happiness.
+**Commits/files:** mods/entities/merchant.lua, related updates
+**Notes/blockers:** None.
+**Next:** Additional early-game enemies.
+
+## Day 32 - 2026-12-18
+**Status:** Done
+**What was done:** Additional early-game enemies (Gloombat flying cave + Duskwalker night surface) + natural spawn system. Gloomtide mixes them in.
+**Commits/files:** mods/entities/enemies.lua updates
+**Notes/blockers:** None.
+**Next:** Basic consumables.
+
+## Day 33 - 2026-12-19
+**Status:** Done
+**What was done:** Basic consumables (Mendbrew healing potion + Aethersip mana potion) with recipes.
+**Commits/files:** items + crafting updates
+**Notes/blockers:** None.
+**Next:** Temporary buffs/status effects.
+
+## Day 34 - 2026-12-20
+**Status:** Done
+**What was done:** Temporary buffs/status effects system (regeneration, swiftness) + Vitaldraught and Swiftbrew potions. API in core, /buffs command, recipes added.
+**Commits/files:** mods/core/init.lua, crafting recipes
+**Notes/blockers:** None.
+**Next:** Optional further post-release content.
+
+## Day 35 - 2026-12-22
+**Status:** Done
+**What was done:** Basic fishing system. Added nodes:water / water_flowing. Mapgen places small surface water pools in forest/snow biomes. items:timberrod tool (right-click near water for random early catch: gel residue, timber, foliage, or occasional copral ore; wears on use). Recipe added. Original names/design only.
+**Commits/files:** mods/nodes/init.lua, mods/mapgen/init.lua (water pools), mods/items/init.lua (timberrod), mods/crafting/init.lua (recipe), PROGRESS.md, README.md
+**Notes/blockers:** Water textures are placeholders (reuse turf). Instant cast for MVP; can expand with timers, better loot tables, or bait later. Requires new world or /spawn for testing pools.
+**Next:** Optional further post-release content (e.g. more fishing depth, additional NPCs, or dedicated textures).

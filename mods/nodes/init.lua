@@ -5,6 +5,7 @@
 -- Day 19: Hardmode ores (cobaline, mythral, adamantine) that appear after hardmode
 -- Day 23: More building blocks (planks, bricks, clearpane, rails) + painted plank variants
 -- Day 24: Cave decorations (cragspike, dampmoss, glintcrystal, cavevine) + background walls
+-- Day 35: Added water and flowing water for surface pools / fishing
 -- All names and designs original
 
 core.log("action", "[nodes] Nodes mod loaded")
@@ -150,6 +151,45 @@ minetest.register_node("nodes:moltenflow_flowing", {
 	liquid_renewable = false,
 	groups = {liquid = 1, lava = 1, hot = 1, not_in_creative_inventory = 1},
 	damage_per_second = 8,
+	walkable = false,
+	pointable = false,
+	diggable = false,
+	buildable_to = true,
+	is_ground_content = false,
+})
+
+-- Day 35: Water for surface pools and fishing
+minetest.register_node("nodes:water", {
+	description = "Water",
+	tiles = {"nodes_turf.png"}, -- placeholder; blue water texture later
+	drawtype = "liquid",
+	paramtype = "light",
+	liquidtype = "source",
+	liquid_alternative_flowing = "nodes:water_flowing",
+	liquid_alternative_source = "nodes:water",
+	liquid_viscosity = 1,
+	liquid_renewable = false,
+	groups = {liquid = 1, water = 1},
+	walkable = false,
+	pointable = false,
+	diggable = false,
+	buildable_to = true,
+	is_ground_content = false,
+	post_effect_color = {a = 128, r = 30, g = 60, b = 120},
+})
+
+minetest.register_node("nodes:water_flowing", {
+	description = "Flowing Water",
+	tiles = {"nodes_turf.png"},
+	drawtype = "flowingliquid",
+	paramtype = "light",
+	paramtype2 = "flowingliquid",
+	liquidtype = "flowing",
+	liquid_alternative_flowing = "nodes:water_flowing",
+	liquid_alternative_source = "nodes:water",
+	liquid_viscosity = 1,
+	liquid_renewable = false,
+	groups = {liquid = 1, water = 1, not_in_creative_inventory = 1},
 	walkable = false,
 	pointable = false,
 	diggable = false,
@@ -307,4 +347,4 @@ minetest.register_node("nodes:cavevine", {
 	is_ground_content = false,
 })
 
-core.log("action", "[nodes] Building blocks, painted variants, cave decorations and background walls registered")
+core.log("action", "[nodes] Building blocks, painted variants, cave decorations, background walls, and water registered")
