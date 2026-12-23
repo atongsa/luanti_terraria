@@ -12,6 +12,7 @@
 -- Day 33: Recipes for basic consumable potions (Mendbrew, Aethersip)
 -- Day 34: Recipes for buff potions (Vitaldraught, Swiftbrew)
 -- Day 35: Recipe for Timberrod
+-- Day 36: Recipe for Tidecharm
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -422,4 +423,13 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, consumable potions, buff potions, and timberrod")
+-- Day 36: Tidecharm
+minetest.register_craft({
+    output = "items:tidecharm",
+    recipe = {
+        {"items:tidepearl", "entities:gel_residue"},
+        {"nodes:timber", "entities:gel_residue"},
+    }
+})
+
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, consumable potions, buff potions, timberrod, and tidecharm")

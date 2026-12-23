@@ -43,3 +43,10 @@
 **Commits/files:** mods/nodes/init.lua, mods/mapgen/init.lua (water pools), mods/items/init.lua (timberrod), mods/crafting/init.lua (recipe), PROGRESS.md, README.md
 **Notes/blockers:** Water textures are placeholders (reuse turf). Instant cast for MVP; can expand with timers, better loot tables, or bait later. Requires new world or /spawn for testing pools.
 **Next:** Optional further post-release content (e.g. more fishing depth, additional NPCs, or dedicated textures).
+
+## Day 36 - 2026-12-23
+**Status:** Done
+**What was done:** Fishing expansion. Improved Timberrod with weighted loot table (higher chance for gel residue, chance for potions, rare Tidepearl). Added 2-second cast cooldown via player meta. Registered items:tidepearl (rare catch) and items:tidecharm (consumable that applies 20s regeneration buff). Added Tidecharm recipe. Original names/design only.
+**Commits/files:** mods/items/init.lua (expanded fishing + new items), mods/crafting/init.lua (Tidecharm recipe), PROGRESS.md, README.md
+**Notes/blockers:** Textures still placeholders (Tidepearl/Tidecharm use glintcrystal). Cast is still instant after cooldown. Can expand with bait, deeper water loot, or fishing minigame later.
+**Next:** Optional further post-release content (e.g. water enemy, more building blocks, or art direction docs).
