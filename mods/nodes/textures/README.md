@@ -32,7 +32,11 @@ Place 16x16 PNG textures here with these exact names:
 - nodes_dampmoss.png — mossy floor decoration
 - nodes_glintcrystal.png — glowing crystal
 - nodes_cavevine.png — hanging vine
+- nodes_water.png — translucent blue water texture (Day 35)
+- nodes_water_flowing.png — flowing water variant (Day 35)
 
 Until these files are added, the nodes will display the missing texture (pink/black) or fallback placeholders in-game.
 
 All textures must be original artwork.
+
+**Day 36 note:** Fishing (Timberrod) uses water nodes. Tidepearl currently reuses glintcrystal.png as placeholder.
