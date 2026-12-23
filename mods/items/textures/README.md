@@ -30,6 +30,11 @@ Simple solid-color 16x16 PNG placeholders.
 - `items_mythral_blade.png` — green-gray (mythral blade; currently reuses shortblade placeholder)
 - `items_adamantine_pick.png` — red-gray (adamantine pick; currently reuses cragpick placeholder)
 
+## Fishing (Day 35-36)
+- `items_timberrod.png` — brown wood rod texture
+- `items_tidepearl.png` — iridescent pearl (rare fishing catch; currently reuses glintcrystal)
+- `items_tidecharm.png` — pearl on cord accessory
+
 These are original solid-color placeholders (similar to node textures). Replace with better original pixel art later.
 
 Items reference these via `inventory_image`. If a file is missing, Luanti shows a missing-texture indicator until added.
