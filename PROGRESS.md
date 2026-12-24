@@ -50,3 +50,10 @@
 **Commits/files:** mods/items/init.lua (expanded fishing + new items), mods/crafting/init.lua (Tidecharm recipe), PROGRESS.md, README.md
 **Notes/blockers:** Textures still placeholders (Tidepearl/Tidecharm use glintcrystal). Cast is still instant after cooldown. Can expand with bait, deeper water loot, or fishing minigame later.
 **Next:** Optional further post-release content (e.g. water enemy, more building blocks, or art direction docs).
+
+## Day 37 - 2026-12-24
+**Status:** Done
+**What was done:** Added Ripplemaw, a low-profile swimming predator that prefers surface water pools. It has reduced gravity/buoyancy in water, contact damage, death animation, and occasional gel residue drop. Integrated into the natural spawn system (spawns near detected water when players are nearby on the surface). Added /spawnripplemaw command. Original name and design only (placeholder texture). Builds on the fishing/water systems from Days 35-36.
+**Commits/files:** mods/entities/enemies.lua (new entity + spawn logic + command), README.md, PROGRESS.md
+**Notes/blockers:** Texture is a placeholder (reuses turf). AI is simple (periodic velocity bursts). Can expand later with better water pathing, unique drop, or sound hooks.
+**Next:** Optional further post-release content (e.g. more building blocks, art direction docs, bait system, or another NPC).
