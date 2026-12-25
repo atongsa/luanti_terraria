@@ -57,3 +57,10 @@
 **Commits/files:** mods/entities/enemies.lua (new entity + spawn logic + command), README.md, PROGRESS.md
 **Notes/blockers:** Texture is a placeholder (reuses turf). AI is simple (periodic velocity bursts). Can expand later with better water pathing, unique drop, or sound hooks.
 **Next:** Optional further post-release content (e.g. more building blocks, art direction docs, bait system, or another NPC).
+
+## Day 38 - 2026-12-25
+**Status:** Done
+**What was done:** Fishing bait system. Added consumable baits items:gelbait (common, soft) and items:cragbait (better, rocky). Timberrod now checks player inventory on cast, consumes one bait if present (prefers Cragbait), and switches to an improved weighted loot table (higher chance of ores/potions/Tidepearl, lower empty). Added helper weighted_pick. Recipes: gelbait from gel+foliage, cragbait from cragstone+gel+soil. Original names/design only. Builds on fishing/water from Days 35-37.
+**Commits/files:** mods/items/init.lua (baits + rod logic), mods/crafting/init.lua (recipes), README.md, PROGRESS.md
+**Notes/blockers:** Textures are placeholders (reuse existing). Bait is auto-consumed from main inventory on cast (no selection UI). Can expand later with more baits, bait-specific unique drops, deeper water bonuses, or fishing minigame.
+**Next:** Optional further post-release content (e.g. more building blocks, art direction docs, another NPC, or deeper fishing layers).
