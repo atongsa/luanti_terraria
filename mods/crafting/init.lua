@@ -13,6 +13,7 @@
 -- Day 34: Recipes for buff potions (Vitaldraught, Swiftbrew)
 -- Day 35: Recipe for Timberrod
 -- Day 36: Recipe for Tidecharm
+-- Day 38: Recipes for fishing baits (gelbait, cragbait)
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -432,4 +433,21 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, consumable potions, buff potions, timberrod, and tidecharm")
+-- Day 38: Fishing baits
+minetest.register_craft({
+    output = "items:gelbait 4",
+    recipe = {
+        {"entities:gel_residue", "entities:gel_residue"},
+        {"nodes:foliage", ""},
+    }
+})
+
+minetest.register_craft({
+    output = "items:cragbait 3",
+    recipe = {
+        {"nodes:cragstone", "entities:gel_residue"},
+        {"nodes:soil", "entities:gel_residue"},
+    }
+})
+
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, consumable potions, buff potions, timberrod, tidecharm, and fishing baits")
