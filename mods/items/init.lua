@@ -2,12 +2,13 @@
 -- Tools, weapons, armor, consumables (prior days)
 -- Day 35: Timberrod fishing tool
 -- Day 36: Fishing expansion - weighted loot table, rare Tidepearl catch, Tidecharm accessory
+-- Day 38: Fishing bait system (gelbait + cragbait) - consume for improved loot weights
 
 core.log("action", "[items] Items mod loaded")
 
 -- Note: Prior tools/weapons/armor (cragpick, timberaxe, soilscoop, shortblade, hide armor,
 -- timberbow, sparkstaff, hardmode tools, potions, etc.) are registered from previous days.
--- Adding fishing rod and related items here.
+-- Adding fishing rod, related items, and baits here.
 
 -- Day 36: Rare fishing catch
 minetest.register_craftitem("items:tidepearl", {
@@ -36,6 +37,33 @@ minetest.register_tool("items:tidecharm", {
 		return itemstack
 	end,
 })
+
+-- Day 38: Baits (consumed on successful cast for better catches)
+minetest.register_craftitem("items:gelbait", {
+	description = "Gelbait",
+	inventory_image = "nodes_turf.png", -- placeholder soft green
+	groups = {bait = 1},
+})
+
+minetest.register_craftitem("items:cragbait", {
+	description = "Cragbait",
+	inventory_image = "nodes_cragstone.png", -- placeholder rocky
+	groups = {bait = 1},
+})
+
+-- Helper: pick from weighted table
+local function weighted_pick(catches)
+	local total = 0
+	for _, c in ipairs(catches) do total = total + c.weight end
+	local roll = math.random(1, total)
+	for _, c in ipairs(catches) do
+		roll = roll - c.weight
+		if roll <= 0 then
+			return c.item
+		end
+	end
+	return ""
+end
 
 minetest.register_tool("items:timberrod", {
 	description = "Timberrod",
@@ -68,7 +96,20 @@ minetest.register_tool("items:timberrod", {
 		end
 		meta:set_float("last_fish", now)
 
-		-- Weighted catch table (original early + rare items)
+		-- Check for bait in inventory (prefer better bait)
+		local inv = user:get_inventory()
+		local bait_used = nil
+		local bait_stack = inv:remove_item("main", "items:cragbait")
+		if not bait_stack:is_empty() then
+			bait_used = "cragbait"
+		else
+			bait_stack = inv:remove_item("main", "items:gelbait")
+			if not bait_stack:is_empty() then
+				bait_used = "gelbait"
+			end
+		end
+
+		-- Base weighted catch table
 		local catches = {
 			{item = "entities:gel_residue", weight = 30},
 			{item = "entities:gel_residue", weight = 20},
@@ -81,20 +122,36 @@ minetest.register_tool("items:timberrod", {
 			{item = "", weight = 10},  -- empty
 		}
 
-		local total = 0
-		for _, c in ipairs(catches) do total = total + c.weight end
-		local roll = math.random(1, total)
-		local catch = ""
-		for _, c in ipairs(catches) do
-			roll = roll - c.weight
-			if roll <= 0 then
-				catch = c.item
-				break
-			end
+		-- Enhanced tables when bait is consumed
+		if bait_used == "gelbait" then
+			catches = {
+				{item = "entities:gel_residue", weight = 25},
+				{item = "nodes:timber", weight = 18},
+				{item = "nodes:foliage", weight = 15},
+				{item = "nodes:copral_ore", weight = 12},
+				{item = "items:mendbrew", weight = 10},
+				{item = "items:aethersip", weight = 8},
+				{item = "items:tidepearl", weight = 7},
+				{item = "", weight = 5},
+			}
+			minetest.chat_send_player(user:get_player_name(), "The Gelbait attracts more activity...")
+		elseif bait_used == "cragbait" then
+			catches = {
+				{item = "entities:gel_residue", weight = 15},
+				{item = "nodes:timber", weight = 12},
+				{item = "nodes:copral_ore", weight = 20},
+				{item = "nodes:ferrite_ore", weight = 10},
+				{item = "items:mendbrew", weight = 12},
+				{item = "items:aethersip", weight = 10},
+				{item = "items:tidepearl", weight = 12},
+				{item = "", weight = 3},
+			}
+			minetest.chat_send_player(user:get_player_name(), "The Cragbait stirs the depths...")
 		end
 
+		local catch = weighted_pick(catches)
+
 		if catch ~= "" then
-			local inv = user:get_inventory()
 			local leftover = inv:add_item("main", catch)
 			if not leftover:is_empty() then
 				minetest.add_item(user:get_pos(), leftover)
@@ -114,4 +171,4 @@ minetest.register_tool("items:timberrod", {
 	end,
 })
 
-core.log("action", "[items] Timberrod, Tidepearl, and Tidecharm registered")
+core.log("action", "[items] Timberrod, Tidepearl, Tidecharm, Gelbait, and Cragbait registered")
