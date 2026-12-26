@@ -64,3 +64,10 @@
 **Commits/files:** mods/items/init.lua (baits + rod logic), mods/crafting/init.lua (recipes), README.md, PROGRESS.md
 **Notes/blockers:** Textures are placeholders (reuse existing). Bait is auto-consumed from main inventory on cast (no selection UI). Can expand later with more baits, bait-specific unique drops, deeper water bonuses, or fishing minigame.
 **Next:** Optional further post-release content (e.g. more building blocks, art direction docs, another NPC, or deeper fishing layers).
+
+## Day 39 - 2026-12-26
+**Status:** Done
+**What was done:** Third town NPC (Hearthward builder merchant) + new building blocks (ashbrick, sandbrick) + timberbed furniture. Hearthward sells planks, bricks, themed bricks, glowlanterns, stools, and beds for Gel Residue. Integrates with housing and happiness (prefers forest). Natural spawn after delay + /spawnhearthward command. Recipes for ashbrick (from ashrock), sandbrick, and timberbed. Original names/design only. Builds on existing NPC/housing systems.
+**Commits/files:** mods/entities/hearthward.lua (new), mods/entities/init.lua (load), mods/nodes/init.lua (ashbrick/sandbrick), mods/housing/init.lua (timberbed), mods/biomes/init.lua (preferences + crowding), mods/crafting/init.lua (recipes), README.md, PROGRESS.md, mods/nodes/textures/README.md
+**Notes/blockers:** Textures remain placeholders. Shelter still requires timberstool + glowlantern (bed is optional comfort). Happiness crowding now accounts for three NPCs. Can expand later with more trades, unique drops, or art.
+**Next:** Optional further post-release content (e.g. art direction docs, more furniture, another enemy, or fishing depth).

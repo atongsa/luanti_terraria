@@ -14,6 +14,7 @@
 -- Day 35: Recipe for Timberrod
 -- Day 36: Recipe for Tidecharm
 -- Day 38: Recipes for fishing baits (gelbait, cragbait)
+-- Day 39: Recipes for ashbrick, sandbrick, and timberbed
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -343,6 +344,23 @@ minetest.register_craft({
     }
 })
 
+-- Day 39: Themed building blocks
+minetest.register_craft({
+    output = "nodes:ashbrick 4",
+    recipe = {
+        {"nodes:ashrock", "nodes:ashrock"},
+        {"nodes:ashrock", "nodes:ashrock"},
+    }
+})
+
+minetest.register_craft({
+    output = "nodes:sandbrick 4",
+    recipe = {
+        {"nodes:sand", "nodes:sand"},
+        {"nodes:sand", "nodes:cragstone"},
+    }
+})
+
 -- Chroma Brush
 minetest.register_craft({
     output = "items:chromabrush",
@@ -377,6 +395,15 @@ minetest.register_craft({
         {"nodes:timberplank", "nodes:timberplank", "nodes:timberplank"},
         {"nodes:timberplank", "", "nodes:timberplank"},
         {"nodes:timberplank", "nodes:timberplank", "nodes:timberplank"},
+    }
+})
+
+minetest.register_craft({
+    output = "housing:timberbed",
+    recipe = {
+        {"nodes:timberplank", "nodes:timberplank", "nodes:timberplank"},
+        {"nodes:timberplank", "entities:gel_residue", "nodes:timberplank"},
+        {"nodes:timber", "", "nodes:timber"},
     }
 })
 
@@ -450,4 +477,4 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, consumable potions, buff potions, timberrod, tidecharm, and fishing baits")
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, consumable potions, buff potions, timberrod, tidecharm, fishing baits, ashbrick, sandbrick, and timberbed")

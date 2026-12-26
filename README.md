@@ -8,7 +8,7 @@ A 3D voxel sandbox adventure game inspired by Terraria systems and progression, 
 
 **v0.1 released** (Day 30 complete). Playable singleplayer MVP with layered world, biomes, early hardmode progression, three major bosses, NPCs + housing, crafting, events, UI polish, and balance pass. Ready for ContentDB packaging or local testing.
 
-**Post-v0.1 updates (Days 31-38)**: Barterwight merchant, Gloombat/Duskwalker enemies, consumable potions, temporary buffs, basic fishing (Timberrod + surface water pools), fishing expansion (weighted loot, rare Tidepearl, Tidecharm), Ripplemaw water predator, and fishing bait system (Gelbait/Cragbait for improved catches).
+**Post-v0.1 updates (Days 31-39)**: Barterwight merchant, Gloombat/Duskwalker enemies, consumable potions, temporary buffs, basic fishing (Timberrod + surface water pools), fishing expansion (weighted loot, rare Tidepearl, Tidecharm), Ripplemaw water predator, fishing bait system (Gelbait/Cragbait for improved catches), and Hearthward builder NPC + new building blocks (ashbrick, sandbrick) + timberbed.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan.
 See [PROGRESS.md](PROGRESS.md) for the 30-day log + post-release updates.
@@ -16,7 +16,7 @@ See [docs/CONTENTDB.md](docs/CONTENTDB.md) for packaging instructions.
 See [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) for server hosting.
 See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 
-## Features (v0.1 + Days 31-38)
+## Features (v0.1 + Days 31-39)
 
 - Layered procedural world (surface biomes → underground caves → underworld with lava) + surface water pools
 - Biomes: forest (trees), desert, snow
@@ -24,8 +24,8 @@ See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 - Tool, weapon, and armor progression (melee, ranged, magic) + Timberrod fishing (weighted catches including rare Tidepearl; bait improves odds)
 - Three major bosses with phase mechanics (Gloomseer, Embermaw, Cogmaw)
 - Early enemies: Gelblob, Gloombat (caves), Duskwalker (night surface), Ripplemaw (water pools)
-- NPCs: Wayseer (guide/dialog + happiness) and Barterwight (merchant with trades)
-- Housing system, crafting with workbench + furniture
+- NPCs: Wayseer (guide/dialog + happiness), Barterwight (merchant with trades), and Hearthward (builder supplies)
+- Housing system, crafting with workbench + furniture (including timberbed)
 - Day/night cycle, Gloomtide night event (with mixed enemy spawns)
 - HUD (HP, defense, boss health bars), particles, screen shake, sound hooks, temporary buffs, Tidecharm
 - Multiplayer-ready (server-authoritative)
@@ -44,8 +44,10 @@ See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 - Fight gelblobs, Gloombats (underground), Duskwalkers (at night), and Ripplemaws (in/near water pools); summon bosses.
 - Build a shelter for the Wayseer.
 - Trigger hardmode by defeating Embermaw.
-- Use `/progression`, `/equip`, `/time`, `/buffs`, `/spawnripplemaw`, and other commands.
+- Use `/progression`, `/equip`, `/time`, `/buffs`, `/spawnripplemaw`, `/spawnhearthward`, and other commands.
 - Spawn or find the Barterwight and trade Gel Residue for items.
+- Spawn or find the Hearthward and buy building supplies (planks, bricks, ashbricks, sandbricks, furniture).
+- Craft or buy a Timberbed and rest on it.
 
 Full detailed testing steps from previous days remain valid (see prior README history or PROGRESS.md).
 
