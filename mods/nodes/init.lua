@@ -6,6 +6,7 @@
 -- Day 23: More building blocks (planks, bricks, clearpane, rails) + painted plank variants
 -- Day 24: Cave decorations (cragspike, dampmoss, glintcrystal, cavevine) + background walls
 -- Day 35: Added water and flowing water for surface pools / fishing
+-- Day 39: Added ashbrick and sandbrick building blocks
 -- All names and designs original
 
 core.log("action", "[nodes] Nodes mod loaded")
@@ -259,6 +260,21 @@ minetest.register_node("nodes:timberrail", {
 	is_ground_content = false,
 })
 
+-- Day 39: Additional themed building blocks
+minetest.register_node("nodes:ashbrick", {
+	description = "Ashbrick",
+	tiles = {"nodes_cragstone.png"}, -- placeholder; darker underworld brick later
+	groups = {cracky = 2, stone = 1, brick = 1, ashbrick = 1},
+	is_ground_content = false,
+})
+
+minetest.register_node("nodes:sandbrick", {
+	description = "Sandbrick",
+	tiles = {"nodes_soil.png"}, -- placeholder; tan desert brick later
+	groups = {cracky = 2, stone = 1, brick = 1, sandbrick = 1},
+	is_ground_content = false,
+})
+
 -- Painted plank variants (original color names; textures are placeholders until dedicated art)
 local paint_variants = {
 	{name = "crimson", desc = "Crimson Timber Plank"},
@@ -347,4 +363,4 @@ minetest.register_node("nodes:cavevine", {
 	is_ground_content = false,
 })
 
-core.log("action", "[nodes] Building blocks, painted variants, cave decorations, background walls, and water registered")
+core.log("action", "[nodes] Building blocks, painted variants, cave decorations, background walls, water, ashbrick, and sandbrick registered")

@@ -2,6 +2,7 @@
 -- Original room detection for NPCs: enclosed air volume with light and comfort item.
 -- NPCs prefer to stay in valid shelters.
 -- Day 23: Additional furniture (table, chair, chest)
+-- Day 39: Timberbed furniture
 
 core.log("action", "[housing] Housing mod loaded")
 
@@ -90,6 +91,27 @@ minetest.register_node("housing:timberchest", {
     end,
     on_metadata_inventory_take = function(pos, listname, index, stack, player)
         minetest.log("action", player:get_player_name() .. " took items from timberchest at " .. minetest.pos_to_string(pos))
+    end,
+})
+
+-- Day 39: Timberbed (simple rest / comfort furniture)
+minetest.register_node("housing:timberbed", {
+    description = "Timber Bed",
+    tiles = {"nodes_timber.png"},
+    drawtype = "nodebox",
+    node_box = {
+        type = "fixed",
+        fixed = {
+            {-0.5, -0.5, -0.5, 0.5, -0.3, 0.5}, -- mattress
+            {-0.5, -0.3, -0.5, 0.5, 0.1, -0.3}, -- headboard
+        },
+    },
+    groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 2, bed = 1},
+    is_ground_content = false,
+    on_rightclick = function(pos, node, clicker)
+        if clicker and clicker:is_player() then
+            minetest.chat_send_player(clicker:get_player_name(), "You rest for a moment on the Timber Bed.")
+        end
     end,
 })
 
@@ -206,4 +228,4 @@ function housing.find_nearby_shelter(origin, radius)
     return nil
 end
 
-core.log("action", "[housing] Shelter detection and furniture registered")
+core.log("action", "[housing] Shelter detection and furniture registered (including timberbed)")

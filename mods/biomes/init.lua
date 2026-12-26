@@ -1,6 +1,7 @@
 -- Biomes mod
 -- Day 22: Biome detection helper + NPC happiness / biome preference system
 -- Day 31: Added Barterwight preference and updated crowding to include both NPCs
+-- Day 39: Added Hearthward preference and updated crowding for three NPCs
 -- Original implementation matching the mapgen biome noise so NPCs can evaluate their surroundings.
 
 core.log("action", "[biomes] Biomes mod loaded")
@@ -32,6 +33,11 @@ biomes.preferences = {
         snow = -5,
         desert = 5,
     },
+    hearthward = {
+        forest = 20,
+        snow = 5,
+        desert = -10,
+    },
 }
 
 -- Calculate happiness score (0-100) for an NPC type at a position
@@ -58,7 +64,7 @@ function biomes.calculate_happiness(npc_type, pos, is_housed)
     for _, obj in ipairs(objs) do
         local ent = obj:get_luaentity()
         if ent and ent.name and ent.name ~= "entities:" .. npc_type then
-            if ent.name == "entities:wayseer" or ent.name == "entities:barterwight" then
+            if ent.name == "entities:wayseer" or ent.name == "entities:barterwight" or ent.name == "entities:hearthward" then
                 nearby = nearby + 1
             end
         end
@@ -87,4 +93,4 @@ function biomes.calculate_happiness(npc_type, pos, is_housed)
     return score, label, biome
 end
 
-core.log("action", "[biomes] Biome helper and happiness system ready")
+core.log("action", "[biomes] Biome helper and happiness system ready (three NPCs)")
