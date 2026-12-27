@@ -71,3 +71,10 @@
 **Commits/files:** mods/entities/hearthward.lua (new), mods/entities/init.lua (load), mods/nodes/init.lua (ashbrick/sandbrick), mods/housing/init.lua (timberbed), mods/biomes/init.lua (preferences + crowding), mods/crafting/init.lua (recipes), README.md, PROGRESS.md, mods/nodes/textures/README.md
 **Notes/blockers:** Textures remain placeholders. Shelter still requires timberstool + glowlantern (bed is optional comfort). Happiness crowding now accounts for three NPCs. Can expand later with more trades, unique drops, or art.
 **Next:** Optional further post-release content (e.g. art direction docs, more furniture, another enemy, or fishing depth).
+
+## Day 40 - 2026-12-27
+**Status:** Done
+**What was done:** Added CragCrawler, a slow, tough low-profile ground enemy that prefers deeper caves (y < 2). Higher HP (28), contact damage (5), simple ground AI with gravity, death animation, gel residue + occasional cragstone drop. Natural spawn near solid stone/soil when players are deeper underground + /spawncragcrawler command. Original name and design only (placeholder cragstone texture). Builds on existing enemy/spawn systems.
+**Commits/files:** mods/entities/enemies.lua (new entity + spawn + command), README.md, PROGRESS.md
+**Notes/blockers:** Texture is placeholder. AI is basic (periodic slow approach). Can expand later with unique drop (e.g. cragshard), better pathing, Gloomtide integration, or sound hooks.
+**Next:** Optional further post-release content (e.g. art direction docs, more furniture, fishing depth, or another NPC/enemy).
