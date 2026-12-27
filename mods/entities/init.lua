@@ -12,6 +12,7 @@
 -- Day 31: Barterwight merchant NPC loaded from merchant.lua
 -- Day 32: Additional early-game enemies (Gloombat, Duskwalker) loaded from enemies.lua
 -- Day 39: Hearthward builder NPC loaded from hearthward.lua
+-- Day 40: CragCrawler tough deeper-cave enemy loaded from enemies.lua
 -- Original name and design: green hopping blob that approaches players and damages on contact
 
 core.log("action", "[entities] Entities mod loaded")
@@ -411,4 +412,4 @@ dofile(minetest.get_modpath("entities") .. "/enemies.lua")
 -- Load the Hearthward builder NPC
 dofile(minetest.get_modpath("entities") .. "/hearthward.lua")
 
-core.log("action", "[entities] Gelblob enemy, basic melee combat, pointed_arrow projectile, Gloomseer boss, Wayseer NPC, sparkbolt, Embermaw hardmode boss, Cogmaw mechanical boss, Barterwight merchant, Gloombat, Duskwalker, and Hearthward loaded")
+core.log("action", "[entities] Gelblob enemy, basic melee combat, pointed_arrow projectile, Gloomseer boss, Wayseer NPC, sparkbolt, Embermaw hardmode boss, Cogmaw mechanical boss, Barterwight merchant, Gloombat, Duskwalker, Ripplemaw, CragCrawler, and Hearthward loaded")
