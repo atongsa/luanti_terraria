@@ -8,7 +8,7 @@ A 3D voxel sandbox adventure game inspired by Terraria systems and progression, 
 
 **v0.1 released** (Day 30 complete). Playable singleplayer MVP with layered world, biomes, early hardmode progression, three major bosses, NPCs + housing, crafting, events, UI polish, and balance pass. Ready for ContentDB packaging or local testing.
 
-**Post-v0.1 updates (Days 31-39)**: Barterwight merchant, Gloombat/Duskwalker enemies, consumable potions, temporary buffs, basic fishing (Timberrod + surface water pools), fishing expansion (weighted loot, rare Tidepearl, Tidecharm), Ripplemaw water predator, fishing bait system (Gelbait/Cragbait for improved catches), and Hearthward builder NPC + new building blocks (ashbrick, sandbrick) + timberbed.
+**Post-v0.1 updates (Days 31-40)**: Barterwight merchant, Gloombat/Duskwalker enemies, consumable potions, temporary buffs, basic fishing (Timberrod + surface water pools), fishing expansion (weighted loot, rare Tidepearl, Tidecharm), Ripplemaw water predator, fishing bait system (Gelbait/Cragbait for improved catches), Hearthward builder NPC + new building blocks (ashbrick, sandbrick) + timberbed, and CragCrawler (tough deeper-cave enemy).
 
 See [OUTLINE.md](OUTLINE.md) for the full plan.
 See [PROGRESS.md](PROGRESS.md) for the 30-day log + post-release updates.
@@ -16,14 +16,14 @@ See [docs/CONTENTDB.md](docs/CONTENTDB.md) for packaging instructions.
 See [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) for server hosting.
 See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 
-## Features (v0.1 + Days 31-39)
+## Features (v0.1 + Days 31-40)
 
 - Layered procedural world (surface biomes → underground caves → underworld with lava) + surface water pools
 - Biomes: forest (trees), desert, snow
 - Early ores + hardmode ores (cobaline, mythral, adamantine)
 - Tool, weapon, and armor progression (melee, ranged, magic) + Timberrod fishing (weighted catches including rare Tidepearl; bait improves odds)
 - Three major bosses with phase mechanics (Gloomseer, Embermaw, Cogmaw)
-- Early enemies: Gelblob, Gloombat (caves), Duskwalker (night surface), Ripplemaw (water pools)
+- Early enemies: Gelblob, Gloombat (caves), Duskwalker (night surface), Ripplemaw (water pools), CragCrawler (deeper caves)
 - NPCs: Wayseer (guide/dialog + happiness), Barterwight (merchant with trades), and Hearthward (builder supplies)
 - Housing system, crafting with workbench + furniture (including timberbed)
 - Day/night cycle, Gloomtide night event (with mixed enemy spawns)
@@ -41,10 +41,10 @@ See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 - World generates with surface biomes, underground layers, and occasional water pools (forest/snow).
 - Craft tools/armor/weapons at the craftbench, including Timberrod, Tidecharm (once you have a Tidepearl), Gelbait, and Cragbait.
 - Fish near water with the Timberrod (right-click) for early resources or rare Tidepearl (2s cooldown). Carry bait in inventory for better weighted catches (bait is auto-consumed on cast).
-- Fight gelblobs, Gloombats (underground), Duskwalkers (at night), and Ripplemaws (in/near water pools); summon bosses.
+- Fight gelblobs, Gloombats (underground), Duskwalkers (at night), Ripplemaws (in/near water pools), and CragCrawlers (deeper caves); summon bosses.
 - Build a shelter for the Wayseer.
 - Trigger hardmode by defeating Embermaw.
-- Use `/progression`, `/equip`, `/time`, `/buffs`, `/spawnripplemaw`, `/spawnhearthward`, and other commands.
+- Use `/progression`, `/equip`, `/time`, `/buffs`, `/spawnripplemaw`, `/spawncragcrawler`, `/spawnhearthward`, and other commands.
 - Spawn or find the Barterwight and trade Gel Residue for items.
 - Spawn or find the Hearthward and buy building supplies (planks, bricks, ashbricks, sandbricks, furniture).
 - Craft or buy a Timberbed and rest on it.
