@@ -78,3 +78,10 @@
 **Commits/files:** mods/entities/enemies.lua (new entity + spawn + command), README.md, PROGRESS.md
 **Notes/blockers:** Texture is placeholder. AI is basic (periodic slow approach). Can expand later with unique drop (e.g. cragshard), better pathing, Gloomtide integration, or sound hooks.
 **Next:** Optional further post-release content (e.g. art direction docs, more furniture, fishing depth, or another NPC/enemy).
+
+## Day 41 - 2026-12-28
+**Status:** Done
+**What was done:** Art direction document. Created docs/ART_DIRECTION.md with overall style guidelines (16x16 limited-palette pixel art), biome/theme color palettes, priority texture list, and original concept notes for key enemies, bosses, and NPCs. Updated the three texture READMEs (nodes, entities, items) to link to the guide. Updated README.md. All content is original guidance only — no assets copied.
+**Commits/files:** docs/ART_DIRECTION.md (new), mods/nodes/textures/README.md, mods/entities/textures/README.md, mods/items/textures/README.md, README.md, PROGRESS.md
+**Notes/blockers:** Textures remain placeholders. This document is the reference for the next dedicated art pass. Can be expanded with more detailed silhouettes or example color swatches later.
+**Next:** Optional further post-release content (e.g. actual texture creation following the guide, more furniture, fishing depth, another NPC/enemy, or sound placeholders).

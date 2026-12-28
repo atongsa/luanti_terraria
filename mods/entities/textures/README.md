@@ -12,3 +12,5 @@ Placeholder notes for original entity visuals.
 - Future: simple original pixel art for the hopping blob, arrow shaft, large eye-like boss, humanoid NPC, magic bolt, underworld wall-maw, and mechanical cog-maw (no external assets).
 
 All visuals are original placeholders.
+
+**Art direction**: See [docs/ART_DIRECTION.md](../../../docs/ART_DIRECTION.md) for concept colors, silhouettes, and style guidelines (Day 41).

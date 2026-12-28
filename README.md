@@ -8,15 +8,16 @@ A 3D voxel sandbox adventure game inspired by Terraria systems and progression, 
 
 **v0.1 released** (Day 30 complete). Playable singleplayer MVP with layered world, biomes, early hardmode progression, three major bosses, NPCs + housing, crafting, events, UI polish, and balance pass. Ready for ContentDB packaging or local testing.
 
-**Post-v0.1 updates (Days 31-40)**: Barterwight merchant, Gloombat/Duskwalker enemies, consumable potions, temporary buffs, basic fishing (Timberrod + surface water pools), fishing expansion (weighted loot, rare Tidepearl, Tidecharm), Ripplemaw water predator, fishing bait system (Gelbait/Cragbait for improved catches), Hearthward builder NPC + new building blocks (ashbrick, sandbrick) + timberbed, and CragCrawler (tough deeper-cave enemy).
+**Post-v0.1 updates (Days 31-41)**: Barterwight merchant, Gloombat/Duskwalker enemies, consumable potions, temporary buffs, basic fishing (Timberrod + surface water pools), fishing expansion (weighted loot, rare Tidepearl, Tidecharm), Ripplemaw water predator, fishing bait system (Gelbait/Cragbait for improved catches), Hearthward builder NPC + new building blocks (ashbrick, sandbrick) + timberbed, CragCrawler (tough deeper-cave enemy), and art direction document.
 
 See [OUTLINE.md](OUTLINE.md) for the full plan.
 See [PROGRESS.md](PROGRESS.md) for the 30-day log + post-release updates.
 See [docs/CONTENTDB.md](docs/CONTENTDB.md) for packaging instructions.
 See [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) for server hosting.
 See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
+See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for texture style, palettes, and priority guidance.
 
-## Features (v0.1 + Days 31-40)
+## Features (v0.1 + Days 31-41)
 
 - Layered procedural world (surface biomes → underground caves → underworld with lava) + surface water pools
 - Biomes: forest (trees), desert, snow
@@ -29,6 +30,7 @@ See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 - Day/night cycle, Gloomtide night event (with mixed enemy spawns)
 - HUD (HP, defense, boss health bars), particles, screen shake, sound hooks, temporary buffs, Tidecharm
 - Multiplayer-ready (server-authoritative)
+- Art direction guide for consistent original textures
 
 ## How to Install & Test
 
@@ -64,7 +66,7 @@ Full detailed testing steps from previous days remain valid (see prior README hi
 - Engine: Luanti (latest stable)
 - Scripting: Lua
 - Map generation: Custom Lua mapgen
-- Assets: Original voxel art / textures (placeholders in v0.1; replace with dedicated art)
+- Assets: Original voxel art / textures (placeholders in v0.1; replace with dedicated art — see docs/ART_DIRECTION.md)
 
 ## License
 
@@ -73,4 +75,4 @@ Assets are original placeholders and may be updated under compatible licenses.
 
 ## Contributing / Next Steps
 
-After v0.1 the structure is clean for continued growth: more NPCs, bosses, biomes, dedicated textures/sounds, fishing depth, and balance from real playtests.
+After v0.1 the structure is clean for continued growth: more NPCs, bosses, biomes, dedicated textures/sounds (guided by docs/ART_DIRECTION.md), fishing depth, and balance from real playtests.

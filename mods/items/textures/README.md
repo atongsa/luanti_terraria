@@ -37,4 +37,6 @@ Simple solid-color 16x16 PNG placeholders.
 
 These are original solid-color placeholders (similar to node textures). Replace with better original pixel art later.
 
+**Art direction**: See [docs/ART_DIRECTION.md](../../../docs/ART_DIRECTION.md) for palettes and priority guidance (Day 41).
+
 Items reference these via `inventory_image`. If a file is missing, Luanti shows a missing-texture indicator until added.

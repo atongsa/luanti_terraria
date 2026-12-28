@@ -41,5 +41,7 @@ Until these files are added, the nodes will display the missing texture (pink/bl
 
 All textures must be original artwork.
 
+**Art direction**: See [docs/ART_DIRECTION.md](../../../docs/ART_DIRECTION.md) for palettes, style guidelines, and priority order (Day 41).
+
 **Day 36 note:** Fishing (Timberrod) uses water nodes. Tidepearl currently reuses glintcrystal.png as placeholder.
 **Day 39 note:** Ashbrick and sandbrick reuse existing placeholders until dedicated art.
