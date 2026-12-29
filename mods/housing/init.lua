@@ -3,6 +3,7 @@
 -- NPCs prefer to stay in valid shelters.
 -- Day 23: Additional furniture (table, chair, chest)
 -- Day 39: Timberbed furniture
+-- Day 42: Timberdoor + Timberwindow (barriers that count as walls for shelter)
 
 core.log("action", "[housing] Housing mod loaded")
 
@@ -115,10 +116,48 @@ minetest.register_node("housing:timberbed", {
     end,
 })
 
+-- Day 42: Timberdoor (solid barrier for housing; acts as wall)
+minetest.register_node("housing:timberdoor", {
+    description = "Timber Door",
+    tiles = {"nodes_timber.png"},
+    drawtype = "nodebox",
+    node_box = {
+        type = "fixed",
+        fixed = {
+            {-0.5, -0.5, -0.1, 0.5, 0.5, 0.1}, -- door slab
+        },
+    },
+    groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 2, door = 1},
+    is_ground_content = false,
+    walkable = true, -- solid for shelter walls; simple barrier for now
+})
+
+-- Day 42: Timberwindow (uses clearpane look, acts as wall)
+minetest.register_node("housing:timberwindow", {
+    description = "Timber Window",
+    tiles = {"nodes_clearpane.png", "nodes_timber.png", "nodes_timber.png"}, -- placeholder; clear center later
+    drawtype = "nodebox",
+    node_box = {
+        type = "fixed",
+        fixed = {
+            {-0.5, -0.5, -0.05, 0.5, 0.5, 0.05}, -- thin pane
+        },
+    },
+    groups = {choppy = 2, flammable = 1, oddly_breakable_by_hand = 2, window = 1},
+    is_ground_content = false,
+    walkable = true,
+    sunlight_propagates = true,
+    paramtype = "light",
+})
+
 local function is_walkable(node_name)
     if not node_name or node_name == "air" or node_name == "ignore" then return false end
     local def = minetest.registered_nodes[node_name]
     return def and def.walkable ~= false
+end
+
+local function is_barrier(node_name)
+    return node_name == "housing:timberdoor" or node_name == "housing:timberwindow"
 end
 
 -- Flood-fill air space starting from pos. Returns volume, has_light, has_stool, success
@@ -162,6 +201,8 @@ function housing.check_shelter(start_pos)
             has_light = true
         elseif name == "housing:timberstool" then
             has_stool = true
+        elseif is_barrier(name) then
+            -- doors and windows count as solid walls for shelter (do not expand through)
         elseif not is_walkable(name) then
             -- non-solid non-air: treat as open for now or continue
             volume = volume + 1
@@ -169,6 +210,7 @@ function housing.check_shelter(start_pos)
                 table.insert(queue, vector.add(pos, d))
             end
         end
+        -- else: walkable solids act as walls (no action)
         ::continue::
     end
 
@@ -228,4 +270,4 @@ function housing.find_nearby_shelter(origin, radius)
     return nil
 end
 
-core.log("action", "[housing] Shelter detection and furniture registered (including timberbed)")
+core.log("action", "[housing] Shelter detection and furniture registered (including timberdoor, timberwindow)")
