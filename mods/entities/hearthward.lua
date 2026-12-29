@@ -3,6 +3,7 @@
 -- Right-click to open shop formspec. Trades for Gel Residue.
 -- Integrates with housing and happiness system (prefers forest, likes company).
 -- Does not attack. Spawns via command or naturally near surface after a delay.
+-- Day 42: Added timberdoor and timberwindow to trades.
 
 local TRADES = {
     {
@@ -46,6 +47,18 @@ local TRADES = {
         label = "Timber Bed",
         cost = 5,
         give = "housing:timberbed 1",
+    },
+    {
+        id = "door",
+        label = "Timber Door",
+        cost = 3,
+        give = "housing:timberdoor 1",
+    },
+    {
+        id = "window",
+        label = "Timber Window",
+        cost = 4,
+        give = "housing:timberwindow 1",
     },
 }
 
