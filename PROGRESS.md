@@ -85,3 +85,10 @@
 **Commits/files:** docs/ART_DIRECTION.md (new), mods/nodes/textures/README.md, mods/entities/textures/README.md, mods/items/textures/README.md, README.md, PROGRESS.md
 **Notes/blockers:** Textures remain placeholders. This document is the reference for the next dedicated art pass. Can be expanded with more detailed silhouettes or example color swatches later.
 **Next:** Optional further post-release content (e.g. actual texture creation following the guide, more furniture, fishing depth, another NPC/enemy, or sound placeholders).
+
+## Day 42 - 2026-12-29
+**Status:** Done
+**What was done:** Added Timberdoor and Timberwindow as new building/furniture nodes. Both use simple nodebox shapes with existing placeholder textures. Updated housing.check_shelter so doors and windows are treated as solid barriers (do not leak the room volume). Added recipes (2 doors from planks+timber; 2 windows from planks+clearpane). Hearthward now sells them for Gel Residue. Original names and designs only. Improves shelter building options.
+**Commits/files:** mods/housing/init.lua (new nodes + barrier logic), mods/crafting/init.lua (recipes), mods/entities/hearthward.lua (trades), README.md, PROGRESS.md
+**Notes/blockers:** Doors/windows are currently solid (walkable=true) so they seal shelters cleanly; player passage can be added later with a simple toggle or doors mod integration. Textures remain placeholders (timber + turf). Shelter still requires timberstool + glowlantern.
+**Next:** Optional further post-release content (e.g. functional doors with open/close, more furniture, actual texture art following ART_DIRECTION.md, fishing depth, or another NPC/enemy).
