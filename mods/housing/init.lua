@@ -132,10 +132,10 @@ minetest.register_node("housing:timberdoor", {
     walkable = true, -- solid for shelter walls; simple barrier for now
 })
 
--- Day 42: Timberwindow (uses clearpane look, acts as wall)
+-- Day 42: Timberwindow (placeholder textures; acts as wall, light propagates)
 minetest.register_node("housing:timberwindow", {
     description = "Timber Window",
-    tiles = {"nodes_clearpane.png", "nodes_timber.png", "nodes_timber.png"}, -- placeholder; clear center later
+    tiles = {"nodes_turf.png", "nodes_timber.png", "nodes_timber.png"}, -- placeholder; clear center later
     drawtype = "nodebox",
     node_box = {
         type = "fixed",
