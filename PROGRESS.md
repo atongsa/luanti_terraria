@@ -92,3 +92,10 @@
 **Commits/files:** mods/housing/init.lua (new nodes + barrier logic), mods/crafting/init.lua (recipes), mods/entities/hearthward.lua (trades), README.md, PROGRESS.md
 **Notes/blockers:** Doors/windows are currently solid (walkable=true) so they seal shelters cleanly; player passage can be added later with a simple toggle or doors mod integration. Textures remain placeholders (timber + turf). Shelter still requires timberstool + glowlantern.
 **Next:** Optional further post-release content (e.g. functional doors with open/close, more furniture, actual texture art following ART_DIRECTION.md, fishing depth, or another NPC/enemy).
+
+## Day 43 - 2026-12-30
+**Status:** Done
+**What was done:** Made Timber Doors functional. Right-click toggles between closed (walkable solid slab) and open (non-walkable swung nodebox) states. Both states count as barriers in housing.check_shelter so rooms remain valid whether the door is open or closed. Open variant drops the closed door item. Optional place_node sound on toggle. Original design only; builds directly on Day 42 doors.
+**Commits/files:** mods/housing/init.lua (functional door + open variant + barrier update), README.md, PROGRESS.md
+**Notes/blockers:** Facing is not yet directional (simple fixed open pose). Windows remain solid barriers. Textures still placeholders. Can expand later with proper facing/param2, multi-height doors, or dedicated door textures/sounds.
+**Next:** Optional further post-release content (e.g. actual texture art following ART_DIRECTION.md, more furniture, fishing depth, another NPC/enemy, or directional doors).
