@@ -5,6 +5,7 @@
 -- Day 39: Timberbed furniture
 -- Day 42: Timberdoor + Timberwindow (barriers that count as walls for shelter)
 -- Day 43: Functional open/close Timber Door (still counts as barrier when open)
+-- Day 44: Directional Timber Doors (paramtype2 = facedir so doors face correctly on placement; open/close preserves facing)
 
 core.log("action", "[housing] Housing mod loaded")
 
@@ -117,16 +118,21 @@ minetest.register_node("housing:timberbed", {
     end,
 })
 
--- Day 42/43: Timberdoor (closed by default; right-click to open/close; counts as barrier either way)
+-- Day 42/43/44: Timberdoor (directional via facedir; closed by default; right-click to open/close; counts as barrier either way)
 minetest.register_node("housing:timberdoor", {
     description = "Timber Door",
     tiles = {"nodes_timber.png"},
     drawtype = "nodebox",
+    paramtype2 = "facedir",
     node_box = {
         type = "fixed",
         fixed = {
-            {-0.5, -0.5, -0.1, 0.5, 0.5, 0.1}, -- closed door slab
+            {-0.5, -0.5, -0.1, 0.5, 0.5, 0.1}, -- closed thin slab (rotates with placement facing)
         },
+    },
+    selection_box = {
+        type = "fixed",
+        fixed = {-0.5, -0.5, -0.1, 0.5, 0.5, 0.1},
     },
     groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 2, door = 1},
     is_ground_content = false,
@@ -143,16 +149,21 @@ minetest.register_node("housing:timberdoor", {
     end,
 })
 
--- Open variant (not walkable; still a shelter barrier)
+-- Open variant (not walkable; still a shelter barrier; nodebox rotates with same facedir)
 minetest.register_node("housing:timberdoor_open", {
     description = "Timber Door (open)",
     tiles = {"nodes_timber.png"},
     drawtype = "nodebox",
+    paramtype2 = "facedir",
     node_box = {
         type = "fixed",
         fixed = {
-            {-0.5, -0.5, -0.5, -0.3, 0.5, 0.5}, -- swung open to one side
+            {-0.5, -0.5, -0.5, -0.3, 0.5, 0.5}, -- swung open to one side (relative to facing)
         },
+    },
+    selection_box = {
+        type = "fixed",
+        fixed = {-0.5, -0.5, -0.5, -0.3, 0.5, 0.5},
     },
     groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 2, door = 1, not_in_creative_inventory = 1},
     is_ground_content = false,
@@ -174,10 +185,11 @@ minetest.register_node("housing:timberwindow", {
     description = "Timber Window",
     tiles = {"nodes_turf.png", "nodes_timber.png", "nodes_timber.png"}, -- placeholder; clear center later
     drawtype = "nodebox",
+    paramtype2 = "facedir",
     node_box = {
         type = "fixed",
         fixed = {
-            {-0.5, -0.5, -0.05, 0.5, 0.5, 0.05}, -- thin pane
+            {-0.5, -0.5, -0.05, 0.5, 0.5, 0.05}, -- thin pane (rotates with placement)
         },
     },
     groups = {choppy = 2, flammable = 1, oddly_breakable_by_hand = 2, window = 1},
@@ -307,4 +319,4 @@ function housing.find_nearby_shelter(origin, radius)
     return nil
 end
 
-core.log("action", "[housing] Shelter detection and furniture registered (including functional timberdoor + timberwindow)")
+core.log("action", "[housing] Shelter detection and furniture registered (including directional functional timberdoor + timberwindow)")
