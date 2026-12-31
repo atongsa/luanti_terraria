@@ -99,3 +99,10 @@
 **Commits/files:** mods/housing/init.lua (functional door + open variant + barrier update), README.md, PROGRESS.md
 **Notes/blockers:** Facing is not yet directional (simple fixed open pose). Windows remain solid barriers. Textures still placeholders. Can expand later with proper facing/param2, multi-height doors, or dedicated door textures/sounds.
 **Next:** Optional further post-release content (e.g. actual texture art following ART_DIRECTION.md, more furniture, fishing depth, another NPC/enemy, or directional doors).
+
+## Day 44 - 2026-12-31
+**Status:** Done
+**What was done:** Made Timber Doors directional. Added paramtype2 = "facedir" to closed and open door variants (and windows) so they orient correctly based on placement facing. Open/close swaps preserve param2 so the door stays properly oriented. Nodeboxes and selection boxes rotate with facedir. Both states still count as shelter barriers. Original design only; builds on Days 42-43 doors.
+**Commits/files:** mods/housing/init.lua (directional facedir doors + window), README.md, PROGRESS.md
+**Notes/blockers:** Hinge side is fixed relative to facing (simple swung pose). No multi-block height yet. Textures remain placeholders. Can expand later with proper hinge selection, trapdoors, or dedicated door textures/sounds.
+**Next:** Optional further post-release content (e.g. actual texture art following ART_DIRECTION.md, more furniture, fishing depth, another NPC/enemy, or trapdoors).
