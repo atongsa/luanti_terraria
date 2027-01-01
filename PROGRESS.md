@@ -106,3 +106,10 @@
 **Commits/files:** mods/housing/init.lua (directional facedir doors + window), README.md, PROGRESS.md
 **Notes/blockers:** Hinge side is fixed relative to facing (simple swung pose). No multi-block height yet. Textures remain placeholders. Can expand later with proper hinge selection, trapdoors, or dedicated door textures/sounds.
 **Next:** Optional further post-release content (e.g. actual texture art following ART_DIRECTION.md, more furniture, fishing depth, another NPC/enemy, or trapdoors).
+
+## Day 45 - 2027-01-01
+**Status:** Done
+**What was done:** Added functional directional Timber Trapdoors. Closed state is a thin horizontal floor/ceiling plate (walkable); open state is a vertical swung panel (passable). Both use paramtype2=facedir for orientation on placement and preserve facing on toggle. Right-click opens/closes. Both states count as barriers in housing.check_shelter so rooms stay valid. Added recipe (2 from planks + timber) and Hearthward trade. Original name/design only; builds on the door system from Days 42-44.
+**Commits/files:** mods/housing/init.lua (trapdoor nodes + barrier update), mods/crafting/init.lua (recipe), mods/entities/hearthward.lua (trade), README.md, PROGRESS.md
+**Notes/blockers:** Open pose is a simple side-swung vertical; no ceiling-specific variant or multi-block yet. Textures remain placeholders (reuse timber). Can expand later with dedicated textures, sounds, or more furniture.
+**Next:** Optional further post-release content (e.g. actual texture art following ART_DIRECTION.md, more furniture, fishing depth, another NPC/enemy, or sound hooks).

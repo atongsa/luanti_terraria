@@ -6,6 +6,7 @@
 -- Day 42: Timberdoor + Timberwindow (barriers that count as walls for shelter)
 -- Day 43: Functional open/close Timber Door (still counts as barrier when open)
 -- Day 44: Directional Timber Doors (paramtype2 = facedir so doors face correctly on placement; open/close preserves facing)
+-- Day 45: Directional functional Timber Trapdoor (facedir; closed horizontal plate, open vertical; both barrier)
 
 core.log("action", "[housing] Housing mod loaded")
 
@@ -199,6 +200,67 @@ minetest.register_node("housing:timberwindow", {
     paramtype = "light",
 })
 
+-- Day 45: Timbertrapdoor (directional via facedir; closed is horizontal floor plate; open is vertical; both count as barrier)
+minetest.register_node("housing:timbertrapdoor", {
+    description = "Timber Trapdoor",
+    tiles = {"nodes_timber.png"},
+    drawtype = "nodebox",
+    paramtype2 = "facedir",
+    node_box = {
+        type = "fixed",
+        fixed = {
+            {-0.5, -0.5, -0.5, 0.5, -0.4, 0.5}, -- closed thin horizontal slab (rotates with facing)
+        },
+    },
+    selection_box = {
+        type = "fixed",
+        fixed = {-0.5, -0.5, -0.5, 0.5, -0.4, 0.5},
+    },
+    groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 2, door = 1},
+    is_ground_content = false,
+    walkable = true,
+    drop = "housing:timbertrapdoor",
+    on_rightclick = function(pos, node, clicker)
+        minetest.swap_node(pos, {name = "housing:timbertrapdoor_open", param2 = node.param2})
+        if sounds and sounds.play then
+            sounds.play("place_node", {pos = pos, gain = 0.45})
+        end
+        if clicker and clicker:is_player() then
+            minetest.chat_send_player(clicker:get_player_name(), "You open the Timber Trapdoor.")
+        end
+    end,
+})
+
+minetest.register_node("housing:timbertrapdoor_open", {
+    description = "Timber Trapdoor (open)",
+    tiles = {"nodes_timber.png"},
+    drawtype = "nodebox",
+    paramtype2 = "facedir",
+    node_box = {
+        type = "fixed",
+        fixed = {
+            {-0.5, -0.5, -0.5, -0.4, 0.5, 0.5}, -- swung open vertically to one side (relative to facing)
+        },
+    },
+    selection_box = {
+        type = "fixed",
+        fixed = {-0.5, -0.5, -0.5, -0.4, 0.5, 0.5},
+    },
+    groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 2, door = 1, not_in_creative_inventory = 1},
+    is_ground_content = false,
+    walkable = false,
+    drop = "housing:timbertrapdoor",
+    on_rightclick = function(pos, node, clicker)
+        minetest.swap_node(pos, {name = "housing:timbertrapdoor", param2 = node.param2})
+        if sounds and sounds.play then
+            sounds.play("place_node", {pos = pos, gain = 0.45})
+        end
+        if clicker and clicker:is_player() then
+            minetest.chat_send_player(clicker:get_player_name(), "You close the Timber Trapdoor.")
+        end
+    end,
+})
+
 local function is_walkable(node_name)
     if not node_name or node_name == "air" or node_name == "ignore" then return false end
     local def = minetest.registered_nodes[node_name]
@@ -206,7 +268,7 @@ local function is_walkable(node_name)
 end
 
 local function is_barrier(node_name)
-    return node_name == "housing:timberdoor" or node_name == "housing:timberdoor_open" or node_name == "housing:timberwindow"
+    return node_name == "housing:timberdoor" or node_name == "housing:timberdoor_open" or node_name == "housing:timberwindow" or node_name == "housing:timbertrapdoor" or node_name == "housing:timbertrapdoor_open"
 end
 
 -- Flood-fill air space starting from pos. Returns volume, has_light, has_stool, success
@@ -251,7 +313,7 @@ function housing.check_shelter(start_pos)
         elseif name == "housing:timberstool" then
             has_stool = true
         elseif is_barrier(name) then
-            -- doors (open or closed) and windows count as solid walls for shelter (do not expand through)
+            -- doors (open or closed), windows, and trapdoors (open or closed) count as solid walls for shelter (do not expand through)
         elseif not is_walkable(name) then
             -- non-solid non-air: treat as open for now or continue
             volume = volume + 1
@@ -319,4 +381,4 @@ function housing.find_nearby_shelter(origin, radius)
     return nil
 end
 
-core.log("action", "[housing] Shelter detection and furniture registered (including directional functional timberdoor + timberwindow)")
+core.log("action", "[housing] Shelter detection and furniture registered (including directional functional timberdoor + timberwindow + timbertrapdoor)")

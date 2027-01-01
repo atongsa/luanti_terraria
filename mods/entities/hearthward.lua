@@ -4,6 +4,7 @@
 -- Integrates with housing and happiness system (prefers forest, likes company).
 -- Does not attack. Spawns via command or naturally near surface after a delay.
 -- Day 42: Added timberdoor and timberwindow to trades.
+-- Day 45: Added timbertrapdoor to trades.
 
 local TRADES = {
     {
@@ -59,6 +60,12 @@ local TRADES = {
         label = "Timber Window",
         cost = 4,
         give = "housing:timberwindow 1",
+    },
+    {
+        id = "trapdoor",
+        label = "Timber Trapdoor",
+        cost = 3,
+        give = "housing:timbertrapdoor 1",
     },
 }
 
