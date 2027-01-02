@@ -113,3 +113,10 @@
 **Commits/files:** mods/housing/init.lua (trapdoor nodes + barrier update), mods/crafting/init.lua (recipe), mods/entities/hearthward.lua (trade), README.md, PROGRESS.md
 **Notes/blockers:** Open pose is a simple side-swung vertical; no ceiling-specific variant or multi-block yet. Textures remain placeholders (reuse timber). Can expand later with dedicated textures, sounds, or more furniture.
 **Next:** Optional further post-release content (e.g. actual texture art following ART_DIRECTION.md, more furniture, fishing depth, another NPC/enemy, or sound hooks).
+
+## Day 46 - 2027-01-02
+**Status:** Done
+**What was done:** Added Timber Bookshelf (nodebox shelves with 8x3 inventory storage) and Timber Fence (thin walkable nodebox barrier). Both use placeholder timber textures. Bookshelf provides extra storage for bases; fence seals shelters and yards as a solid wall. Added recipes (bookshelf from planks+timber; 4 fences from planks+timber) and Hearthward trades. Original names/design only. Builds on housing/furniture system.
+**Commits/files:** mods/housing/init.lua (new nodes), mods/crafting/init.lua (recipes), mods/entities/hearthward.lua (trades), README.md, PROGRESS.md
+**Notes/blockers:** Textures are placeholders. Fence is fully walkable so blocks movement and flood-fill. Bookshelf inventory is simple (no special sorting). Can expand later with dedicated textures, books, or more furniture variants.
+**Next:** Optional further post-release content (e.g. actual texture art following ART_DIRECTION.md, more furniture, fishing depth, another NPC/enemy, or sound hooks).

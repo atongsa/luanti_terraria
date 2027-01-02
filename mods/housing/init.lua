@@ -7,6 +7,7 @@
 -- Day 43: Functional open/close Timber Door (still counts as barrier when open)
 -- Day 44: Directional Timber Doors (paramtype2 = facedir so doors face correctly on placement; open/close preserves facing)
 -- Day 45: Directional functional Timber Trapdoor (facedir; closed horizontal plate, open vertical; both barrier)
+-- Day 46: Timber Bookshelf (storage) + Timber Fence (walkable barrier)
 
 core.log("action", "[housing] Housing mod loaded")
 
@@ -117,6 +118,64 @@ minetest.register_node("housing:timberbed", {
             minetest.chat_send_player(clicker:get_player_name(), "You rest for a moment on the Timber Bed.")
         end
     end,
+})
+
+-- Day 46: Timber Bookshelf (storage furniture with shelves; counts as solid barrier)
+minetest.register_node("housing:timberbookshelf", {
+    description = "Timber Bookshelf",
+    tiles = {"nodes_timber.png"},
+    drawtype = "nodebox",
+    node_box = {
+        type = "fixed",
+        fixed = {
+            {-0.5, -0.5, -0.4, 0.5, 0.5, 0.5}, -- back panel
+            {-0.5, 0.25, -0.4, 0.5, 0.3, 0.5}, -- upper shelf
+            {-0.5, -0.05, -0.4, 0.5, 0.0, 0.5}, -- middle shelf
+            {-0.5, -0.35, -0.4, 0.5, -0.3, 0.5}, -- lower shelf
+        },
+    },
+    groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 2},
+    is_ground_content = false,
+    on_construct = function(pos)
+        local meta = minetest.get_meta(pos)
+        meta:set_string("formspec",
+            "size[8,9]" ..
+            "list[context;main;0,0;8,3;]" ..
+            "list[current_player;main;0,5;8,4;]" ..
+            "listring[context;main]" ..
+            "listring[current_player;main]"
+        )
+        local inv = meta:get_inventory()
+        inv:set_size("main", 8 * 3)
+    end,
+    on_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
+        minetest.log("action", player:get_player_name() .. " moved items in timberbookshelf at " .. minetest.pos_to_string(pos))
+    end,
+    on_metadata_inventory_put = function(pos, listname, index, stack, player)
+        minetest.log("action", player:get_player_name() .. " put items in timberbookshelf at " .. minetest.pos_to_string(pos))
+    end,
+    on_metadata_inventory_take = function(pos, listname, index, stack, player)
+        minetest.log("action", player:get_player_name() .. " took items from timberbookshelf at " .. minetest.pos_to_string(pos))
+    end,
+})
+
+-- Day 46: Timber Fence (thin walkable barrier for shelters and yards)
+minetest.register_node("housing:timberfence", {
+    description = "Timber Fence",
+    tiles = {"nodes_timber.png"},
+    drawtype = "nodebox",
+    node_box = {
+        type = "fixed",
+        fixed = {
+            {-0.5, -0.5, -0.1, 0.5, 0.5, 0.1}, -- horizontal rail
+            {-0.1, -0.5, -0.1, 0.1, 0.5, 0.1}, -- center post
+        },
+    },
+    groups = {choppy = 2, flammable = 2, oddly_breakable_by_hand = 2},
+    is_ground_content = false,
+    walkable = true,
+    sunlight_propagates = true,
+    paramtype = "light",
 })
 
 -- Day 42/43/44: Timberdoor (directional via facedir; closed by default; right-click to open/close; counts as barrier either way)
@@ -381,4 +440,4 @@ function housing.find_nearby_shelter(origin, radius)
     return nil
 end
 
-core.log("action", "[housing] Shelter detection and furniture registered (including directional functional timberdoor + timberwindow + timbertrapdoor)")
+core.log("action", "[housing] Shelter detection and furniture registered (including directional functional timberdoor + timberwindow + timbertrapdoor + timberbookshelf + timberfence)")

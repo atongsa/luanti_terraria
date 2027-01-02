@@ -17,6 +17,7 @@
 -- Day 39: Recipes for ashbrick, sandbrick, and timberbed
 -- Day 42: Recipes for timberdoor and timberwindow
 -- Day 45: Recipe for timbertrapdoor
+-- Day 46: Recipes for timberbookshelf and timberfence
 -- Original names and designs only
 
 core.log("action", "[crafting] Crafting mod loaded")
@@ -437,6 +438,25 @@ minetest.register_craft({
     }
 })
 
+-- Day 46: Bookshelf and Fence
+minetest.register_craft({
+    output = "housing:timberbookshelf",
+    recipe = {
+        {"nodes:timberplank", "nodes:timberplank", "nodes:timberplank"},
+        {"nodes:timberplank", "nodes:timberplank", "nodes:timberplank"},
+        {"nodes:timber", "nodes:timber", "nodes:timber"},
+    }
+})
+
+minetest.register_craft({
+    output = "housing:timberfence 4",
+    recipe = {
+        {"nodes:timberplank", "", "nodes:timberplank"},
+        {"nodes:timberplank", "", "nodes:timberplank"},
+        {"nodes:timber", "", "nodes:timber"},
+    }
+})
+
 -- Day 33: Basic consumable potions
 minetest.register_craft({
     output = "items:mendbrew 2",
@@ -507,4 +527,4 @@ minetest.register_craft({
     }
 })
 
-core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, consumable potions, buff potions, timberrod, tidecharm, fishing baits, ashbrick, sandbrick, timberbed, timberdoor, timberwindow, and timbertrapdoor")
+core.log("action", "[crafting] Basic recipes registered for craftbench, tools, early armor, ranged gear, gloom lens, shelter furniture, sparkstaff, ember guide, hardmode tools, cog lens, building blocks, chromabrush, extra furniture, consumable potions, buff potions, timberrod, tidecharm, fishing baits, ashbrick, sandbrick, timberbed, timberdoor, timberwindow, timbertrapdoor, timberbookshelf, and timberfence")

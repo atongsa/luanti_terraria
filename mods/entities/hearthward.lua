@@ -5,6 +5,7 @@
 -- Does not attack. Spawns via command or naturally near surface after a delay.
 -- Day 42: Added timberdoor and timberwindow to trades.
 -- Day 45: Added timbertrapdoor to trades.
+-- Day 46: Added timberbookshelf and timberfence to trades.
 
 local TRADES = {
     {
@@ -66,6 +67,18 @@ local TRADES = {
         label = "Timber Trapdoor",
         cost = 3,
         give = "housing:timbertrapdoor 1",
+    },
+    {
+        id = "bookshelf",
+        label = "Timber Bookshelf",
+        cost = 4,
+        give = "housing:timberbookshelf 1",
+    },
+    {
+        id = "fence",
+        label = "4 Timber Fences",
+        cost = 3,
+        give = "housing:timberfence 4",
     },
 }
 

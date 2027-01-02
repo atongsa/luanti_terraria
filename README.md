@@ -8,7 +8,7 @@ A 3D voxel sandbox adventure game inspired by Terraria systems and progression, 
 
 **v0.1 released** (Day 30 complete). Playable singleplayer MVP with layered world, biomes, early hardmode progression, three major bosses, NPCs + housing, crafting, events, UI polish, and balance pass. Ready for ContentDB packaging or local testing.
 
-**Post-v0.1 updates (Days 31-45)**: Barterwight merchant, Gloombat/Duskwalker enemies, consumable potions, temporary buffs, basic fishing (Timberrod + surface water pools), fishing expansion (weighted loot, rare Tidepearl, Tidecharm), Ripplemaw water predator, fishing bait system (Gelbait/Cragbait for improved catches), Hearthward builder NPC + new building blocks (ashbrick, sandbrick) + timberbed, CragCrawler (tough deeper-cave enemy), art direction document, timberdoor + timberwindow (shelter-compatible barriers), functional open/close Timber Doors, directional Timber Doors (facedir), and directional functional Timber Trapdoors.
+**Post-v0.1 updates (Days 31-46)**: Barterwight merchant, Gloombat/Duskwalker enemies, consumable potions, temporary buffs, basic fishing (Timberrod + surface water pools), fishing expansion (weighted loot, rare Tidepearl, Tidecharm), Ripplemaw water predator, fishing bait system (Gelbait/Cragbait for improved catches), Hearthward builder NPC + new building blocks (ashbrick, sandbrick) + timberbed, CragCrawler (tough deeper-cave enemy), art direction document, timberdoor + timberwindow (shelter-compatible barriers), functional open/close Timber Doors, directional Timber Doors (facedir), directional functional Timber Trapdoors, and Timber Bookshelf (storage) + Timber Fence (barrier).
 
 See [OUTLINE.md](OUTLINE.md) for the full plan.
 See [PROGRESS.md](PROGRESS.md) for the 30-day log + post-release updates.
@@ -17,7 +17,7 @@ See [docs/MULTIPLAYER.md](docs/MULTIPLAYER.md) for server hosting.
 See [docs/BALANCE.md](docs/BALANCE.md) for balance notes.
 See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for texture style, palettes, and priority guidance.
 
-## Features (v0.1 + Days 31-45)
+## Features (v0.1 + Days 31-46)
 
 - Layered procedural world (surface biomes → underground caves → underworld with lava) + surface water pools
 - Biomes: forest (trees), desert, snow
@@ -26,7 +26,7 @@ See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for texture style, palettes, 
 - Three major bosses with phase mechanics (Gloomseer, Embermaw, Cogmaw)
 - Early enemies: Gelblob, Gloombat (caves), Duskwalker (night surface), Ripplemaw (water pools), CragCrawler (deeper caves)
 - NPCs: Wayseer (guide/dialog + happiness), Barterwight (merchant with trades), and Hearthward (builder supplies)
-- Housing system, crafting with workbench + furniture (including timberbed, directional functional timberdoor, timberwindow, and timbertrapdoor)
+- Housing system, crafting with workbench + furniture (including timberbed, directional functional timberdoor, timberwindow, timbertrapdoor, timberbookshelf storage, and timberfence barriers)
 - Day/night cycle, Gloomtide night event (with mixed enemy spawns)
 - HUD (HP, defense, boss health bars), particles, screen shake, sound hooks, temporary buffs, Tidecharm
 - Multiplayer-ready (server-authoritative)
@@ -44,12 +44,12 @@ See [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md) for texture style, palettes, 
 - Craft tools/armor/weapons at the craftbench, including Timberrod, Tidecharm (once you have a Tidepearl), Gelbait, and Cragbait.
 - Fish near water with the Timberrod (right-click) for early resources or rare Tidepearl (2s cooldown). Carry bait in inventory for better weighted catches (bait is auto-consumed on cast).
 - Fight gelblobs, Gloombats (underground), Duskwalkers (at night), Ripplemaws (in/near water pools), and CragCrawlers (deeper caves); summon bosses.
-- Build a shelter for the Wayseer (use timberdoor/timberwindow/timbertrapdoor as walls or floors; they count for enclosure). Place a Timber Door — it orients to your facing (facedir). Right-click to open or close it; the room stays valid either way. Place a Timber Trapdoor on a floor or ceiling for vertical access — it orients with facedir, right-click to open/close, and keeps the shelter valid.
+- Build a shelter for the Wayseer (use timberdoor/timberwindow/timbertrapdoor/timberfence as walls or floors; they count for enclosure). Place a Timber Door — it orients to your facing (facedir). Right-click to open or close it; the room stays valid either way. Place a Timber Trapdoor on a floor or ceiling for vertical access — it orients with facedir, right-click to open/close, and keeps the shelter valid. Place a Timber Bookshelf for extra storage or a Timber Fence for yard barriers.
 - Trigger hardmode by defeating Embermaw.
 - Use `/progression`, `/equip`, `/time`, `/buffs`, `/spawnripplemaw`, `/spawncragcrawler`, `/spawnhearthward`, and other commands.
 - Spawn or find the Barterwight and trade Gel Residue for items.
-- Spawn or find the Hearthward and buy building supplies (planks, bricks, ashbricks, sandbricks, furniture, doors, windows, trapdoors).
-- Craft or buy a Timberbed and rest on it. Craft Timberdoors, Timberwindows, and Timbertrapdoors for better shelters. Open doors/trapdoors to walk through while keeping NPC housing valid.
+- Spawn or find the Hearthward and buy building supplies (planks, bricks, ashbricks, sandbricks, furniture, doors, windows, trapdoors, bookshelves, fences).
+- Craft or buy a Timberbed and rest on it. Craft Timberdoors, Timberwindows, Timbertrapdoors, Timber Bookshelves, and Timber Fences for better shelters. Open doors/trapdoors to walk through while keeping NPC housing valid.
 
 Full detailed testing steps from previous days remain valid (see prior README history or PROGRESS.md).
 
